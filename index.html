@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17382d"><title>Jaraguá MEMO — Lugares históricos</title><meta name="description" content="Conheça doze lugares históricos do Jaraguá e encontre seus pares no jogo da memória."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="stylesheet" href="style.css"><script src="app.js" defer></script><script src="pwa.js" defer></script></head>
+<body>
+<div class="app">
+<header class="masthead">
+  <button class="brand" id="home" aria-label="Jaraguá MEMO, apresentação"><span class="brand-mark" aria-hidden="true"><i></i></span><span><strong>Jaraguá MEMO</strong><small>Um bairro, muitas histórias.</small></span></button>
+  <nav aria-label="Navegação"><button class="nav-button" id="review">Apresentação</button><button class="nav-button" id="collection">Acervo</button><button class="nav-button" id="about">Sobre</button><button class="nav-button" id="install">Instalar</button><button class="icon-button" id="fullscreen" aria-label="Tela cheia" title="Tela cheia">⛶</button></nav>
+</header>
+<main id="main">
+<section class="screen study" id="study" aria-labelledby="study-title">
+  <div class="section-head"><div><div class="eyebrow">FASE 1 <span></span> LUGARES HISTÓRICOS</div><h1 id="study-title">Conheça o Jaraguá</h1><p id="study-subtitle">Explore as histórias por trás das cartas antes de jogar.</p></div><div class="progress" aria-label="Progresso da apresentação"><span id="study-count">1–3 de 12</span><div class="track"><div id="study-progress"></div></div></div></div>
+  <div id="study-cards" class="study-cards"></div>
+  <div class="study-actions"><button id="prev" class="button secondary">Anterior</button><div class="dots" id="dots" aria-label="Páginas da apresentação"></div><button id="next" class="button primary">Próximo</button></div>
+</section>
+<section class="screen play" id="play" hidden aria-labelledby="game-title">
+  <div class="game-head"><div><div class="eyebrow">FASE 1</div><h1 id="game-title">Lugares históricos</h1></div><div class="stats" aria-label="Estatísticas da partida"><div><span>Pares</span><strong id="pairs">0/12</strong></div><div><span>Tempo</span><strong id="time">00:00</strong></div><div><span>Tentativas</span><strong id="moves">0</strong></div><div><span>Pontos</span><strong id="score">0</strong></div></div><button id="pause" class="button secondary pause">Pausar</button></div>
+  <div class="board-zone" id="board-zone"><div id="board" class="board" aria-label="Tabuleiro com 24 cartas"></div></div>
+  <div class="game-foot"><p id="game-message" role="status" aria-live="polite">Vire duas cartas para encontrar um par.</p><button id="restart" class="text-button">Reiniciar</button></div>
+</section>
+<section class="screen result" id="result" hidden aria-labelledby="result-title"><div class="result-image"></div><div class="result-body"><div class="eyebrow">FASE 1 CONCLUÍDA</div><h1 id="result-title">Uma história memorável!</h1><p>Você encontrou os 12 pares e explorou os lugares históricos do Jaraguá.</p><div class="result-stats" id="result-stats"></div><p id="record"></p><div class="result-actions"><button id="again" class="button primary">Jogar novamente</button><button id="view-acervo" class="button secondary">Ver acervo</button></div></div></section>
+</main>
+<footer><span>Representações artísticas aproximadas feitas por IA.</span><span class="footer-right">Patrimônio e memória do Jaraguá, São Paulo</span></footer>
+</div>
+<dialog id="modal" aria-labelledby="modal-title"><div class="modal-inner"><div class="modal-head"><h2 id="modal-title"></h2><button class="icon-button close" id="close-modal" aria-label="Fechar">×</button></div><div id="modal-content"></div><div id="modal-actions"></div></div></dialog>
+</body></html>
