@@ -7,11 +7,40 @@ const CACHE_PREFIX = 'jaragua-memo:' + SCOPE + ':';
 const CACHE_NAME = CACHE_PREFIX + APP_VERSION;
 const ASSETS = [
   './','index.html','style.css','app.js','pwa.js','version.js','manifest.webmanifest','LICENSE.txt',
-  'icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png',
+  'icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','assets/audio/ecos-do-passado.mp3',
   ...Array.from({length: 12}, (_, i) => 'assets/' + String(i + 1).padStart(2, '0') + '.webp')
 ].map(path => new URL(path, SCOPE).href);
 const APP_SHELL = new URL('index.html', SCOPE).href;
 const assetSet = new Set(ASSETS);
+const MUSIC_URL = new URL('assets/audio/ecos-do-passado.mp3', SCOPE).href;
+
+// Requisições de leitura parcial são comuns na reprodução de áudio móvel.
+// O cache guarda o MP3 inteiro; devolvemos os intervalos pedidos sem internet.
+async function serveMusic(request, cache) {
+  let response = await cache.match(MUSIC_URL);
+  if (!response) {
+    response = await fetch(new Request(MUSIC_URL, {cache:'reload'}));
+    if (response.status === 200) await cache.put(MUSIC_URL,response.clone());
+  }
+  const range = request.headers.get('Range');
+  if (!range || response.status!==200) return response;
+  const bytes = await response.arrayBuffer();
+  const size = bytes.byteLength;
+  const match = /^bytes=(\d*)-(\d*)$/i.exec(range.trim());
+  let start, end;
+  if(match && (match[1] || match[2])) {
+    if(match[1]){start=Number(match[1]);end=match[2]?Math.min(Number(match[2]),size-1):size-1;}
+    else {const suffix=Number(match[2]);start=Math.max(0,size-suffix);end=size-1;}
+  }
+  if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start<0||start>=size||end<start){
+    return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size,'Accept-Ranges':'bytes'}});
+  }
+  return new Response(bytes.slice(start,end+1),{status:206,headers:{
+    'Content-Type':response.headers.get('Content-Type')||'audio/mpeg',
+    'Content-Range':'bytes '+start+'-'+end+'/'+size,
+    'Content-Length':String(end-start+1),'Accept-Ranges':'bytes'
+  }});
+}
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -52,6 +81,7 @@ self.addEventListener('fetch', event => {
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
+    if(normalized===MUSIC_URL)return serveMusic(request,cache);
     const cached = await cache.match(normalized);
     if (cached) return cached;
     const response = await fetch(request);

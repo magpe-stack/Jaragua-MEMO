@@ -2,7 +2,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.join(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),src=read('app.js'),html=read('index.html');
 class Node{
- constructor(tag='div'){this.tagName=tag;this.children=[];this._text='';this.className='';this.attributes={};this.listeners={};this.style={setProperty(k,v){this[k]=v}};this.hidden=false;this.disabled=false;this.open=false;this.clientWidth=900;this.clientHeight=530;
+ constructor(tag='div'){this.tagName=tag;this.children=[];this._text='';this.className='';this.attributes={};this.listeners={};this.style={setProperty(k,v){this[k]=v}};this.hidden=false;this.disabled=false;this.open=false;this.paused=true;this.currentTime=0;this.clientWidth=900;this.clientHeight=530;
   this.classList={toggle:(key,on)=>{const c=new Set(this.className.split(/\s+/).filter(Boolean));if(on===undefined)on=!c.has(key);on?c.add(key):c.delete(key);this.className=[...c].join(' ');return on},add:(key)=>this.classList.toggle(key,true),contains:key=>this.className.split(/\s+/).includes(key)};
  }
  set textContent(t){this._text=String(t);this.children=[]}
@@ -15,6 +15,8 @@ class Node{
  addEventListener(k,fn){(this.listeners[k]??=[]).push(fn)}
  focus(){this.focused=true}
  click(){if(this.disabled||this.hidden)return;this.onclick?.();this.listeners.click?.forEach(f=>f())}
+ play(){this.paused=false;return Promise.resolve()}
+ pause(){this.paused=true}
  showModal(){this.open=true}
  close(){if(!this.open)return;this.open=false;this.listeners.close?.forEach(f=>f())}
 }
@@ -65,7 +67,7 @@ test('archive of a completed phase can be consulted during another game without 
 test('legacy records still unlock completed archives; service worker version includes all existing illustrations',()=>{
  const h=harness({'jaragua-memo-fase1-record-v1':{points:1000,time:12345,moves:15}});assert.equal(h.evalJS('archiveUnlocked(phases[0])'),true);
  h.nodes.collection.click();assert.equal(h.nodes['phase-grid'].children[0].disabled,false);assert.equal(h.nodes['phase-grid'].children[1].disabled,true);
- const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.10'/);assert.match(sw,/length: 12/);
+ const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.11'/);assert.match(sw,/length: 12/);
  for(let i=1;i<=12;i++)assert.ok(fs.existsSync(path.join(root,'assets',String(i).padStart(2,'0')+'.webp')));
 });
 
@@ -250,4 +252,21 @@ test('desktop hamburger uses global rules and is not closed merely on a desktop 
  assert.match(global,/\.menu-toggle\{display:grid/);
  assert.match(global,/\.masthead nav,\.app:has\(#play:not\(\[hidden\]\)\) \.masthead nav\{display:none/);
  assert.doesNotMatch(src,/innerWidth>900\)closeMainMenu/);
+});
+test('phase one soundtrack follows clock, mute preference, navigation and restart without disrupting game',()=>{
+ const h=harness({[MODE]:'manual'}),n=h.nodes,audio=n['phase-music'];
+ assert.equal(audio.paused,true);assert.equal(n['music-toggle'].attributes['aria-pressed'],'true');
+ h.phase();assert.equal(audio.paused,false);audio.currentTime=18;
+ n.pause.click();assert.equal(audio.paused,true);assert.equal(audio.currentTime,18);n['modal-actions'].children[0].click();assert.equal(audio.paused,false);
+ h.match(0);n.discover.click();assert.equal(audio.paused,true);cardActions(n).at(-1).click();assert.equal(audio.paused,false);
+ n['music-toggle'].click();assert.equal(audio.paused,true);assert.equal(JSON.parse(h.mem.get('jaragua-memo-music-v1')),false);assert.notEqual(h.evalJS('game.started'),null);
+ n['music-toggle'].click();assert.equal(audio.paused,false);assert.equal(JSON.parse(h.mem.get('jaragua-memo-music-v1')),true);
+ n['play-menu'].click();assert.equal(audio.paused,true);n['catalog-back'].click();assert.equal(audio.paused,false);assert.equal(audio.currentTime,18);
+ n.restart.click();n['modal-actions'].children[1].click();assert.equal(audio.currentTime,0);assert.equal(audio.paused,false);
+ for(let i=0;i<12;i++)h.match(i);assert.equal(audio.paused,true);
+ const muted=harness({[MODE]:'manual','jaragua-memo-music-v1':false});muted.phase();assert.equal(muted.nodes['phase-music'].paused,true);
+});
+test('music is exclusive to phase one and automatically pauses on discovered pair reading',()=>{
+ const h=harness(),n=h.nodes;h.phase();h.match(0);assert.equal(n['phase-music'].paused,true);h.tick(520);assert.equal(n.modal.open,true);cardActions(n).at(-1).click();assert.equal(n['phase-music'].paused,false);
+ const other=harness({[MODE]:'manual','jaragua-memo-progress-v1':[1]});other.evalJS('phases[1].cards=historicalPlaces.map(p=>({...p}))');other.nodes['play-menu'].click();other.phase(1);assert.equal(other.nodes['phase-music'].paused,true);
 });

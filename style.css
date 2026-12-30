@@ -288,3 +288,9 @@ main:has(#play:not([hidden])){padding-bottom:calc(12px + env(safe-area-inset-bot
 @media(min-width:901px){
  .masthead nav,.app:has(#play:not([hidden])) .masthead nav{right:max(24px,calc((100vw - 1360px)/2))}
 }
+
+/* v0.1.11 — controle compacto e permanente da trilha sonora. */
+.music-toggle{display:grid;place-items:center;flex:none;width:42px;height:42px;padding:0;border:1px solid #ffffff35;color:#fff;border-radius:7px}
+.music-toggle svg{width:24px;height:24px}
+.music-toggle[aria-pressed="false"]{color:#c3d3c8}
+@media(max-width:350px){.music-toggle{width:38px;height:42px}}

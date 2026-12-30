@@ -60,6 +60,33 @@ function ready(phase){return Array.isArray(phase.cards)&&phase.cards.length===12
 let currentPhase=phases[0],places=currentPhase.cards,view='catalog',archivePhase=null,archiveReturn='catalog',studyIndex=0,perPage=0,game=null,modalPause=false,aboutPage=0,catalogMode='play',catalogReturn=null;
 const dialog=$('modal');
 let finalDiscoveryGame=null, modalInUse=false;
+// Trilha original da fase 1. A preferência sobrevive a atualizações e reinícios.
+const musicKey='jaragua-memo-music-v1';
+let musicEnabled=safeStore.get(musicKey)!==false;
+const phaseMusic=$('phase-music');
+phaseMusic.volume=.8;
+const speakerPath='<path d="M3 9v6h4l5 4V5L7 9z"/>';
+function updateMusicControl(){
+ const button=$('music-toggle');
+ const state=musicEnabled?'Silenciar trilha sonora':'Ativar trilha sonora';
+ button.setAttribute('aria-label',state);
+ button.setAttribute('aria-pressed',String(musicEnabled));
+ button.title=state+' — Ecos do Passado';
+ button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+speakerPath+(musicEnabled?'<path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>':'<path d="m16 9 6 6m0-6-6 6"/>')+'</svg>';
+}
+function syncMusic(){
+ const shouldPlay=musicEnabled&&view==='play'&&game?.phaseId===1&&!game.finished&&game.started!==null&&!document.hidden&&!dialog.open;
+ if(!shouldPlay){if(!phaseMusic.paused)phaseMusic.pause();return;}
+ if(phaseMusic.paused){
+  // A reprodução começa após o clique em jogar; navegadores que bloqueiam áudio não impedem a partida.
+  try{const pending=phaseMusic.play();if(pending&&typeof pending.catch==='function')pending.catch(()=>{});}catch{}
+ }
+}
+$('music-toggle').onclick=()=>{
+ musicEnabled=!musicEnabled;safeStore.set(musicKey,musicEnabled);updateMusicControl();syncMusic();
+};
+updateMusicControl();
+
 function selectNav(){
  $('play-menu').classList.toggle('active',view==='play'||view==='result'||(view==='catalog'&&catalogMode==='play'));
  $('collection').classList.toggle('active',view==='study'||(view==='catalog'&&catalogMode==='archive'));
@@ -93,8 +120,8 @@ document.addEventListener('keydown',event=>{
   closeMainMenu(true);event.preventDefault();
  }
 });
-window.addEventListener('storage',event=>{if(event.key===null||phases.some(phase=>event.key===phaseKey(phase.id)))updateTotalPoints()});
-function show(id){closeControlHelp();closeMainMenu();view=id;['catalog','study','play','result'].forEach(s=>$(s).hidden=s!==id);selectNav();requestAnimationFrame(()=>{if(id==='study')renderStudy();if(id==='play')fitBoard();if(id==='catalog')renderCatalog()});}
+window.addEventListener('storage',event=>{if(event.key===null||phases.some(phase=>event.key===phaseKey(phase.id)))updateTotalPoints();if(event.key===null||event.key===musicKey){musicEnabled=safeStore.get(musicKey)!==false;updateMusicControl();syncMusic()}});
+function show(id){closeControlHelp();closeMainMenu();view=id;['catalog','study','play','result'].forEach(s=>$(s).hidden=s!==id);selectNav();syncMusic();requestAnimationFrame(()=>{if(id==='study')renderStudy();if(id==='play')fitBoard();if(id==='catalog')renderCatalog()});}
 function archiveUnlocked(phase){return unlocked(phase)&&ready(phase)&&completedPhases.has(phase.id)}
 function renderCatalog(){
  if(view!=='catalog')return;
@@ -201,13 +228,14 @@ $('view-acervo').onclick=()=>{if(game?.finished)enterArchive(currentPhase,'resul
 function shuffled(){const list=places.flatMap(p=>[p.id,p.id]);for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}return list;}
 function fmt(ms){const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function elapsed(){return game?game.elapsed+(game.started===null?0:performance.now()-game.started):0}
-function stopClock(){if(game&&game.started!==null){game.elapsed=elapsed();game.started=null;updateStats()}}
-function startClock(){if(game&&!game.finished&&game.autoDiscovery===null&&game.started===null&&!document.hidden&&!dialog.open)game.started=performance.now()}
+function stopClock(){if(game&&game.started!==null){game.elapsed=elapsed();game.started=null;updateStats()}syncMusic()}
+function startClock(){if(game&&!game.finished&&game.autoDiscovery===null&&game.started===null&&!document.hidden&&!dialog.open)game.started=performance.now();syncMusic()}
 function updateStats(){if(!game)return;$('pairs').textContent=game.pairs+'/12';$('time').textContent=fmt(elapsed());$('moves').textContent=game.moves;$('score').textContent=Math.max(0,game.pairs*100-(game.moves-game.pairs)*10)}
 setInterval(()=>{if(game&&game.started!==null)updateStats()},250);
 function startGame(){
  if(!ready(currentPhase)||!unlocked(currentPhase))return;
  if(game?.pending)clearTimeout(game.pending);
+ phaseMusic.pause();try{phaseMusic.currentTime=0}catch{}
  game={phaseId:currentPhase.id,deck:shuffled(),open:[],matched:new Set(),pairs:0,moves:0,elapsed:0,started:null,pending:null,locked:false,finished:false,discoveries:[],historyCursor:0,autoDiscovery:null,autoReady:false};
  $('game-phase').textContent='FASE '+currentPhase.id;$('game-title').textContent=currentPhase.title;
  const board=$('board');board.replaceChildren();
@@ -452,6 +480,7 @@ $('settings').onclick=()=>{
 const aboutContent=[
  ['Sobre o jogo','Jaraguá MEMO é um jogo educativo da memória sobre a história e o patrimônio do distrito do Jaraguá, um dos 96 distritos da cidade de São Paulo. A primeira fase apresenta doze lugares históricos. As imagens são representações artísticas aproximadas feitas por IA, não fotografias nem reproduções documentais exatas. Podem apresentar diferenças de arquitetura, vegetação e outros detalhes.'],
  ['Licença e créditos','Jaraguá MEMO. Copyright © 2026 Magpe Stack. Todos os direitos reservados. Uso gratuito para jogar e instalar. Não é permitida a redistribuição, modificação, criação de versões derivadas ou comercialização sem autorização, respeitadas as exceções legais e os direitos de terceiros.',[['Licença proprietária','LICENSE.txt']]],
+ ['Trilha sonora','Ecos do Passado — trilha sonora original da fase Lugares históricos. Produção e direção artística: Magpe Stack. Geração musical assistida por inteligência artificial — OpenAI, 2026. A faixa não incorpora a gravação de referência. Use o ícone de som para silenciar ou reativar a música.'],
  ['Sobre as ilustrações','Imagens de referência foram fornecidas ao longo do projeto. O Alambique dos Irmãos Vivan é uma reconstrução artística hipotética: a disposição das construções, dos cultivos e dos equipamentos não está documentada. Os textos têm finalidade educativa.'],
  ['Referências históricas','A pesquisa baseou-se em publicações municipais, registros patrimoniais, estudos históricos, relatos de memória local e fontes institucionais.',[['Jaraguá SP Post','https://jaraguasp.blogspot.com/'],['Conpresp: antiga pedreira (R7)','https://noticias.r7.com/sao-paulo/conpresp-aprova-tombamento-de-muro-de-antiga-pedreira-do-jaragua-17052019/'],['Decreto nº 20.967/1985','https://legislacao.prefeitura.sp.gov.br/decreto-20967-de-4-de-junho-de-1985'],['Memórias locais: 125 anos','https://jaraguasp.blogspot.com/2016/10/bairro-jaragua-completa-125-anos.html']]],
  ['Como jogar','Escolha uma fase e vire duas cartas. Se forem iguais, elas permanecem reveladas. A ficha histórica abre automaticamente na primeira descoberta. Você também pode clicar em um par encontrado ou em História. Em Configurações, escolha quando as fichas devem abrir. A leitura pausa o cronômetro. Encontre os 12 pares para concluir a fase e liberar seu acervo e a próxima fase. Cada par vale 100 pontos; cada tentativa sem par desconta 10, até zero. O progresso fica salvo neste navegador.']
@@ -464,6 +493,7 @@ function renderAbout(){
 $('about').onclick=()=>{openModal('Sobre');aboutPage=0;renderAbout()};
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{openMessage('Tela cheia','Seu navegador não permite tela cheia neste momento. O jogo continua ajustado à área disponível.')}};
 if(!document.fullscreenEnabled)$('fullscreen').hidden=true;
-document.addEventListener('visibilitychange',()=>{if(view==='play'&&game&&!game.finished){if(document.hidden)stopClock();else if(!dialog.open)startClock()}});
+document.addEventListener('visibilitychange',()=>{if(view==='play'&&game&&!game.finished){if(document.hidden)stopClock();else if(!dialog.open)startClock()}syncMusic()});
+window.addEventListener('pagehide',()=>phaseMusic.pause());
 places.forEach(p=>{const img=new Image();img.src=p.img});
 renderCatalog();selectNav();updateTotalPoints();

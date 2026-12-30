@@ -1,4 +1,4 @@
-# Jaraguá MEMO — v0.1.10
+# Jaraguá MEMO — v0.1.11
 
 Jogo educativo da memória sobre a história e o patrimônio do distrito do Jaraguá, um dos 96 distritos da cidade de São Paulo. Esta versão contém a **Fase 1 — Lugares históricos**, com 12 ilustrações, 12 fichas educativas e 24 cartas embaralhadas.
 
@@ -13,7 +13,7 @@ Nenhuma dependência, servidor local, banco de dados ou etapa de compilação é
 
 ## Instalação PWA e modo offline
 
-O jogo possui um manifesto web, ícones para instalação e um service worker que prepara todos os recursos da primeira fase para uso offline. Na primeira visita ao endereço HTTPS, deixe a página carregar por completo com internet. O menu **Sistema > Instalar** utiliza o recurso de instalação do navegador, quando disponível; caso contrário, exibe instruções. A instalação e o cache offline dependem do navegador e de HTTPS. Abrir o arquivo localmente permite jogar, mas não instalar o PWA nem registrar seu service worker.
+O jogo possui um manifesto web, ícones para instalação e um service worker que prepara todos os recursos da primeira fase, incluindo o MP3 da trilha sonora, para uso offline. Na primeira visita ao endereço HTTPS, deixe a página carregar por completo com internet. O menu **Sistema > Instalar** utiliza o recurso de instalação do navegador, quando disponível; caso contrário, exibe instruções. A instalação e o cache offline dependem do navegador e de HTTPS. Abrir o arquivo localmente permite jogar, mas não instalar o PWA nem registrar seu service worker.
 
 **Sistema > Verificar** informa a versão atual e consulta a versão publicada, sem recorrer ao cache offline. Quando houver uma nova versão, o aplicativo prepara os recursos e oferece o botão Atualizar. Se houver uma partida inacabada, confirme antes de reiniciar o aplicativo. Os recordes e as fases concluídas permanecem no armazenamento local. Sem conexão, a janela informa que não pôde verificar.
 
@@ -33,6 +33,12 @@ A versão do aplicativo e do cache é definida em `version.js`; incremente `JARA
 - O progresso, os recordes e os desbloqueios são guardados no navegador (não há sincronização entre dispositivos). O recorde da versão 0.1.0 continua válido.
 - Fases previstas: Lugares históricos, Lugares contemporâneos, Personagens históricos e Viajantes. Nesta versão, apenas a primeira contém as 12 cartas definitivas.
 - As 12 imagens fornecidas foram convertidas para WebP de 900 × 900 pixels para reduzir o tamanho do jogo.
+
+## Trilha sonora
+
+**Ecos do Passado** — trilha sonora original da Fase 1 (72 segundos), produzida para acompanhar a memória e o patrimônio do Jaraguá. Produção e direção artística: Magpe Stack. Geração musical assistida por inteligência artificial — OpenAI, 2026. A trilha foi criada a partir de orientações de atmosfera e instrumentação, sem incorporar trechos da gravação de referência. O arquivo MP3 é incluído no pacote e no cache offline.
+
+A música começa ao iniciar a primeira fase, repete enquanto o jogador está na partida e pausa com o cronômetro, durante as fichas e quando a página fica em segundo plano. O ícone de som no topo permite silenciar e reativar; a preferência é guardada no navegador. Não há reprodução automática ao abrir o catálogo. O cronômetro e o jogo funcionam mesmo se o navegador impedir o áudio.
 
 ## Transparência das ilustrações
 
