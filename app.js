@@ -93,7 +93,6 @@ document.addEventListener('keydown',event=>{
   closeMainMenu(true);event.preventDefault();
  }
 });
-window.addEventListener('resize',()=>{if(innerWidth>900)closeMainMenu()});
 window.addEventListener('storage',event=>{if(event.key===null||phases.some(phase=>event.key===phaseKey(phase.id)))updateTotalPoints()});
 function show(id){closeControlHelp();closeMainMenu();view=id;['catalog','study','play','result'].forEach(s=>$(s).hidden=s!==id);selectNav();requestAnimationFrame(()=>{if(id==='study')renderStudy();if(id==='play')fitBoard();if(id==='catalog')renderCatalog()});}
 function archiveUnlocked(phase){return unlocked(phase)&&ready(phase)&&completedPhases.has(phase.id)}
@@ -272,6 +271,51 @@ function renderDiscoveryCard(place){
  const kind=document.createElement('p');kind.className='kind';kind.textContent=place.kind;
  copy.append(desc,kind);card.append(img,copy);$('modal-content').replaceChildren(card);
 }
+const discoveryIcons={
+ previous:'<path d="m15 18-6-6 6-6"/>',
+ next:'<path d="m9 18 6-6-6-6"/>',
+ settings:'<circle cx="12" cy="12" r="3"/><path d="M10.15 4.42L10.51 2.11L13.49 2.11L13.85 4.42L16.05 5.33L17.93 3.95L20.05 6.07L18.67 7.95L19.58 10.15L21.89 10.51L21.89 13.49L19.58 13.85L18.67 16.05L20.05 17.93L17.93 20.05L16.05 18.67L13.85 19.58L13.49 21.89L10.51 21.89L10.15 19.58L7.95 18.67L6.07 20.05L3.95 17.93L5.33 16.05L4.42 13.85L2.11 13.49L2.11 10.51L4.42 10.15L5.33 7.95L3.95 6.07L6.07 3.95L7.95 5.33Z"/>',
+ exit:'<path d="M8 7h8a4 4 0 0 1 4 3.2l1.6 6.1a2.4 2.4 0 0 1-4 2.3L14.7 16H9.3l-2.9 2.6a2.4 2.4 0 0 1-4-2.3L4 10.2A4 4 0 0 1 8 7ZM8 10v4m-2-2h4m5 1h.01m3-3h.01"/>',
+ result:'<path d="M8 21h8M12 17v4M7 4h10v7a5 5 0 0 1-10 0zM7 6H3v2a4 4 0 0 0 4 4m10-6h4v2a4 4 0 0 1-4 4"/>'
+};
+const questionIcon='<circle cx="12" cy="12" r="9"/><path d="M9.4 9a2.7 2.7 0 1 1 4.4 2.1c-1.1.9-1.8 1.3-1.8 2.9M12 17h.01"/>';
+const iconMarkup=path=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+path+'</svg>';
+let activeDiscoveryHelp=null;
+function closeDiscoveryHelp(){
+ if(activeDiscoveryHelp)activeDiscoveryHelp.setAttribute('aria-expanded','false');
+ activeDiscoveryHelp=null;$('discovery-tip').hidden=true;
+}
+function discoveryControl(key,label,description,action,primary=false){
+ const group=document.createElement('div');group.className='discovery-control';
+ const button=document.createElement('button');button.type='button';
+ button.className='discovery-icon button '+(primary?'primary':'secondary');
+ button.innerHTML=iconMarkup(discoveryIcons[key]);
+ button.setAttribute('aria-label',label);button.title=label;
+ button.onclick=()=>{closeDiscoveryHelp();action()};
+ const help=document.createElement('button');help.type='button';help.className='discovery-help control-help';
+ help.innerHTML=iconMarkup(questionIcon);help.title=description;
+ help.setAttribute('aria-label','Ajuda: '+label);help.setAttribute('aria-expanded','false');help.setAttribute('aria-controls','discovery-tip');
+ help.onclick=()=>{
+  const same=activeDiscoveryHelp===help;closeDiscoveryHelp();if(same)return;
+  activeDiscoveryHelp=help;help.setAttribute('aria-expanded','true');
+  $('discovery-tip').textContent=description;$('discovery-tip').hidden=false;
+ };
+ group.append(button,help);return group;
+}
+document.addEventListener('click',event=>{
+ if(activeDiscoveryHelp&&!event.target.closest('.discovery-help, #discovery-tip'))closeDiscoveryHelp();
+});
+dialog.addEventListener('cancel',event=>{
+ if(activeDiscoveryHelp){event.preventDefault();const trigger=activeDiscoveryHelp;closeDiscoveryHelp();trigger.focus();}
+});
+const cardSettingsDialog=$('card-settings-modal');
+function openCardSettings(){
+ if(!dialog.open||cardSettingsDialog.open)return;
+ closeDiscoveryHelp();
+ $('card-settings-body').replaceChildren(buildDiscoverySettings());
+ cardSettingsDialog.showModal();
+}
+$('close-card-settings').onclick=$('back-card-settings').onclick=()=>cardSettingsDialog.close();
 function openDiscovery(id,automatic=false){
  if(view!=='play'||modalInUse||dialog.open||!game||(!automatic&&(game.finished||game.locked))||!Array.from(game.matched).some(i=>game.deck[i]===id))return;
  const place=places.find(p=>p.id===id);if(!place)return;
@@ -292,17 +336,15 @@ function openDiscovery(id,automatic=false){
    renderDiscoveryCard(nextPlace);
    currentGame.historyCursor=index+1;
   };
-  const back=modalButton('Voltar',()=>change(-1),false);
-  back.classList.add('discovery-nav');
-  back.setAttribute('aria-label','Voltar à ficha anterior');
-  const next=modalButton('Próximo',()=>change(1),false);
-  next.classList.add('discovery-nav');
-  next.setAttribute('aria-label','Próxima ficha');
-  $('modal-actions').append(back,next);
+  $('modal-actions').append(
+   discoveryControl('previous','Voltar à ficha anterior','Reveja a ficha anterior na ordem das descobertas.',()=>change(-1)),
+   discoveryControl('next','Próxima ficha','Avance para a próxima ficha descoberta.',()=>change(1))
+  );
  }
- const exit=modalButton(game.finished?'Ver resultado':'Voltar ao jogo',()=>dialog.close());
- exit.classList.add('discovery-exit');
- $('modal-actions').append(exit);
+ $('modal-actions').append(
+  discoveryControl('settings','Configurações das fichas','Escolha quando as fichas históricas aparecem automaticamente.',openCardSettings),
+  discoveryControl(game.finished?'result':'exit',game.finished?'Ver resultado':'Voltar ao jogo',game.finished?'Feche a ficha e veja o resultado da fase.':'Feche a ficha e retome a partida.',()=>dialog.close(),true)
+ );
  return true;
 }
 $('discover').onclick=()=>{
@@ -331,7 +373,7 @@ for(const [id,description] of Object.entries(controlHelp)){
  };
 }
 document.addEventListener('click',event=>{
- if(activeControlHelp&&!event.target.closest('.control-help, .control-tip'))closeControlHelp();
+ if(activeControlHelp&&!event.target.closest('.game-controls .control-help, .control-tip'))closeControlHelp();
 });
 document.addEventListener('keydown',event=>{
  if(event.key==='Escape'&&activeControlHelp){
@@ -367,7 +409,7 @@ function prepareResult(){
 $('again').onclick=()=>startGame();
 function modalButton(label,fn,primary=true){const b=document.createElement('button');b.className='button '+(primary?'primary':'secondary');b.textContent=label;b.onclick=fn;return b}
 function openModal(title){
- closeControlHelp();closeMainMenu();
+ closeControlHelp();closeDiscoveryHelp();closeMainMenu();
  modalPause=view==='play'&&game&&!game.finished&&game.started!==null;
  if(modalPause)stopClock();
  $('modal-title').textContent=title;$('modal-content').replaceChildren();$('modal-actions').replaceChildren();modalInUse=true;if(!dialog.open)dialog.showModal();
@@ -375,6 +417,7 @@ function openModal(title){
 function openMessage(title,message){openModal(title);const p=document.createElement('p');p.textContent=message;$('modal-content').append(p);$('modal-actions').append(modalButton('Entendi',()=>dialog.close()))}
 $('close-modal').onclick=()=>dialog.close();
 dialog.addEventListener('close',()=>{
+ closeDiscoveryHelp();if(cardSettingsDialog.open)cardSettingsDialog.close();
  const resume=modalPause, finished=finalDiscoveryGame;
  modalPause=false;finalDiscoveryGame=null;modalInUse=false;
  if(finished&&game===finished&&view==='play'){show('result');return}
@@ -383,8 +426,7 @@ dialog.addEventListener('close',()=>{
 });
 $('pause').onclick=()=>{openModal('Partida pausada');const p=document.createElement('p');p.textContent='Seu tempo está pausado. Retome quando estiver pronto.';$('modal-content').append(p);$('modal-actions').append(modalButton('Retomar',()=>dialog.close()))};
 $('restart').onclick=()=>{openModal('Reiniciar partida?');const p=document.createElement('p');p.textContent='As cartas serão embaralhadas e o progresso desta partida será perdido.';$('modal-content').append(p);$('modal-actions').append(modalButton('Cancelar',()=>dialog.close(),false),modalButton('Reiniciar',()=>{modalPause=false;if(game){game.autoDiscovery=null;game.autoReady=false}dialog.close();startGame()}))};
-$('settings').onclick=()=>{
- openModal('Configurações');
+function buildDiscoverySettings(){
  const group=document.createElement('fieldset');group.className='discovery-settings';
  const legend=document.createElement('legend');legend.textContent='Fichas históricas';group.append(legend);
  const choices=[
@@ -400,7 +442,11 @@ $('settings').onclick=()=>{
   const caption=document.createElement('small');caption.textContent=detail;copy.append(strong,caption);
   label.append(input,copy);group.append(label);
  }
- $('modal-content').append(group);
+ return group;
+}
+$('settings').onclick=()=>{
+ openModal('Configurações');
+ $('modal-content').append(buildDiscoverySettings());
  $('modal-actions').append(modalButton('Fechar',()=>dialog.close()));
 };
 const aboutContent=[
