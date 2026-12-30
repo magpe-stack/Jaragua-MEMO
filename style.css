@@ -103,3 +103,61 @@ dialog{padding:0;border:0;border-radius:16px;background:var(--paper);color:var(-
 @media(max-width:570px){.masthead{flex-wrap:wrap;gap:3px;padding:7px 10px}.masthead nav{width:100%;justify-content:space-between}.masthead .brand{margin-bottom:1px}.masthead .nav-button{padding:8px 4px;font-size:12px}}
 @media(max-width:345px){.masthead .nav-button{padding:7px 3px;font-size:11px}.masthead nav{gap:0}}
 @media(max-height:460px){.discovery-settings{gap:4px}.discovery-choice{padding:6px 8px}.discovery-choice span{gap:1px}.discovery-choice small{font-size:11px}}
+
+/* v0.1.6 — jogo compacto: controles iconográficos, ajuda por toque e cartas maiores. */
+.app:has(#play:not([hidden])) footer{display:none}
+main:has(#play:not([hidden])){padding:8px clamp(8px,2vw,28px) max(8px,env(safe-area-inset-bottom))}
+.play{gap:6px}
+.game-head{position:relative;gap:8px;align-items:center}
+.game-heading{min-width:0}
+.game-head h1{font-size:clamp(21px,2.2vw,29px);line-height:1.05;letter-spacing:-.4px;margin:3px 0 0}
+.game-controls{display:flex;align-items:center;gap:5px;flex:none}
+.game-control{display:flex;align-items:center;background:var(--paper);border:1px solid #bdcbbd;border-radius:9px;flex:none}
+.control-action,.control-help{border:0;background:transparent;color:var(--green);display:grid;place-items:center;padding:0;touch-action:manipulation}
+.control-action{width:44px;height:44px;border-radius:8px 0 0 8px}
+.control-help{width:32px;height:44px;border-left:1px solid var(--line);border-radius:0 8px 8px 0}
+.control-action svg{width:24px;height:24px}
+.control-help svg{width:18px;height:18px}
+.control-action:not(:disabled):hover,.control-help:hover,.control-help[aria-expanded="true"]{background:#e3ecdc}
+.control-action:focus-visible,.control-help:focus-visible{outline-offset:-3px}
+.control-tip{position:absolute;top:calc(100% + 5px);right:0;z-index:5;width:min(100%,300px);padding:10px 12px;background:var(--paper);border:1px solid #92aa8d;border-radius:9px;color:var(--ink);font-size:13px;line-height:1.35;box-shadow:0 5px 18px #17382d35}
+.game-foot{min-height:0}
+@media(max-width:760px){
+ main:has(#play:not([hidden])){padding:5px max(5px,env(safe-area-inset-left)) max(5px,env(safe-area-inset-bottom))}
+ .play{gap:5px}
+ .game-head{grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:center}
+ .game-head h1{font-size:clamp(16px,4.3vw,22px);line-height:1.05;margin:2px 0 0}
+ .game-heading .eyebrow{font-size:10px}
+ .game-controls{gap:3px;grid-column:2;grid-row:1}
+ .control-action{width:40px;height:40px}
+ .control-help{width:27px;height:40px}
+ .control-action svg{width:23px;height:23px}
+ .control-help svg{width:17px;height:17px}
+ .game-head .stats{grid-column:1/-1;grid-row:2;padding:4px 0;border-radius:7px}
+ .stats strong{font-size:18px}
+ .stats span{font-size:10px}
+ .stats>div{gap:1px}
+ /* Mantém as mensagens para leitores de tela sem reservar uma linha no tabuleiro. */
+ .game-foot{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .app:has(#play:not([hidden])) .masthead{padding-block:4px;gap:1px}
+ .app:has(#play:not([hidden])) .nav-button{padding-block:7px}
+}
+@media(max-width:350px){
+ .game-head h1{font-size:15px}
+ .game-controls{gap:2px}
+ .control-action{width:36px;height:40px}
+ .control-help{width:25px;height:40px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ main:has(#play:not([hidden])){padding:4px max(6px,env(safe-area-inset-left)) max(4px,env(safe-area-inset-bottom))}
+ .game-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px}
+ .game-head h1{font-size:19px}
+ .game-head .stats{grid-column:2;grid-row:1;padding:4px 0}
+ .game-controls{grid-column:3;grid-row:1}
+ .control-action{width:38px;height:38px}
+ .control-help{width:27px;height:38px}
+ .stats span{font-size:10px}.stats strong{font-size:17px}.stats>div{padding:0 6px}
+ .game-foot{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .app:has(#play:not([hidden])) .masthead{padding-block:3px;flex-wrap:nowrap}
+ .app:has(#play:not([hidden])) .masthead nav{width:auto}
+}

@@ -32,11 +32,11 @@ function harness(seed={}){
 test('starts directly from phase catalog; archive is locked before completing and no presentation screen remains',()=>{
  const h=harness(),{nodes:n}=h;assert.equal(h.evalJS('view'),'catalog');assert.equal(n.catalog.hidden,false);assert.equal(n.study.hidden,true);assert.equal(n['phase-grid'].children[0].disabled,false);assert.equal(n['phase-grid'].children[1].disabled,true);
  n.collection.click();assert.equal(n['phase-grid'].children[0].disabled,true);n['phase-grid'].children[0].click();assert.equal(h.evalJS('view'),'catalog');n['catalog-back'].click();h.phase();
- assert.equal(h.evalJS('view'),'play');assert.equal(n.board.children.length,24);assert.equal(n.study.hidden,true);assert.equal(n.discover.hidden,true);
+ assert.equal(h.evalJS('view'),'play');assert.equal(n.board.children.length,24);assert.equal(n.study.hidden,true);assert.equal(n.discover.disabled,true);
  assert.doesNotMatch(html,/id="review"/);
 });
 test('matched pairs reveal optional educational information, pause time and never change game counters',()=>{
- const h=harness({'jaragua-memo-discovery-mode-v1':'manual'}),{nodes:n}=h;h.phase();h.tick(4000);const pair=h.match(0);assert.equal(h.evalJS('game.pairs'),1);assert.equal(h.evalJS('game.moves'),1);assert.equal(n.discover.hidden,false);assert.match(n['game-message'].textContent,/Pico do Jaraguá/);
+ const h=harness({'jaragua-memo-discovery-mode-v1':'manual'}),{nodes:n}=h;h.phase();h.tick(4000);const pair=h.match(0);assert.equal(h.evalJS('game.pairs'),1);assert.equal(h.evalJS('game.moves'),1);assert.equal(n.discover.disabled,false);assert.match(n['game-message'].textContent,/Pico do Jaraguá/);
  n.board.children[pair[0]].click();assert.equal(n.modal.open,true);assert.equal(h.evalJS('game.started'),null);assert.match(n['modal-title'].textContent,/Pico do Jaraguá/);assert.match(n['modal-content'].textContent,/Ilustração aproximada por IA/);
  const elapsed=h.evalJS('elapsed()');h.tick(60000);assert.equal(h.evalJS('elapsed()'),elapsed);n['modal-actions'].children[0].click();assert.equal(n.modal.open,false);h.tick(1000);assert.equal(h.evalJS('elapsed()'),elapsed+1000);assert.equal(h.evalJS('game.pairs'),1);assert.equal(h.evalJS('game.moves'),1);assert.equal(n.board.children[pair[0]].disabled,false);
  n.discover.click();assert.equal(n.modal.open,true);n['close-modal'].click();assert.equal(n.modal.open,false);
@@ -51,7 +51,7 @@ test('complete all pairs, records persist before result animation; result unlock
  assert.equal(h.evalJS('game.finished'),true);assert.equal(h.evalJS('archiveUnlocked(phases[0])'),true);assert.equal(h.evalJS('unlocked(phases[1])'),true);assert.equal(h.evalJS('archiveUnlocked(phases[1])'),false);
  assert.deepEqual(JSON.parse(h.mem.get('jaragua-memo-progress-v1')),[1]);assert.equal(JSON.parse(h.mem.get('jaragua-memo-fase1-record-v1')).points,1200);h.tick(420);assert.equal(h.evalJS('view'),'result');
  n['view-acervo'].click();assert.equal(h.evalJS('view'),'study');assert.match(n['study-title'].textContent,/Acervo/);assert.equal(n.prev.textContent,'Voltar');assert.equal(n['study-cards'].children.length,3);n.prev.click();assert.equal(h.evalJS('view'),'result');
- n.again.click();assert.equal(h.evalJS('view'),'play');assert.equal(h.evalJS('game.pairs'),0);assert.equal(n.discover.hidden,true);assert.equal(h.evalJS('archiveUnlocked(phases[0])'),true);
+ n.again.click();assert.equal(h.evalJS('view'),'play');assert.equal(h.evalJS('game.pairs'),0);assert.equal(n.discover.disabled,true);assert.equal(h.evalJS('archiveUnlocked(phases[0])'),true);
 });
 test('archive of a completed phase can be consulted during another game without changing deck or progress',()=>{
  const h=harness({'jaragua-memo-progress-v1':[1],'jaragua-memo-discovery-mode-v1':'manual'});const {nodes:n}=h;h.evalJS('phases[1].cards = historicalPlaces.map(p=>({...p}))');n['play-menu'].click();h.phase(1);
@@ -63,7 +63,7 @@ test('archive of a completed phase can be consulted during another game without 
 test('legacy records still unlock completed archives; service worker version includes all existing illustrations',()=>{
  const h=harness({'jaragua-memo-fase1-record-v1':{points:1000,time:12345,moves:15}});assert.equal(h.evalJS('archiveUnlocked(phases[0])'),true);
  h.nodes.collection.click();assert.equal(h.nodes['phase-grid'].children[0].disabled,false);assert.equal(h.nodes['phase-grid'].children[1].disabled,true);
- const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.5'/);assert.match(sw,/length: 12/);
+ const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.6'/);assert.match(sw,/length: 12/);
  for(let i=1;i<=12;i++)assert.ok(fs.existsSync(path.join(root,'assets',String(i).padStart(2,'0')+'.webp')));
 });
 
@@ -126,4 +126,19 @@ test('Estrada Turística card uses revised visitor information without estimated
  assert.match(n['modal-content'].textContent,/refúgio natural em meio à metrópole/);
  assert.doesNotMatch(n['modal-content'].textContent,/1960/);
  assert.doesNotMatch(read('README.md'),/década de 1960/);
+});
+test('icon help toggles independently of action and preserves the game',()=>{
+ const h=harness(),n=h.nodes;h.phase();assert.equal(n.discover.disabled,true);
+ n['help-discover'].click();assert.equal(n['control-tip'].hidden,false);assert.match(n['control-tip'].textContent,/último par/);assert.equal(n['help-discover'].attributes['aria-expanded'],'true');
+ n['help-pause'].click();assert.match(n['control-tip'].textContent,/cronômetro/);assert.equal(n['help-discover'].attributes['aria-expanded'],'false');assert.equal(n.modal.open,false);assert.notEqual(h.evalJS('game.started'),null);
+ n['help-pause'].click();assert.equal(n['control-tip'].hidden,true);
+ n['help-restart'].click();assert.equal(n['control-tip'].hidden,false);n.restart.click();assert.equal(n['control-tip'].hidden,true);assert.equal(n.modal.open,true);assert.equal(h.evalJS('game.moves'),0);
+});
+test('responsive board fits available area and keeps all 24 square cards',()=>{
+ const h=harness(),n=h.nodes;h.phase();
+ for(const [w,height] of [[310,355],[350,430],[380,600],[420,650],[550,205],[700,240],[1200,540]]){
+  n['board-zone'].clientWidth=w;n['board-zone'].clientHeight=height;h.evalJS('fitBoard()');
+  const cols=Number(n.board.style['--cols']),card=parseInt(n.board.style['--card']),gap=parseInt(n.board.style['--gap']),rows=24/cols;
+  assert.equal(rows*cols,24);assert.ok(card>0);assert.ok(cols*card+(cols-1)*gap<=w);assert.ok(rows*card+(rows-1)*gap<=height);
+ }
 });

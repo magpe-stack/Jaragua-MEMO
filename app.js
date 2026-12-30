@@ -53,7 +53,7 @@ function selectNav(){
  $('play-menu').classList.toggle('active',view==='play'||view==='result'||(view==='catalog'&&catalogMode==='play'));
  $('collection').classList.toggle('active',view==='study'||(view==='catalog'&&catalogMode==='archive'));
 }
-function show(id){view=id;['catalog','study','play','result'].forEach(s=>$(s).hidden=s!==id);selectNav();requestAnimationFrame(()=>{if(id==='study')renderStudy();if(id==='play')fitBoard();if(id==='catalog')renderCatalog()});}
+function show(id){closeControlHelp();view=id;['catalog','study','play','result'].forEach(s=>$(s).hidden=s!==id);selectNav();requestAnimationFrame(()=>{if(id==='study')renderStudy();if(id==='play')fitBoard();if(id==='catalog')renderCatalog()});}
 function archiveUnlocked(phase){return unlocked(phase)&&ready(phase)&&completedPhases.has(phase.id)}
 function renderCatalog(){
  if(view!=='catalog')return;
@@ -174,7 +174,7 @@ function startGame(){
  const b=document.createElement('button');b.type='button';b.className='tile';b.setAttribute('aria-label','Carta '+(i+1)+' virada para baixo');
  const flip=document.createElement('span');flip.className='flip';const back=document.createElement('span');back.className='side back';back.innerHTML='<span class="brand-mark" aria-hidden="true"><i></i></span>';const front=document.createElement('span');front.className='side front';const img=document.createElement('img');img.src=places[id].img;img.alt='';img.draggable=false;front.append(img);flip.append(back,front);b.append(flip);b.addEventListener('click',()=>choose(i));board.append(b);
  });
- $('game-message').textContent='Vire duas cartas para encontrar um par.';$('discover').hidden=true;updateStats();show('play');startClock();requestAnimationFrame(fitBoard);
+ $('game-message').textContent='Vire duas cartas para encontrar um par.';$('discover').disabled=true;$('discover').setAttribute('aria-label','História (disponível após encontrar um par)');updateStats();show('play');startClock();requestAnimationFrame(fitBoard);
 }
 function resumeGame(){show('play');if(!presentPendingDiscovery())startClock();}
 function setTile(i,state){
@@ -193,7 +193,7 @@ function choose(i){
  if(game.deck[a]===game.deck[b]){
  game.matched.add(a);game.matched.add(b);game.pairs++;setTile(a,'matched');setTile(b,'matched');game.open=[];
  const place=places[game.deck[a]];game.lastFound=place.id;$('game-message').textContent='Par encontrado: '+place.name+'.';
- $('discover').hidden=false;$('discover').setAttribute('aria-label','Conhecer a história de '+place.name);$('discover').title='Conhecer a história de '+place.name;
+ $('discover').disabled=false;$('discover').setAttribute('aria-label','Conhecer a história de '+place.name);
  updateStats();
  const completed=game.pairs===12;
  if(completed){game.locked=true;stopClock();game.finished=true;completedPhases.add(game.phaseId);safeStore.set(progressKey,[...completedPhases]);prepareResult()}
@@ -235,11 +235,39 @@ function openDiscovery(id,automatic=false){
  $('modal-actions').append(modalButton(automatic?'Continuar':'Voltar ao jogo',()=>dialog.close()));
 }
 $('discover').onclick=()=>{if(game&&game.lastFound!==null)openDiscovery(game.lastFound)};
+// Ajuda contextual por toque ou teclado, sem acionar ou redimensionar a partida.
+const controlHelp = {
+ discover: 'História: consulte a ficha do último par encontrado. Disponível após descobrir um par.',
+ pause: 'Pausar: interrompa temporariamente a partida e o cronômetro.',
+ restart: 'Reiniciar: embaralhe as cartas e recomece esta fase após confirmar.'
+};
+let activeControlHelp=null;
+function closeControlHelp(){
+ if(!activeControlHelp)return;
+ $('help-'+activeControlHelp).setAttribute('aria-expanded','false');
+ $('control-tip').hidden=true;activeControlHelp=null;
+}
+for(const [id,description] of Object.entries(controlHelp)){
+ $('help-'+id).onclick=()=>{
+  const same=activeControlHelp===id;
+  closeControlHelp();if(same)return;
+  activeControlHelp=id;$('control-tip').textContent=description;
+  $('control-tip').hidden=false;$('help-'+id).setAttribute('aria-expanded','true');
+ };
+}
+document.addEventListener('click',event=>{
+ if(activeControlHelp&&!event.target.closest('.control-help, .control-tip'))closeControlHelp();
+});
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&activeControlHelp){
+  const trigger=$('help-'+activeControlHelp);closeControlHelp();trigger.focus();event.preventDefault();
+ }
+});
 function fitBoard(){
  if(view!=='play')return;
  const zone=$('board-zone'),w=zone.clientWidth,h=zone.clientHeight;
  if(w<1||h<1)return;
- const gap=Math.max(4,Math.min(12,Math.floor(Math.min(w,h)*.018)));
+ const gap=w<=600||h<=480?4:Math.max(4,Math.min(12,Math.floor(Math.min(w,h)*.018)));
  let best={size:0,cols:4};
  let candidates=w<h?[4,3,6,2,8,12]:[6,8,4,12,3,24];
  for(const cols of candidates){const rows=24/cols,size=Math.floor(Math.min((w-gap*(cols-1))/cols,(h-gap*(rows-1))/rows));if(size>best.size)best={size,cols}}
@@ -263,6 +291,7 @@ function prepareResult(){
 $('again').onclick=()=>startGame();
 function modalButton(label,fn,primary=true){const b=document.createElement('button');b.className='button '+(primary?'primary':'secondary');b.textContent=label;b.onclick=fn;return b}
 function openModal(title){
+ closeControlHelp();
  modalPause=view==='play'&&game&&!game.finished&&game.started!==null;
  if(modalPause)stopClock();
  $('modal-title').textContent=title;$('modal-content').replaceChildren();$('modal-actions').replaceChildren();modalInUse=true;if(!dialog.open)dialog.showModal();
