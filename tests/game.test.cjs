@@ -67,7 +67,7 @@ test('archive of a completed phase can be consulted during another game without 
 test('legacy records still unlock completed archives; service worker version includes all existing illustrations',()=>{
  const h=harness({'jaragua-memo-fase1-record-v1':{points:1000,time:12345,moves:15}});assert.equal(h.evalJS('archiveUnlocked(phases[0])'),true);
  h.nodes.collection.click();assert.equal(h.nodes['phase-grid'].children[0].disabled,false);assert.equal(h.nodes['phase-grid'].children[1].disabled,true);
- const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.11'/);assert.match(sw,/length: 12/);
+ const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.12'/);assert.match(sw,/length: 12/);
  for(let i=1;i<=12;i++)assert.ok(fs.existsSync(path.join(root,'assets',String(i).padStart(2,'0')+'.webp')));
 });
 
@@ -124,11 +124,11 @@ test('discovery history is phase-scoped, including cards sharing the same local 
  assert.equal(h.nodes.modal.open,true);assert.deepEqual(JSON.parse(h.mem.get(SEEN)),['1:0','2:0']);
 });
 
-test('Estrada Turística card uses revised visitor information without estimated illustration date',()=>{
+test('Estrada Turística card uses revised road history without estimated illustration date',()=>{
  const h=harness(),n=h.nodes;h.phase();h.match(7);h.tick(520);
  assert.equal(n['modal-title'].textContent,'Estrada Turística do Jaraguá');
- assert.match(n['modal-content'].textContent,/refúgio natural em meio à metrópole/);
- assert.doesNotMatch(n['modal-content'].textContent,/1960/);
+ assert.match(n['modal-content'].textContent,/Em 1964/);
+ assert.doesNotMatch(n['modal-content'].textContent,/ilustração.*196[0-9]/i);
  assert.doesNotMatch(read('README.md'),/década de 1960/);
 });
 test('icon help toggles independently of action and preserves the game',()=>{
@@ -269,4 +269,25 @@ test('phase one soundtrack follows clock, mute preference, navigation and restar
 test('music is exclusive to phase one and automatically pauses on discovered pair reading',()=>{
  const h=harness(),n=h.nodes;h.phase();h.match(0);assert.equal(n['phase-music'].paused,true);h.tick(520);assert.equal(n.modal.open,true);cardActions(n).at(-1).click();assert.equal(n['phase-music'].paused,false);
  const other=harness({[MODE]:'manual','jaragua-memo-progress-v1':[1]});other.evalJS('phases[1].cards=historicalPlaces.map(p=>({...p}))');other.nodes['play-menu'].click();other.phase(1);assert.equal(other.nodes['phase-music'].paused,true);
+});
+
+test('revised phase one and all twelve phase two descriptions are present; missing art cannot launch a game',()=>{
+ const h=harness({'jaragua-memo-progress-v1':[1]});
+ const history=JSON.parse(h.evalJS('JSON.stringify(historicalPlaces)'));
+ assert.match(history[4].description,/aldeamento de Barueri/);
+ assert.match(history[6].description,/Coral da Paz/);
+ assert.match(history[7].description,/oito quilômetros/);
+ const cards=JSON.parse(h.evalJS('JSON.stringify(phases[1].cards)'));
+ assert.equal(cards.length,12);
+ assert.equal(new Set(cards.map(card=>card.name)).size,12);
+ assert.equal(cards.every((card,i)=>card.id===i&&card.description.trim().split(/\s+/).length<=50&&card.img===null),true);
+ assert.match(cards[1].description,/Camocim de São Félix/);
+ assert.match(cards[3].description,/Vila Chica Luísa/);
+ assert.match(cards[10].description,/dezembro de 1998/);
+ assert.match(cards[11].description,/julho de 2014/);
+ assert.equal(h.evalJS('unlocked(phases[1])'),true);
+ assert.equal(h.evalJS('ready(phases[1])'),false);
+ assert.match(h.nodes['phase-grid'].children[1].textContent,/Em preparação/);
+ assert.equal(h.nodes['phase-grid'].children[1].disabled,true);
+ h.phase(1);assert.equal(h.evalJS('view'),'catalog');
 });

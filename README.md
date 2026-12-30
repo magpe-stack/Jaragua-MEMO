@@ -1,4 +1,4 @@
-# Jaraguá MEMO — v0.1.11
+# Jaraguá MEMO — v0.1.12
 
 Jogo educativo da memória sobre a história e o patrimônio do distrito do Jaraguá, um dos 96 distritos da cidade de São Paulo. Esta versão contém a **Fase 1 — Lugares históricos**, com 12 ilustrações, 12 fichas educativas e 24 cartas embaralhadas.
 
@@ -31,8 +31,14 @@ A versão do aplicativo e do cache é definida em `version.js`; incremente `JARA
 - Os menus **Jogar** e **Acervo** apresentam as quatro primeiras fases planejadas.
 - A primeira fase está disponível desde o início, mas o acervo completo de cada fase só é liberado depois de encontrar seus 12 pares. Ao concluir a fase, a próxima partida é desbloqueada, e o acervo da fase concluída pode ser aberto diretamente no resultado ou pelo menu **Acervo**. Conteúdo ainda não produzido aparece como **Em preparação**, sem acesso a fichas ou partidas inexistentes.
 - O progresso, os recordes e os desbloqueios são guardados no navegador (não há sincronização entre dispositivos). O recorde da versão 0.1.0 continua válido.
-- Fases previstas: Lugares históricos, Lugares contemporâneos, Personagens históricos e Viajantes. Nesta versão, apenas a primeira contém as 12 cartas definitivas.
+- Fases previstas: Lugares históricos, Lugares contemporâneos, Personagens históricos e Viajantes. Nesta versão, a primeira contém as 12 cartas ilustradas; a segunda já contém as 12 fichas textuais revisadas, mas permanece em preparação até a inclusão das ilustrações.
 - As 12 imagens fornecidas foram convertidas para WebP de 900 × 900 pixels para reduzir o tamanho do jogo.
+
+## Atualização v0.1.12
+
+- Revisão histórica de três fichas da Fase 1.
+- Cadastro dos 12 textos de Lugares contemporâneos (Fase 2), aguardando ilustrações.
+- Preservação da trilha sonora, das preferências, dos recordes e dos desbloqueios anteriores.
 
 ## Trilha sonora
 
@@ -52,6 +58,9 @@ A carta do Alambique dos Irmãos Vivan é uma reconstrução artística hipotét
 - [Memória local, incluindo comentário sobre o alambique](https://jaraguasp.blogspot.com/2016/10/bairro-jaragua-completa-125-anos.html)
 - [Decreto nº 20.967 de 4 de junho de 1985 (denominação da praça)](https://legislacao.prefeitura.sp.gov.br/decreto-20967-de-4-de-junho-de-1985)
 - [Tombamento da antiga pedreira](https://noticias.r7.com/sao-paulo/conpresp-aprova-tombamento-de-muro-de-antiga-pedreira-do-jaragua-17052019/)
+- [Relatório Anual do Governo do Estado de São Paulo de 2003 (CIC Oeste, dezembro de 1998)](https://portal.fazenda.sp.gov.br/acessoinformacao/Downloads/Relat%C3%B3rio-Anual-do-Governo-do-Estado/Relat%C3%B3rio%20Anual%20do%20Governo%20do%20Estado%20relatorio%20%202003.pdf#page=240)
+- [DATASUS — cadastro CECCO Jaraguá em 23/07/2014](https://cnes2.datasus.gov.br/Exibe_Ficha_Estabelecimento.asp?VCo_Unidade=3550307534876)
+- [Rede TEIA — unidade Pinheirinho](https://adesampa.com.br/teia/work/pinheirinho/)
 - Demais fontes institucionais consultadas durante o desenvolvimento dos resumos: Prefeitura de São Paulo, Condephaat, Funai, Arquidiocese de São Paulo, Movimento Apostólico de Schoenstatt e Plano de Manejo do Parque Estadual do Jaraguá.
 
 ## Licença e créditos
@@ -82,4 +91,4 @@ A carta do Alambique dos Irmãos Vivan é uma reconstrução artística hipotét
 
 Os testes automatizados em `tests/game.test.cjs` e `tests/system.test.cjs` verificam o início direto, o bloqueio do acervo, consultas e preferências de abertura, preservação do tempo e da pontuação, a última descoberta, os desbloqueios, a persistência e o menu Sistema/PWA. Execute `node --test tests/*.test.cjs` em ambiente Node.js, se desejar. Node.js não é necessário para publicar ou jogar.
 
-As 12 ilustrações e seus textos históricos foram preservados. Também verificam a ajuda contextual, o encaixe geométrico das 24 cartas em áreas de diferentes tamanhos, a rotação das fichas encontradas, a soma dos recordes de fases e os estados do menu hambúrguer. A conferência visual em navegador real ainda está pendente, pois o navegador de testes não iniciou neste ambiente.
+As 12 ilustrações foram preservadas e as fichas da Terra Indígena Jaraguá, Galeria Narciza e Estrada Turística do Jaraguá foram revisadas. Os 12 textos da fase 2 estão cadastrados no código, sem imagens provisórias. Os testes verificam também que essa fase não pode iniciar enquanto faltarem as ilustrações. Também verificam a ajuda contextual, o encaixe geométrico das 24 cartas em áreas de diferentes tamanhos, a rotação das fichas encontradas, a soma dos recordes de fases e os estados do menu hambúrguer. A conferência visual em navegador real ainda está pendente, pois o navegador de testes não iniciou neste ambiente.

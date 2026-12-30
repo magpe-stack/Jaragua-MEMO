@@ -29,7 +29,7 @@ function harness(remote, {standalone=false,offline=false}={}){
 }
 const flush=()=>new Promise(resolve=>setImmediate(resolve));
 test('Sistema contains only Verificar and Instalar; disclosure closes with Escape and outside click',()=>{
- const h=harness('0.1.11'),n=h.nodes;
+ const h=harness('0.1.12'),n=h.nodes;
  const options=read('index.html').match(/id="system-options" hidden>(.*?)<\/div>/)[1];
  assert.deepEqual([...options.matchAll(/<button[^>]*>([^<]*)<\/button>/g)].map(x=>x[1]),['Verificar','Instalar']);
  assert.equal(n['system-options'].hidden,true);
@@ -38,23 +38,23 @@ test('Sistema contains only Verificar and Instalar; disclosure closes with Escap
  n.system.click();h.document.handlers.click({target:{closest:()=>null}});assert.equal(n['system-options'].hidden,true);
 });
 test('version check reports current version using a fresh server request',async()=>{
- const h=harness('0.1.11');h.nodes.verify.click();await flush();
+ const h=harness('0.1.12');h.nodes.verify.click();await flush();
  const children=h.nodes['modal-content'].children;
- assert.equal(children[1].textContent,'Versão atual: 0.1.11');assert.equal(children[2].textContent,'Não há novas versões disponíveis.');
+ assert.equal(children[1].textContent,'Versão atual: 0.1.12');assert.equal(children[2].textContent,'Não há novas versões disponíveis.');
  assert.equal(h.request.opts.cache,'no-store');assert.ok(h.request.url.searchParams.has('verificar'));
 });
 test('offline checking never reports that the installation is up to date',async()=>{
- const h=harness('0.1.11',{offline:true});h.nodes.verify.click();await flush();
+ const h=harness('0.1.12',{offline:true});h.nodes.verify.click();await flush();
  assert.match(h.nodes['modal-content'].children[2].textContent,/Não foi possível verificar/);
 });
 test('newer server version offers manual update without immediate reload',async()=>{
- const h=harness('0.1.12');h.nodes.verify.click();await flush();
+ const h=harness('0.1.13');h.nodes.verify.click();await flush();
  const children=h.nodes['modal-content'].children;
- assert.equal(children[2].textContent,'Nova versão disponível: 0.1.12.');
+ assert.equal(children[2].textContent,'Nova versão disponível: 0.1.13.');
  assert.equal(children[3].children[0].textContent,'Atualizar');assert.equal(h.location.reloaded,undefined);
 });
 test('installed PWA retains Instalar menu option and provides confirmation',async()=>{
- const h=harness('0.1.11',{standalone:true});await h.nodes.install.click();
+ const h=harness('0.1.12',{standalone:true});await h.nodes.install.click();
  assert.match(h.message.msg,/já está instalado/);
 });
 test('service worker bypasses cache for explicit version request; activation waits for user command',async()=>{
@@ -65,7 +65,7 @@ test('service worker bypasses cache for explicit version request; activation wai
  let promise;
  handlers.install({waitUntil:p=>{promise=p}});await promise;assert.equal(skipped,0);assert.ok(added.some(r=>r.url.endsWith('/version.js')));
  handlers.fetch({request:new Request('https://example.test/Jaragua-MEMO/version.js?verificar=123'),respondWith:()=>assert.fail('Must use network')});
- handlers.message({data:{type:'GET_VERSION'},ports:[{postMessage:v=>{replied=v.version}}]});assert.equal(replied,'0.1.11');
+ handlers.message({data:{type:'GET_VERSION'},ports:[{postMessage:v=>{replied=v.version}}]});assert.equal(replied,'0.1.12');
  handlers.message({data:{type:'SKIP_WAITING'},waitUntil:p=>{promise=p}});await promise;assert.equal(skipped,1);
 });
 test('offline soundtrack supports complete and partial media reads from the cached MP3',async()=>{
