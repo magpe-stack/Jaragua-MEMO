@@ -24,6 +24,22 @@ const phases=[
 ];
 const phaseKey=id=>'jaragua-memo-fase'+id+'-record-v1';
 const progressKey='jaragua-memo-progress-v1';
+const discoveryModeKey='jaragua-memo-discovery-mode-v1';
+const discoverySeenKey='jaragua-memo-discovery-seen-v1';
+const validDiscoveryModes=['always','first','manual'];
+const savedDiscoveryMode=safeStore.get(discoveryModeKey);
+let discoveryMode=validDiscoveryModes.includes(savedDiscoveryMode)?savedDiscoveryMode:'first';
+const savedDiscoveries=safeStore.get(discoverySeenKey);
+const seenDiscoveries=new Set(Array.isArray(savedDiscoveries)?savedDiscoveries.filter(key=>typeof key==='string'):[]);
+function discoveryKey(phaseId,cardId){return phaseId+':'+cardId}
+function rememberDiscovery(phaseId,id){
+ const key=discoveryKey(phaseId,id);
+ if(!seenDiscoveries.has(key)){seenDiscoveries.add(key);safeStore.set(discoverySeenKey,[...seenDiscoveries])}
+}
+function shouldPresentDiscovery(phaseId,id){
+ return discoveryMode==='always'||(discoveryMode==='first'&&!seenDiscoveries.has(discoveryKey(phaseId,id)));
+}
+
 const savedProgress=safeStore.get(progressKey);
 const completedPhases=new Set(Array.isArray(savedProgress)?savedProgress.filter(id=>phases.some(p=>p.id===id)):[]);
 // Compatibilidade com os recordes de versões anteriores.
@@ -32,6 +48,7 @@ function unlocked(phase){const position=phases.indexOf(phase);return position>=0
 function ready(phase){return Array.isArray(phase.cards)&&phase.cards.length===12&&phase.cards.every((p,i)=>p.id===i&&p.name&&p.description&&p.img)}
 let currentPhase=phases[0],places=currentPhase.cards,view='catalog',archivePhase=null,archiveReturn='catalog',studyIndex=0,perPage=0,game=null,modalPause=false,aboutPage=0,catalogMode='play',catalogReturn=null;
 const dialog=$('modal');
+let finalDiscoveryGame=null, modalInUse=false;
 function selectNav(){
  $('play-menu').classList.toggle('active',view==='play'||view==='result'||(view==='catalog'&&catalogMode==='play'));
  $('collection').classList.toggle('active',view==='study'||(view==='catalog'&&catalogMode==='archive'));
@@ -71,6 +88,10 @@ function renderCatalog(){
  $('catalog-back').hidden=!isArchive&&!(game&&(catalogReturn==='play'||catalogReturn==='result'));
 }
 function showCatalog(mode){
+ // If a match just triggered an automatic discovery, finish that interaction first.
+ if(view==='play'&&game&&game.autoDiscovery!==null&&!dialog.open){
+  game.autoReady=true;presentPendingDiscovery();return;
+ }
  if(view==='play'||view==='result')catalogReturn=view;else if(view==='study'&&archiveReturn==='result')catalogReturn='result';
  if(game&&!game.finished)stopClock();
  catalogMode=mode;show('catalog');
@@ -140,13 +161,13 @@ function shuffled(){const list=places.flatMap(p=>[p.id,p.id]);for(let i=list.len
 function fmt(ms){const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function elapsed(){return game?game.elapsed+(game.started===null?0:performance.now()-game.started):0}
 function stopClock(){if(game&&game.started!==null){game.elapsed=elapsed();game.started=null;updateStats()}}
-function startClock(){if(game&&!game.finished&&game.started===null&&!document.hidden)game.started=performance.now()}
+function startClock(){if(game&&!game.finished&&game.autoDiscovery===null&&game.started===null&&!document.hidden&&!dialog.open)game.started=performance.now()}
 function updateStats(){if(!game)return;$('pairs').textContent=game.pairs+'/12';$('time').textContent=fmt(elapsed());$('moves').textContent=game.moves;$('score').textContent=Math.max(0,game.pairs*100-(game.moves-game.pairs)*10)}
 setInterval(()=>{if(game&&game.started!==null)updateStats()},250);
 function startGame(){
  if(!ready(currentPhase)||!unlocked(currentPhase))return;
  if(game?.pending)clearTimeout(game.pending);
- game={phaseId:currentPhase.id,deck:shuffled(),open:[],matched:new Set(),pairs:0,moves:0,elapsed:0,started:null,pending:null,locked:false,finished:false,lastFound:null};
+ game={phaseId:currentPhase.id,deck:shuffled(),open:[],matched:new Set(),pairs:0,moves:0,elapsed:0,started:null,pending:null,locked:false,finished:false,lastFound:null,autoDiscovery:null,autoReady:false};
  $('game-phase').textContent='FASE '+currentPhase.id;$('game-title').textContent=currentPhase.title;
  const board=$('board');board.replaceChildren();
  game.deck.forEach((id,i)=>{
@@ -155,7 +176,7 @@ function startGame(){
  });
  $('game-message').textContent='Vire duas cartas para encontrar um par.';$('discover').hidden=true;updateStats();show('play');startClock();requestAnimationFrame(fitBoard);
 }
-function resumeGame(){show('play');startClock();}
+function resumeGame(){show('play');if(!presentPendingDiscovery())startClock();}
 function setTile(i,state){
  const tile=$('board').children[i],place=places[game.deck[i]];
  tile.classList.toggle('open',state==='open');tile.classList.toggle('matched',state==='matched');
@@ -163,7 +184,7 @@ function setTile(i,state){
  tile.title=state==='matched'?'Conhecer a história: '+place.name:'';
 }
 function choose(i){
- if(view!=='play'||dialog.open||!game||game.finished||game.locked)return;
+ if(view!=='play'||modalInUse||dialog.open||!game||game.finished||game.locked)return;
  if(game.matched.has(i)){openDiscovery(game.deck[i]);return}
  if(game.open.includes(i))return;
  game.open.push(i);setTile(i,'open');
@@ -174,23 +195,44 @@ function choose(i){
  const place=places[game.deck[a]];game.lastFound=place.id;$('game-message').textContent='Par encontrado: '+place.name+'.';
  $('discover').hidden=false;$('discover').setAttribute('aria-label','Conhecer a história de '+place.name);$('discover').title='Conhecer a história de '+place.name;
  updateStats();
- if(game.pairs===12){game.locked=true;stopClock();game.finished=true;completedPhases.add(game.phaseId);safeStore.set(progressKey,[...completedPhases]);prepareResult();const finished=game;setTimeout(()=>{if(game===finished&&view==='play')show('result')},420)}
+ const completed=game.pairs===12;
+ if(completed){game.locked=true;stopClock();game.finished=true;completedPhases.add(game.phaseId);safeStore.set(progressKey,[...completedPhases]);prepareResult()}
+ if(shouldPresentDiscovery(game.phaseId,place.id)){
+  // The reveal and educational interlude never count against the player's time.
+  game.locked=true;game.autoDiscovery=place.id;game.autoReady=false;stopClock();
+  const matchedGame=game;
+  setTimeout(()=>{
+   if(game!==matchedGame||matchedGame.autoDiscovery!==place.id)return;
+   matchedGame.autoReady=true;presentPendingDiscovery();
+  },520);
+ }else if(completed){
+  const finished=game;
+  setTimeout(()=>{if(game===finished&&view==='play')show('result')},420);
+ }
  }else{
  game.locked=true;$('game-message').textContent='Não foi dessa vez. Tente outro par.';updateStats();
  const g=game;game.pending=setTimeout(()=>{if(game!==g)return;setTile(a,'down');setTile(b,'down');g.open=[];g.locked=false;g.pending=null},850);
  }
 }
-function openDiscovery(id){
- if(view!=='play'||dialog.open||!game||game.finished||game.locked||!Array.from(game.matched).some(i=>game.deck[i]===id))return;
+function presentPendingDiscovery(){
+ if(view!=='play'||modalInUse||dialog.open||!game||game.autoDiscovery===null||!game.autoReady)return false;
+ const id=game.autoDiscovery;game.autoDiscovery=null;game.autoReady=false;game.locked=game.finished;
+ openDiscovery(id,true);
+ return true;
+}
+function openDiscovery(id,automatic=false){
+ if(view!=='play'||modalInUse||dialog.open||!game||(!automatic&&(game.finished||game.locked))||!Array.from(game.matched).some(i=>game.deck[i]===id))return;
  const place=places.find(p=>p.id===id);if(!place)return;
+ rememberDiscovery(game.phaseId,id);
  openModal(place.name);
+ if(automatic){modalPause=!game.finished;finalDiscoveryGame=game.finished?game:null;}
  const card=document.createElement('div');card.className='discovery-card';
  const img=document.createElement('img');img.className='discovery-image';img.src=place.img;img.alt=place.name+' — '+place.kind;
  const copy=document.createElement('div');copy.className='discovery-copy';
  const desc=document.createElement('p');desc.textContent=place.description;
  const kind=document.createElement('p');kind.className='kind';kind.textContent=place.kind;
  copy.append(desc,kind);card.append(img,copy);$('modal-content').append(card);
- $('modal-actions').append(modalButton('Voltar ao jogo',()=>dialog.close()));
+ $('modal-actions').append(modalButton(automatic?'Continuar':'Voltar ao jogo',()=>dialog.close()));
 }
 $('discover').onclick=()=>{if(game&&game.lastFound!==null)openDiscovery(game.lastFound)};
 function fitBoard(){
@@ -223,19 +265,45 @@ function modalButton(label,fn,primary=true){const b=document.createElement('butt
 function openModal(title){
  modalPause=view==='play'&&game&&!game.finished&&game.started!==null;
  if(modalPause)stopClock();
- $('modal-title').textContent=title;$('modal-content').replaceChildren();$('modal-actions').replaceChildren();if(!dialog.open)dialog.showModal();
+ $('modal-title').textContent=title;$('modal-content').replaceChildren();$('modal-actions').replaceChildren();modalInUse=true;if(!dialog.open)dialog.showModal();
 }
 function openMessage(title,message){openModal(title);const p=document.createElement('p');p.textContent=message;$('modal-content').append(p);$('modal-actions').append(modalButton('Entendi',()=>dialog.close()))}
 $('close-modal').onclick=()=>dialog.close();
-dialog.addEventListener('close',()=>{if(modalPause&&view==='play')startClock();modalPause=false});
+dialog.addEventListener('close',()=>{
+ const resume=modalPause, finished=finalDiscoveryGame;
+ modalPause=false;finalDiscoveryGame=null;modalInUse=false;
+ if(finished&&game===finished&&view==='play'){show('result');return}
+ if(presentPendingDiscovery())return;
+ if(resume&&view==='play')startClock();
+});
 $('pause').onclick=()=>{openModal('Partida pausada');const p=document.createElement('p');p.textContent='Seu tempo está pausado. Retome quando estiver pronto.';$('modal-content').append(p);$('modal-actions').append(modalButton('Retomar',()=>dialog.close()))};
-$('restart').onclick=()=>{openModal('Reiniciar partida?');const p=document.createElement('p');p.textContent='As cartas serão embaralhadas e o progresso desta partida será perdido.';$('modal-content').append(p);$('modal-actions').append(modalButton('Cancelar',()=>dialog.close(),false),modalButton('Reiniciar',()=>{modalPause=false;dialog.close();startGame()}))};
+$('restart').onclick=()=>{openModal('Reiniciar partida?');const p=document.createElement('p');p.textContent='As cartas serão embaralhadas e o progresso desta partida será perdido.';$('modal-content').append(p);$('modal-actions').append(modalButton('Cancelar',()=>dialog.close(),false),modalButton('Reiniciar',()=>{modalPause=false;if(game){game.autoDiscovery=null;game.autoReady=false}dialog.close();startGame()}))};
+$('settings').onclick=()=>{
+ openModal('Configurações');
+ const group=document.createElement('fieldset');group.className='discovery-settings';
+ const legend=document.createElement('legend');legend.textContent='Fichas históricas';group.append(legend);
+ const choices=[
+  ['always','Sempre apresentar','Ao encontrar qualquer par.'],
+  ['first','Apenas na primeira descoberta','Uma vez por lugar; depois, consulte ao clicar.'],
+  ['manual','Somente ao clicar','Clique no par encontrado ou no botão História.']
+ ];
+ for(const [value,title,detail] of choices){
+  const label=document.createElement('label');label.className='discovery-choice';
+  const input=document.createElement('input');input.type='radio';input.name='discovery-mode';input.value=value;input.checked=discoveryMode===value;
+  input.addEventListener('change',()=>{if(input.checked){discoveryMode=value;safeStore.set(discoveryModeKey,value)}});
+  const copy=document.createElement('span');const strong=document.createElement('strong');strong.textContent=title;
+  const caption=document.createElement('small');caption.textContent=detail;copy.append(strong,caption);
+  label.append(input,copy);group.append(label);
+ }
+ $('modal-content').append(group);
+ $('modal-actions').append(modalButton('Fechar',()=>dialog.close()));
+};
 const aboutContent=[
  ['Sobre o jogo','Jaraguá MEMO é um jogo educativo da memória sobre a história e o patrimônio do distrito do Jaraguá, um dos 96 distritos da cidade de São Paulo. A primeira fase apresenta doze lugares históricos. As imagens são representações artísticas aproximadas feitas por IA, não fotografias nem reproduções documentais exatas. Podem apresentar diferenças de arquitetura, vegetação e outros detalhes.'],
  ['Licença e créditos','Jaraguá MEMO. Copyright © 2026 Magpe Stack. Todos os direitos reservados. Uso gratuito para jogar e instalar. Não é permitida a redistribuição, modificação, criação de versões derivadas ou comercialização sem autorização, respeitadas as exceções legais e os direitos de terceiros.',[['Licença proprietária','LICENSE.txt']]],
  ['Sobre as ilustrações','Imagens de referência foram fornecidas ao longo do projeto. A data da fotografia da Estrada Turística é estimada. O Alambique dos Irmãos Vivan é uma reconstrução artística hipotética: a disposição das construções, dos cultivos e dos equipamentos não está documentada. Os textos têm finalidade educativa.'],
  ['Referências históricas','A pesquisa baseou-se em publicações municipais, registros patrimoniais, estudos históricos, relatos de memória local e fontes institucionais.',[['Jaraguá SP Post','https://jaraguasp.blogspot.com/'],['Conpresp: antiga pedreira (R7)','https://noticias.r7.com/sao-paulo/conpresp-aprova-tombamento-de-muro-de-antiga-pedreira-do-jaragua-17052019/'],['Decreto nº 20.967/1985','https://legislacao.prefeitura.sp.gov.br/decreto-20967-de-4-de-junho-de-1985'],['Memórias locais: 125 anos','https://jaraguasp.blogspot.com/2016/10/bairro-jaragua-completa-125-anos.html']]],
- ['Como jogar','Escolha uma fase e vire duas cartas. Se forem iguais, elas permanecem reveladas. Clique em um par encontrado ou em História para conhecer o local; a leitura é opcional e pausa o cronômetro. Encontre os 12 pares para concluir a fase e liberar seu acervo e a próxima fase. Cada par vale 100 pontos; cada tentativa sem par desconta 10, até zero. O progresso fica salvo neste navegador.']
+ ['Como jogar','Escolha uma fase e vire duas cartas. Se forem iguais, elas permanecem reveladas. A ficha histórica abre automaticamente na primeira descoberta. Você também pode clicar em um par encontrado ou em História. Em Configurações, escolha quando as fichas devem abrir. A leitura pausa o cronômetro. Encontre os 12 pares para concluir a fase e liberar seu acervo e a próxima fase. Cada par vale 100 pontos; cada tentativa sem par desconta 10, até zero. O progresso fica salvo neste navegador.']
 ];
 function renderAbout(){
  const [title,desc,links]=aboutContent[aboutPage];$('modal-title').textContent=title;const body=$('modal-content');body.replaceChildren();const p=document.createElement('p');p.textContent=desc;body.append(p);

@@ -1,4 +1,4 @@
-# Jaraguá MEMO — v0.1.3
+# Jaraguá MEMO — v0.1.4
 
 Jogo educativo da memória sobre a história e o patrimônio do distrito do Jaraguá, um dos 96 distritos da cidade de São Paulo. Esta versão contém a **Fase 1 — Lugares históricos**, com 12 ilustrações, 12 fichas educativas e 24 cartas embaralhadas.
 
@@ -23,7 +23,9 @@ A versão do aplicativo e do cache é definida em `version.js`; incremente `JARA
 
 - Interface responsiva: tabuleiro quadrado adaptado à largura e altura disponíveis, sem barras de rolagem.
 - O jogo abre no catálogo de fases; selecionar uma fase inicia a partida diretamente, sem apresentação obrigatória.
-- Ao encontrar um par, o nome aparece no rodapé. Clique em qualquer par revelado ou no botão **História** para abrir a ficha correspondente. A consulta é opcional e pausa o cronômetro, sem alterar pontuação ou tentativas.
+- Ao encontrar um par, as cartas permanecem reveladas e o nome aparece no rodapé. Na primeira descoberta de cada lugar, a ficha histórica abre automaticamente após um breve intervalo; o botão **Continuar** retorna à partida. O intervalo de revelação automática e o tempo de leitura não contam no cronômetro.
+- **Configurações > Fichas históricas** permite trocar o comportamento: Sempre apresentar, Apenas na primeira descoberta (padrão) ou Somente ao clicar. A preferência e as fichas já apresentadas são armazenadas no navegador, separadas por fase. Clique em qualquer par revelado ou no botão **História** para consultar novamente, sem alterar pontuação ou tentativas.
+- Na última descoberta automática da fase, o resultado só aparece depois de fechar a ficha; a conclusão e o recorde são gravados antes disso. As versões anteriores não registravam quais fichas foram apresentadas, por isso a primeira descoberta após migrar para a v0.1.4 poderá abrir automaticamente mesmo em uma fase já concluída.
 - Durante a partida, cada par correto vale 100 pontos e cada tentativa incorreta desconta 10 pontos, até o mínimo de zero.
 - Cronômetro, tentativas, pares, resultado, pausa, recomeço e consulta opcional das descobertas.
 - Os menus **Jogar** e **Acervo** apresentam as quatro primeiras fases planejadas.
@@ -72,6 +74,6 @@ A carta do Alambique dos Irmãos Vivan é uma reconstrução artística hipotét
 
 ## Validação desta versão
 
-Os seis testes automatizados em `tests/game.test.cjs` verificam o início direto, o bloqueio do acervo, consultas opcionais com pausa do cronômetro, pontuação, desbloqueio após conclusão, recordes legados e preservação da partida. Execute `node --test tests/game.test.cjs` em ambiente Node.js, se desejar. Node.js não é necessário para publicar ou jogar.
+Os testes automatizados em `tests/game.test.cjs` e `tests/system.test.cjs` verificam o início direto, o bloqueio do acervo, consultas e preferências de abertura, preservação do tempo e da pontuação, a última descoberta, os desbloqueios, a persistência e o menu Sistema/PWA. Execute `node --test tests/*.test.cjs` em ambiente Node.js, se desejar. Node.js não é necessário para publicar ou jogar.
 
 As 12 ilustrações e seus textos históricos foram preservados. A conferência visual em navegador real ainda está pendente.
