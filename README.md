@@ -1,6 +1,6 @@
-# Jaraguá MEMO — v0.1.0
+# Jaraguá MEMO — v0.1.2
 
-Jogo educativo da memória sobre a história e o patrimônio do bairro Jaraguá, São Paulo. Esta primeira versão contém a **Fase 1 — Lugares históricos**, com 12 ilustrações, 12 fichas educativas e 24 cartas embaralhadas.
+Jogo educativo da memória sobre a história e o patrimônio do distrito do Jaraguá, um dos 96 distritos da cidade de São Paulo. Esta versão contém a **Fase 1 — Lugares históricos**, com 12 ilustrações, 12 fichas educativas e 24 cartas embaralhadas.
 
 ## Publicação pelo GitHub Desktop
 
@@ -20,10 +20,14 @@ A atualização do cache é gerenciada pela versão em `sw.js`; incremente `APP_
 ## Regras e interface
 
 - Interface responsiva: tabuleiro quadrado adaptado à largura e altura disponíveis, sem barras de rolagem.
-- Antes da fase, as 12 cartas são apresentadas em fichas paginadas, com resumos de até 50 palavras.
+- O jogo abre no catálogo de fases; selecionar uma fase inicia a partida diretamente, sem apresentação obrigatória.
+- Ao encontrar um par, o nome aparece no rodapé. Clique em qualquer par revelado ou no botão **História** para abrir a ficha correspondente. A consulta é opcional e pausa o cronômetro, sem alterar pontuação ou tentativas.
 - Durante a partida, cada par correto vale 100 pontos e cada tentativa incorreta desconta 10 pontos, até o mínimo de zero.
-- Cronômetro, tentativas, pares, resultado, pausa, recomeço e revisão da apresentação.
-- O acervo é desbloqueado após a primeira vitória. Recorde e desbloqueio são guardados no navegador (não há sincronização entre dispositivos).
+- Cronômetro, tentativas, pares, resultado, pausa, recomeço e consulta opcional das descobertas.
+- Os menus **Jogar** e **Acervo** apresentam as quatro primeiras fases planejadas.
+- A primeira fase está disponível desde o início, mas o acervo completo de cada fase só é liberado depois de encontrar seus 12 pares. Ao concluir a fase, a próxima partida é desbloqueada, e o acervo da fase concluída pode ser aberto diretamente no resultado ou pelo menu **Acervo**. Conteúdo ainda não produzido aparece como **Em preparação**, sem acesso a fichas ou partidas inexistentes.
+- O progresso, os recordes e os desbloqueios são guardados no navegador (não há sincronização entre dispositivos). O recorde da versão 0.1.0 continua válido.
+- Fases previstas: Lugares históricos, Lugares contemporâneos, Personagens históricos e Viajantes. Nesta versão, apenas a primeira contém as 12 cartas definitivas.
 - As 12 imagens fornecidas foram convertidas para WebP de 900 × 900 pixels para reduzir o tamanho do jogo.
 
 ## Transparência das ilustrações
@@ -40,6 +44,16 @@ A carta do Alambique dos Irmãos Vivan é uma reconstrução artística hipotét
 - [Tombamento da antiga pedreira](https://noticias.r7.com/sao-paulo/conpresp-aprova-tombamento-de-muro-de-antiga-pedreira-do-jaragua-17052019/)
 - Demais fontes institucionais consultadas durante o desenvolvimento dos resumos: Prefeitura de São Paulo, Condephaat, Funai, Arquidiocese de São Paulo, Movimento Apostólico de Schoenstatt e Plano de Manejo do Parque Estadual do Jaraguá.
 
+## Licença e créditos
+
+**Copyright © 2026 Magpe Stack. Todos os direitos reservados.** Consulte [LICENSE.txt](LICENSE.txt) para as condições de uso. O projeto não adota uma licença de código aberto.
+
+## Links oficiais
+
+- [Aplicativo](https://magpe-stack.github.io/Jaragua-MEMO/)
+- [Repositório](https://github.com/magpe-stack/Jaragua-MEMO)
+- [Documentação](https://github.com/magpe-stack/Jaragua-MEMO/blob/main/README.md)
+
 ## Estrutura
 
 - `index.html` — interface.
@@ -50,4 +64,11 @@ A carta do Alambique dos Irmãos Vivan é uma reconstrução artística hipotét
 - `sw.js` — cache e uso offline.
 - `assets/` — ilustrações.
 - `icons/` — ícones do aplicativo.
+- `LICENSE.txt` — licença proprietária.
 - `.nojekyll` — publicação estática pelo GitHub Pages.
+
+## Validação desta versão
+
+Os seis testes automatizados em `tests/game.test.cjs` verificam o início direto, o bloqueio do acervo, consultas opcionais com pausa do cronômetro, pontuação, desbloqueio após conclusão, recordes legados e preservação da partida. Execute `node --test tests/game.test.cjs` em ambiente Node.js, se desejar. Node.js não é necessário para publicar ou jogar.
+
+As 12 ilustrações e seus textos históricos foram preservados. A conferência visual em navegador real ainda está pendente.

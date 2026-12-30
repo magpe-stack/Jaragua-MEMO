@@ -1,25 +1,103 @@
 'use strict';
-const places=[
+const historicalPlaces=[
 ['Pico do Jaraguá','Com 1.135 metros de altitude, o Pico do Jaraguá é o ponto mais elevado do município de São Paulo. Referência geográfica desde o período colonial, testemunhou a exploração de ouro e tornou-se um dos principais símbolos naturais, turísticos e históricos da capital paulista.'],
 ['Casarão Afonso Sardinha','Associado ao bandeirante Afonso Sardinha e à exploração colonial de ouro, o casarão é tradicionalmente datado de 1580. Construído com a técnica de taipa de pilão, passou por alterações ao longo do tempo. É um patrimônio histórico protegido pelo Condephaat.'],
 ['Igreja Nossa Senhora da Conceição','Importante referência religiosa do Jaraguá, a igreja teve sua trajetória marcada pelos frades franciscanos, que iniciaram a construção de sua residência em 1947. Em 13 de junho de 1966, os Padres de Schoenstatt assumiram a paróquia, dando continuidade às atividades comunitárias.'],
-['Estação Ferroviária do Jaraguá','Inaugurada em 1º de outubro de 1891 pela São Paulo Railway, com o nome de Taipas, a estação desempenhou papel fundamental no desenvolvimento do bairro. Ao seu redor formou-se um núcleo urbano que contribuiu para a transformação da antiga região rural do Jaraguá.'],
+['Estação Ferroviária do Jaraguá','Inaugurada em 1º de outubro de 1891 pela São Paulo Railway, com o nome de Taipas, a estação desempenhou papel fundamental no desenvolvimento do distrito. Ao seu redor formou-se um núcleo urbano que contribuiu para a transformação da antiga região rural do Jaraguá.'],
 ['Terra Indígena Jaraguá','Território tradicional do povo Guarani, com vínculos com a história indígena da região. A ocupação contemporânea consolidou-se a partir da década de 1950. Suas aldeias preservam a língua, a espiritualidade, os conhecimentos ancestrais e a identidade cultural indígena.'],
 ['Parque Estadual do Jaraguá','Criado em 1961, o Parque Estadual do Jaraguá protege aproximadamente 492 hectares de vegetação, incluindo remanescentes da Mata Atlântica. Abriga trilhas, nascentes, espécies nativas e vestígios históricos da mineração colonial, conciliando conservação ambiental, educação e lazer.'],
 ['Galeria Narciza','A Galeria Narciza ocupa o imóvel que serviu como residência e ateliê do pintor Henrique Manzo. Seu nome homenageia sua esposa, Narciza. O espaço preserva pinturas, esculturas, móveis e objetos ligados à trajetória do artista e à memória cultural do Jaraguá.'],
 ['Estrada Turística do Jaraguá','Com aproximadamente 4,6 quilômetros de extensão, a Estrada Turística constitui o principal acesso viário ao Pico do Jaraguá. Seu percurso atravessa áreas de vegetação nativa e proporciona vistas panorâmicas. A ilustração remete possivelmente ao final da década de 1960.'],
 ['Antiga Pedreira do Jaraguá','Antiga área de extração de quartzo, cujos remanescentes testemunham o passado minerador do Jaraguá. Em 2019, o Conpresp aprovou o tombamento de um muro da antiga pedreira, reconhecendo sua importância para a preservação do patrimônio histórico e da memória das atividades econômicas locais.'],
-['Escola Isabel Vieira','Referência da memória educacional do Jaraguá, a escola recebeu o nome de Isabel Vieira por meio do Decreto nº 26.118, de 16 de julho de 1956. A homenageada foi professora e poetisa. A instituição integra as lembranças de diversas gerações de moradores do bairro.'],
+['Escola Isabel Vieira','Referência da memória educacional do Jaraguá, a escola recebeu o nome de Isabel Vieira por meio do Decreto nº 26.118, de 16 de julho de 1956. A homenageada foi professora e poetisa. A instituição integra as lembranças de diversas gerações de moradores do distrito.'],
 ['Santuário de Schoenstatt','Inaugurado em 31 de maio de 1969, o Santuário Sião da Unidade dos Corações no Pai foi o primeiro santuário de Schoenstatt construído na Região Sudeste do Brasil. Tornou-se um importante centro de peregrinação, espiritualidade e formação religiosa.'],
 ['Alambique dos Irmãos Vivan','Segundo registros de memória local, o estabelecimento produtor de aguardente ficava na área do atual Jardim Vivan, em meio a uma fazenda com plantações. A família é lembrada também na Praça Pedro Guilherme Vivan, denominada oficialmente em 1985. A arquitetura ilustrada é hipotética.']
 ].map(([name,description],id)=>({id,name,description,img:'assets/'+String(id+1).padStart(2,'0')+'.webp',kind:id===11?'Reconstrução hipotética por IA':'Ilustração aproximada por IA'}));
 const $=id=>document.getElementById(id);
 const safeStore={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-const key='jaragua-memo-fase1-record-v1';
-let completed=!!safeStore.get(key), view='study',studyMode='intro',studyIndex=0,perPage=0,game=null,modalPause=false,aboutPage=0;
+// Cadastre as 12 fichas de cada nova fase em cards para disponibilizar o conteúdo.
+const phases=[
+ {id:1,title:'Lugares históricos',cards:historicalPlaces},
+ {id:2,title:'Lugares contemporâneos',cards:null},
+ {id:3,title:'Personagens históricos',cards:null},
+ {id:4,title:'Viajantes',cards:null}
+];
+const phaseKey=id=>'jaragua-memo-fase'+id+'-record-v1';
+const progressKey='jaragua-memo-progress-v1';
+const savedProgress=safeStore.get(progressKey);
+const completedPhases=new Set(Array.isArray(savedProgress)?savedProgress.filter(id=>phases.some(p=>p.id===id)):[]);
+// Compatibilidade com os recordes de versões anteriores.
+for(const phase of phases)if(safeStore.get(phaseKey(phase.id)))completedPhases.add(phase.id);
+function unlocked(phase){const position=phases.indexOf(phase);return position>=0&&phases.slice(0,position).every(p=>completedPhases.has(p.id))}
+function ready(phase){return Array.isArray(phase.cards)&&phase.cards.length===12&&phase.cards.every((p,i)=>p.id===i&&p.name&&p.description&&p.img)}
+let currentPhase=phases[0],places=currentPhase.cards,view='catalog',archivePhase=null,archiveReturn='catalog',studyIndex=0,perPage=0,game=null,modalPause=false,aboutPage=0,catalogMode='play',catalogReturn=null;
 const dialog=$('modal');
-function selectNav(){ $('review').classList.toggle('active',view==='study'&&studyMode!=='archive');$('collection').classList.toggle('active',view==='study'&&studyMode==='archive'); }
-function show(id){view=id;['study','play','result'].forEach(s=>$(s).hidden=s!==id);selectNav();requestAnimationFrame(()=>{if(id==='study')renderStudy();if(id==='play')fitBoard()});}
+function selectNav(){
+ $('play-menu').classList.toggle('active',view==='play'||view==='result'||(view==='catalog'&&catalogMode==='play'));
+ $('collection').classList.toggle('active',view==='study'||(view==='catalog'&&catalogMode==='archive'));
+}
+function show(id){view=id;['catalog','study','play','result'].forEach(s=>$(s).hidden=s!==id);selectNav();requestAnimationFrame(()=>{if(id==='study')renderStudy();if(id==='play')fitBoard();if(id==='catalog')renderCatalog()});}
+function archiveUnlocked(phase){return unlocked(phase)&&ready(phase)&&completedPhases.has(phase.id)}
+function renderCatalog(){
+ if(view!=='catalog')return;
+ const isArchive=catalogMode==='archive';
+ $('catalog-title').textContent=isArchive?'Acervo':'Escolha uma fase';
+ $('catalog-description').textContent=isArchive?'Conclua uma fase para liberar seu acervo.':'Encontre os 12 pares para desbloquear a fase seguinte.';
+ $('catalog-count').textContent=completedPhases.size+' de '+phases.length+' concluídas';
+ $('catalog-progress').style.width=(completedPhases.size/phases.length*100)+'%';
+ const grid=$('phase-grid');
+ grid.replaceChildren(...phases.map(phase=>{
+  const available=unlocked(phase),hasCards=ready(phase),done=completedPhases.has(phase.id);
+  const active=game&&!game.finished&&game.phaseId===phase.id;
+  const canOpen=isArchive?archiveUnlocked(phase):available&&hasCards;
+  const button=document.createElement('button');button.type='button';button.className='phase-option';
+  button.disabled=!canOpen;button.classList.add(canOpen?'available':'unavailable');
+  const picture=document.createElement('div');picture.className='phase-picture';
+  if(canOpen){const img=document.createElement('img');img.src=phase.cards[0].img;img.alt='';picture.append(img)}
+  else {const icon=document.createElement('span');icon.className='phase-symbol';icon.textContent=available&&!hasCards?'…':'🔒';icon.setAttribute('aria-hidden','true');picture.append(icon)}
+  const details=document.createElement('div');details.className='phase-details';
+  const label=document.createElement('span');label.className='phase-label';label.textContent='Fase '+phase.id;
+  const title=document.createElement('strong');title.className='phase-title';title.textContent=phase.title;
+  const badge=document.createElement('span');badge.className='phase-status';
+  badge.textContent=!available?'Bloqueada':!hasCards?'Em preparação':isArchive?(done?'Liberado':'Conclua a fase'):active?'Em andamento':done?'Concluída':'Disponível';
+  if(done)badge.classList.add('done');
+  details.append(label,title,badge);button.append(picture,details);
+  button.setAttribute('aria-label','Fase '+phase.id+' — '+phase.title+' — '+badge.textContent);
+  button.onclick=()=>openPhase(phase,catalogMode);
+  return button;
+ }));
+ const next=phases.find(p=>unlocked(p)&&!completedPhases.has(p.id));
+ $('catalog-note').textContent=isArchive?'As fichas dos pares encontrados também podem ser lidas durante a partida.':next&&!ready(next)?'A fase '+next.id+' foi desbloqueada, mas seu conteúdo ainda está em preparação.':'As fases são liberadas em sequência.';
+ $('catalog-back').hidden=!isArchive&&!(game&&(catalogReturn==='play'||catalogReturn==='result'));
+}
+function showCatalog(mode){
+ if(view==='play'||view==='result')catalogReturn=view;else if(view==='study'&&archiveReturn==='result')catalogReturn='result';
+ if(game&&!game.finished)stopClock();
+ catalogMode=mode;show('catalog');
+}
+function openPhase(phase,mode){
+ if(mode==='archive'){if(archiveUnlocked(phase))enterArchive(phase);return}
+ if(!unlocked(phase)||!ready(phase))return;
+ const activate=()=>{
+  if(game&&!game.finished&&game.phaseId===phase.id){resumeGame();return}
+  if(currentPhase!==phase){if(game?.pending)clearTimeout(game.pending);game=null;currentPhase=phase;places=phase.cards;places.forEach(p=>{const img=new Image();img.src=p.img})}
+  startGame();
+ };
+ if(game&&!game.finished&&game.phaseId!==phase.id){
+  openModal('Trocar de fase?');
+  const p=document.createElement('p');p.textContent='O progresso da partida em andamento será perdido, mas as fases concluídas continuarão salvas.';
+  $('modal-content').append(p);
+  $('modal-actions').append(modalButton('Cancelar',()=>dialog.close(),false),modalButton('Trocar',()=>{modalPause=false;dialog.close();activate()}));
+ }else activate();
+}
+$('play-menu').onclick=()=>showCatalog('play');
+$('home').onclick=()=>showCatalog('play');
+$('collection').onclick=()=>showCatalog('archive');
+$('catalog-back').onclick=()=>{
+ if(game&&!game.finished&&catalogReturn==='play'){resumeGame();return}
+ if(game?.finished&&(catalogReturn==='result'||catalogReturn==='play')){show('result');return}
+ catalogReturn=null;showCatalog('play');
+};
 function studyPageSize(){
  const w=innerWidth,h=innerHeight;
  if(w>=1040&&h>=620)return 3;
@@ -27,15 +105,17 @@ function studyPageSize(){
  return 1;
 }
 function renderStudy(){
- if(view!=='study')return;
+ if(view!=='study'||!archivePhase||!archiveUnlocked(archivePhase))return;
+ const cards=archivePhase.cards;
  perPage=studyPageSize();studyIndex=Math.min(Math.floor(studyIndex/perPage)*perPage,12-perPage);
- const last=studyIndex+perPage>=places.length;
+ const last=studyIndex+perPage>=cards.length;
  $('study-cards').style.setProperty('--study-cols',perPage);
- $('study-title').textContent=studyMode==='archive'?'Acervo de lugares históricos':'Conheça o Jaraguá';
- $('study-subtitle').textContent=studyMode==='archive'?'Revisite as histórias das doze cartas.':'Explore as histórias por trás das cartas antes de jogar.';
+ $('study-phase').textContent='FASE '+archivePhase.id+' · '+archivePhase.title.toUpperCase();
+ $('study-title').textContent='Acervo: '+archivePhase.title;
+ $('study-subtitle').textContent='Revisite as histórias das doze cartas conquistadas.';
  $('study-count').textContent=(studyIndex+1)+(perPage>1?'–'+Math.min(studyIndex+perPage,12):'')+' de 12';
  $('study-progress').style.width=((studyIndex+perPage)/12*100)+'%';
- $('study-cards').replaceChildren(...places.slice(studyIndex,studyIndex+perPage).map(p=>{
+ $('study-cards').replaceChildren(...cards.slice(studyIndex,studyIndex+perPage).map(p=>{
  const article=document.createElement('article');article.className='study-card';
  const photo=document.createElement('div');photo.className='study-photo';const img=document.createElement('img');img.src=p.img;img.alt=p.name;photo.append(img);
  const copy=document.createElement('div');copy.className='study-copy';
@@ -43,52 +123,76 @@ function renderStudy(){
  const desc=document.createElement('p');desc.textContent=p.description;
  const kind=document.createElement('p');kind.className='kind';kind.textContent=p.kind;copy.append(h,desc,kind);article.append(photo,copy);return article;
  }));
- $('prev').disabled=studyIndex===0;
- $('next').textContent=last?(game&&!game.finished?'Retomar':studyMode==='archive'?'Jogar novamente':'Jogar'):'Próximo';
+ $('prev').textContent=studyIndex===0?'Voltar':'Anterior';$('prev').disabled=false;
+ $('next').textContent=last?'Voltar':'Próximo';
  const dots=$('dots');dots.replaceChildren();
  for(let i=0;i<12;i+=perPage){const b=document.createElement('button');b.className='dot'+(i===studyIndex?' active':'');b.setAttribute('aria-label','Cartas '+(i+1)+' a '+Math.min(i+perPage,12));b.setAttribute('aria-current',i===studyIndex?'page':'false');b.onclick=()=>{studyIndex=i;renderStudy()};dots.append(b)}
 }
-$('prev').onclick=()=>{studyIndex=Math.max(0,studyIndex-perPage);renderStudy()};
-$('next').onclick=()=>{if(studyIndex+perPage<12){studyIndex+=perPage;renderStudy()}else if(game&&!game.finished){resumeGame()}else{startGame()}};
-function enterStudy(mode='intro'){
- if(game&&!game.finished)stopClock();studyMode=mode;studyIndex=0;show('study');
+function leaveArchive(){if(archiveReturn==='result'&&game?.finished){show('result')}else{showCatalog('archive')}}
+$('prev').onclick=()=>{if(studyIndex===0){leaveArchive();return}studyIndex=Math.max(0,studyIndex-perPage);renderStudy()};
+$('next').onclick=()=>{if(studyIndex+perPage<12){studyIndex+=perPage;renderStudy()}else leaveArchive()};
+function enterArchive(phase,returnTo='catalog'){
+ if(!archiveUnlocked(phase))return;
+ if(game&&!game.finished)stopClock();archivePhase=phase;archiveReturn=returnTo;studyIndex=0;show('study');
 }
-$('home').onclick=()=>enterStudy(game&&!game.finished?'review':'intro');
-$('review').onclick=()=>enterStudy('review');
-$('collection').onclick=()=>{if(completed){enterStudy('archive')}else openMessage('Acervo','Encontre os 12 pares para desbloquear o acervo de lugares históricos. Você pode conhecer todas as cartas na apresentação.')};
-$('view-acervo').onclick=()=>enterStudy('archive');
+$('view-acervo').onclick=()=>{if(game?.finished)enterArchive(currentPhase,'result')};
 function shuffled(){const list=places.flatMap(p=>[p.id,p.id]);for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}return list;}
 function fmt(ms){const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function elapsed(){return game?game.elapsed+(game.started===null?0:performance.now()-game.started):0}
 function stopClock(){if(game&&game.started!==null){game.elapsed=elapsed();game.started=null;updateStats()}}
-function startClock(){if(game&&!game.finished&&game.started===null)game.started=performance.now()}
+function startClock(){if(game&&!game.finished&&game.started===null&&!document.hidden)game.started=performance.now()}
 function updateStats(){if(!game)return;$('pairs').textContent=game.pairs+'/12';$('time').textContent=fmt(elapsed());$('moves').textContent=game.moves;$('score').textContent=Math.max(0,game.pairs*100-(game.moves-game.pairs)*10)}
 setInterval(()=>{if(game&&game.started!==null)updateStats()},250);
 function startGame(){
+ if(!ready(currentPhase)||!unlocked(currentPhase))return;
  if(game?.pending)clearTimeout(game.pending);
- game={deck:shuffled(),open:[],matched:new Set(),pairs:0,moves:0,elapsed:0,started:null,pending:null,locked:false,finished:false};
+ game={phaseId:currentPhase.id,deck:shuffled(),open:[],matched:new Set(),pairs:0,moves:0,elapsed:0,started:null,pending:null,locked:false,finished:false,lastFound:null};
+ $('game-phase').textContent='FASE '+currentPhase.id;$('game-title').textContent=currentPhase.title;
  const board=$('board');board.replaceChildren();
  game.deck.forEach((id,i)=>{
  const b=document.createElement('button');b.type='button';b.className='tile';b.setAttribute('aria-label','Carta '+(i+1)+' virada para baixo');
  const flip=document.createElement('span');flip.className='flip';const back=document.createElement('span');back.className='side back';back.innerHTML='<span class="brand-mark" aria-hidden="true"><i></i></span>';const front=document.createElement('span');front.className='side front';const img=document.createElement('img');img.src=places[id].img;img.alt='';img.draggable=false;front.append(img);flip.append(back,front);b.append(flip);b.addEventListener('click',()=>choose(i));board.append(b);
  });
- $('game-message').textContent='Vire duas cartas para encontrar um par.';updateStats();show('play');startClock();requestAnimationFrame(fitBoard);
+ $('game-message').textContent='Vire duas cartas para encontrar um par.';$('discover').hidden=true;updateStats();show('play');startClock();requestAnimationFrame(fitBoard);
 }
 function resumeGame(){show('play');startClock();}
-function setTile(i,state){const tile=$('board').children[i];tile.classList.toggle('open',state==='open');tile.classList.toggle('matched',state==='matched');tile.disabled=state==='matched';tile.setAttribute('aria-label','Carta '+(i+1)+': '+(state==='down'?'virada para baixo':places[game.deck[i]].name+(state==='matched'?', par encontrado':'')))}
+function setTile(i,state){
+ const tile=$('board').children[i],place=places[game.deck[i]];
+ tile.classList.toggle('open',state==='open');tile.classList.toggle('matched',state==='matched');
+ tile.setAttribute('aria-label','Carta '+(i+1)+': '+(state==='down'?'virada para baixo':place.name+(state==='matched'?', par encontrado. Consultar história':'')));
+ tile.title=state==='matched'?'Conhecer a história: '+place.name:'';
+}
 function choose(i){
- if(view!=='play'||dialog.open||!game||game.finished||game.locked||game.matched.has(i)||game.open.includes(i))return;
+ if(view!=='play'||dialog.open||!game||game.finished||game.locked)return;
+ if(game.matched.has(i)){openDiscovery(game.deck[i]);return}
+ if(game.open.includes(i))return;
  game.open.push(i);setTile(i,'open');
  if(game.open.length===1){$('game-message').textContent='Encontre outra carta igual.';return}
  game.moves++;const [a,b]=game.open;
  if(game.deck[a]===game.deck[b]){
- game.matched.add(a);game.matched.add(b);game.pairs++;setTile(a,'matched');setTile(b,'matched');game.open=[];$('game-message').textContent='Par encontrado: '+places[game.deck[a]].name+'.';updateStats();
- if(game.pairs===12){game.locked=true;stopClock();game.finished=true;setTimeout(showResult,420)}
- } else {
+ game.matched.add(a);game.matched.add(b);game.pairs++;setTile(a,'matched');setTile(b,'matched');game.open=[];
+ const place=places[game.deck[a]];game.lastFound=place.id;$('game-message').textContent='Par encontrado: '+place.name+'.';
+ $('discover').hidden=false;$('discover').setAttribute('aria-label','Conhecer a história de '+place.name);$('discover').title='Conhecer a história de '+place.name;
+ updateStats();
+ if(game.pairs===12){game.locked=true;stopClock();game.finished=true;completedPhases.add(game.phaseId);safeStore.set(progressKey,[...completedPhases]);prepareResult();const finished=game;setTimeout(()=>{if(game===finished&&view==='play')show('result')},420)}
+ }else{
  game.locked=true;$('game-message').textContent='Não foi dessa vez. Tente outro par.';updateStats();
  const g=game;game.pending=setTimeout(()=>{if(game!==g)return;setTile(a,'down');setTile(b,'down');g.open=[];g.locked=false;g.pending=null},850);
  }
 }
+function openDiscovery(id){
+ if(view!=='play'||dialog.open||!game||game.finished||game.locked||!Array.from(game.matched).some(i=>game.deck[i]===id))return;
+ const place=places.find(p=>p.id===id);if(!place)return;
+ openModal(place.name);
+ const card=document.createElement('div');card.className='discovery-card';
+ const img=document.createElement('img');img.className='discovery-image';img.src=place.img;img.alt=place.name+' — '+place.kind;
+ const copy=document.createElement('div');copy.className='discovery-copy';
+ const desc=document.createElement('p');desc.textContent=place.description;
+ const kind=document.createElement('p');kind.className='kind';kind.textContent=place.kind;
+ copy.append(desc,kind);card.append(img,copy);$('modal-content').append(card);
+ $('modal-actions').append(modalButton('Voltar ao jogo',()=>dialog.close()));
+}
+$('discover').onclick=()=>{if(game&&game.lastFound!==null)openDiscovery(game.lastFound)};
 function fitBoard(){
  if(view!=='play')return;
  const zone=$('board-zone'),w=zone.clientWidth,h=zone.clientHeight;
@@ -101,17 +205,20 @@ function fitBoard(){
 }
 new ResizeObserver(()=>{if(view==='play')fitBoard()}).observe($('board-zone'));
 let resizeID;window.addEventListener('resize',()=>{clearTimeout(resizeID);resizeID=setTimeout(()=>{if(view==='study')renderStudy();if(view==='play')fitBoard()},80)});
-function showResult(){
+function prepareResult(){
  if(!game?.finished)return;
- const points=Math.max(0,1200-(game.moves-12)*10),best=safeStore.get(key),time=Math.round(game.elapsed);
+ const key=phaseKey(game.phaseId),points=Math.max(0,1200-(game.moves-12)*10),best=safeStore.get(key),time=Math.round(game.elapsed);
  const isRecord=!best||points>best.points||(points===best.points&&time<best.time);
  if(isRecord)safeStore.set(key,{points,time,moves:game.moves});
- completed=true;
+ completedPhases.add(game.phaseId);safeStore.set(progressKey,[...completedPhases]);
+ $('result-phase').textContent='FASE '+game.phaseId+' CONCLUÍDA';
+ $('result-description').textContent='Você encontrou os 12 pares da fase '+currentPhase.title+'.';
+ $('result').querySelector('.result-image').style.backgroundImage='url('+places[0].img+')';
  $('result-stats').replaceChildren(...[['Tempo',fmt(time)],['Tentativas',game.moves],['Pontos',points]].map(([label,value])=>{const div=document.createElement('div'),s=document.createElement('span'),b=document.createElement('strong');s.textContent=label;b.textContent=value;div.append(s,b);return div}));
- $('record').textContent=isRecord?'Novo recorde! As doze fichas estão disponíveis no acervo.':'As doze fichas estão disponíveis no acervo.';
- if(dialog.open)dialog.close();show('result');
+ const following=phases[phases.indexOf(currentPhase)+1];
+ $('record').textContent=(isRecord?'Novo recorde! ':'')+'Acervo desta fase liberado. '+(following?'Fase '+following.id+' desbloqueada.'+(ready(following)?'':' Conteúdo em preparação.'):'Todas as fases foram concluídas!');
 }
-$('again').onclick=()=>enterStudy('intro');
+$('again').onclick=()=>startGame();
 function modalButton(label,fn,primary=true){const b=document.createElement('button');b.className='button '+(primary?'primary':'secondary');b.textContent=label;b.onclick=fn;return b}
 function openModal(title){
  modalPause=view==='play'&&game&&!game.finished&&game.started!==null;
@@ -124,10 +231,11 @@ dialog.addEventListener('close',()=>{if(modalPause&&view==='play')startClock();m
 $('pause').onclick=()=>{openModal('Partida pausada');const p=document.createElement('p');p.textContent='Seu tempo está pausado. Retome quando estiver pronto.';$('modal-content').append(p);$('modal-actions').append(modalButton('Retomar',()=>dialog.close()))};
 $('restart').onclick=()=>{openModal('Reiniciar partida?');const p=document.createElement('p');p.textContent='As cartas serão embaralhadas e o progresso desta partida será perdido.';$('modal-content').append(p);$('modal-actions').append(modalButton('Cancelar',()=>dialog.close(),false),modalButton('Reiniciar',()=>{modalPause=false;dialog.close();startGame()}))};
 const aboutContent=[
- ['Sobre o jogo','Jaraguá MEMO é um jogo educativo da memória sobre a história e o patrimônio do bairro Jaraguá, em São Paulo. A primeira fase apresenta doze lugares históricos. As imagens são representações artísticas aproximadas feitas por IA, não fotografias nem reproduções documentais exatas. Podem apresentar diferenças de arquitetura, vegetação e outros detalhes.'],
+ ['Sobre o jogo','Jaraguá MEMO é um jogo educativo da memória sobre a história e o patrimônio do distrito do Jaraguá, um dos 96 distritos da cidade de São Paulo. A primeira fase apresenta doze lugares históricos. As imagens são representações artísticas aproximadas feitas por IA, não fotografias nem reproduções documentais exatas. Podem apresentar diferenças de arquitetura, vegetação e outros detalhes.'],
+ ['Licença e créditos','Jaraguá MEMO. Copyright © 2026 Magpe Stack. Todos os direitos reservados. Uso gratuito para jogar e instalar. Não é permitida a redistribuição, modificação, criação de versões derivadas ou comercialização sem autorização, respeitadas as exceções legais e os direitos de terceiros.',[['Licença proprietária','LICENSE.txt']]],
  ['Sobre as ilustrações','Imagens de referência foram fornecidas ao longo do projeto. A data da fotografia da Estrada Turística é estimada. O Alambique dos Irmãos Vivan é uma reconstrução artística hipotética: a disposição das construções, dos cultivos e dos equipamentos não está documentada. Os textos têm finalidade educativa.'],
  ['Referências históricas','A pesquisa baseou-se em publicações municipais, registros patrimoniais, estudos históricos, relatos de memória local e fontes institucionais.',[['Jaraguá SP Post','https://jaraguasp.blogspot.com/'],['Conpresp: antiga pedreira (R7)','https://noticias.r7.com/sao-paulo/conpresp-aprova-tombamento-de-muro-de-antiga-pedreira-do-jaragua-17052019/'],['Decreto nº 20.967/1985','https://legislacao.prefeitura.sp.gov.br/decreto-20967-de-4-de-junho-de-1985'],['Memórias locais: 125 anos','https://jaraguasp.blogspot.com/2016/10/bairro-jaragua-completa-125-anos.html']]],
- ['Como jogar','Leia as fichas da apresentação. Vire duas cartas; se forem iguais, elas permanecem reveladas. Encontre os 12 pares para concluir a fase. Cada par vale 100 pontos, e cada tentativa sem par desconta 10 pontos, até o mínimo de zero. O recorde e o desbloqueio do acervo ficam salvos neste navegador.']
+ ['Como jogar','Escolha uma fase e vire duas cartas. Se forem iguais, elas permanecem reveladas. Clique em um par encontrado ou em História para conhecer o local; a leitura é opcional e pausa o cronômetro. Encontre os 12 pares para concluir a fase e liberar seu acervo e a próxima fase. Cada par vale 100 pontos; cada tentativa sem par desconta 10, até zero. O progresso fica salvo neste navegador.']
 ];
 function renderAbout(){
  const [title,desc,links]=aboutContent[aboutPage];$('modal-title').textContent=title;const body=$('modal-content');body.replaceChildren();const p=document.createElement('p');p.textContent=desc;body.append(p);
@@ -139,4 +247,4 @@ $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await docume
 if(!document.fullscreenEnabled)$('fullscreen').hidden=true;
 document.addEventListener('visibilitychange',()=>{if(view==='play'&&game&&!game.finished){if(document.hidden)stopClock();else if(!dialog.open)startClock()}});
 places.forEach(p=>{const img=new Image();img.src=p.img});
-renderStudy();selectNav();
+renderCatalog();selectNav();

@@ -1,11 +1,11 @@
 'use strict';
 // Increment APP_VERSION whenever the application shell, data or images change.
-const APP_VERSION = '0.1.0';
+const APP_VERSION = '0.1.2';
 const SCOPE = self.registration.scope;
 const CACHE_PREFIX = 'jaragua-memo:' + SCOPE + ':';
 const CACHE_NAME = CACHE_PREFIX + APP_VERSION;
 const ASSETS = [
-  './','index.html','style.css','app.js','pwa.js','manifest.webmanifest',
+  './','index.html','style.css','app.js','pwa.js','manifest.webmanifest','LICENSE.txt',
   'icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png',
   ...Array.from({length: 12}, (_, i) => 'assets/' + String(i + 1).padStart(2, '0') + '.webp')
 ].map(path => new URL(path, SCOPE).href);
