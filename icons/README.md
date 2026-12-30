@@ -1,0 +1,79 @@
+# Jaraguá MEMO — v0.1.10
+
+Jogo educativo da memória sobre a história e o patrimônio do distrito do Jaraguá, um dos 96 distritos da cidade de São Paulo. Esta versão contém a **Fase 1 — Lugares históricos**, com 12 ilustrações, 12 fichas educativas e 24 cartas embaralhadas.
+
+## Publicação pelo GitHub Desktop
+
+1. Extraia o conteúdo do ZIP para a pasta do repositório local, deixando `index.html`, `manifest.webmanifest` e `sw.js` diretamente na raiz do repositório (não dentro de outra pasta).
+2. No GitHub Desktop, confira as alterações, faça o commit e envie com **Push origin** (ou publique o novo repositório com **Publish repository**).
+3. No GitHub, acesse **Settings > Pages**. Selecione a publicação por branch e configure `main` e `/ (root)`. Salve.
+4. Depois que o GitHub Pages publicar, acesse o endereço HTTPS informado na página de configurações.
+
+Nenhuma dependência, servidor local, banco de dados ou etapa de compilação é necessária.
+
+## Instalação PWA e modo offline
+
+O jogo possui um manifesto web, ícones para instalação e um service worker que prepara todos os recursos da primeira fase para uso offline. Na primeira visita ao endereço HTTPS, deixe a página carregar por completo com internet. O menu **Sistema > Instalar** utiliza o recurso de instalação do navegador, quando disponível; caso contrário, exibe instruções. A instalação e o cache offline dependem do navegador e de HTTPS. Abrir o arquivo localmente permite jogar, mas não instalar o PWA nem registrar seu service worker.
+
+**Sistema > Verificar** informa a versão atual e consulta a versão publicada, sem recorrer ao cache offline. Quando houver uma nova versão, o aplicativo prepara os recursos e oferece o botão Atualizar. Se houver uma partida inacabada, confirme antes de reiniciar o aplicativo. Os recordes e as fases concluídas permanecem no armazenamento local. Sem conexão, a janela informa que não pôde verificar.
+
+A versão do aplicativo e do cache é definida em `version.js`; incremente `JARAGUA_VERSION` a cada nova publicação. Para migrar de uma versão anterior à 0.1.3, feche todas as janelas e abas do jogo e abra-o novamente depois que o novo service worker tiver sido baixado.
+
+## Regras e interface
+
+- Interface responsiva: tabuleiro quadrado adaptado à largura e altura disponíveis, sem barras de rolagem.
+- O jogo abre no catálogo de fases; selecionar uma fase inicia a partida diretamente, sem apresentação obrigatória.
+- Ao encontrar um par, as cartas permanecem reveladas e seu nome é anunciado a leitores de tela (também exibido no desktop). Na primeira descoberta de cada lugar, a ficha histórica abre automaticamente após um breve intervalo; o botão **Voltar ao jogo** retorna à partida (ou **Ver resultado** na última descoberta após concluir a fase). O intervalo de revelação automática e o tempo de leitura não contam no cronômetro.
+- **Configurações > Fichas históricas** permite trocar o comportamento: Sempre apresentar, Apenas na primeira descoberta (padrão) ou Somente ao clicar. A preferência e as fichas já apresentadas são armazenadas no navegador, separadas por fase. Clique em qualquer par revelado para consultar sua ficha diretamente. Cada toque no ícone de livro (**História**) percorre as fichas dos pares encontrados na partida atual, em ordem de descoberta, e reinicia o ciclo após a última, sem alterar pontuação ou tentativas. A partir do segundo par, os botões **Voltar** e **Próximo** da própria ficha permitem percorrer ciclicamente as descobertas da partida, sem fechar a janela ou retomar o cronômetro. Os comandos da ficha são ícones com rótulos acessíveis e ajuda por interrogação acima à direita. A engrenagem abre as preferências de apresentação das fichas em uma janela auxiliar, mantendo a ficha atual e a pausa da partida.
+- Na última descoberta automática da fase, o resultado só aparece depois de fechar a ficha; a conclusão e o recorde são gravados antes disso. As versões anteriores não registravam quais fichas foram apresentadas, por isso a primeira descoberta após migrar para a v0.1.4 poderá abrir automaticamente mesmo em uma fase já concluída.
+- Durante a partida, cada par correto vale 100 pontos e cada tentativa incorreta desconta 10 pontos, até o mínimo de zero. O total no painel de dados da partida (também exibido junto ao progresso no catálogo e às estatísticas do resultado) soma os melhores resultados salvos das fases concluídas, incluindo recordes de versões anteriores. Rejogar uma fase só aumenta o total se o recorde de pontos melhorar, evitando contabilizar repetidamente a mesma fase.
+- Cronômetro, tentativas, pares e resultado. Os controles História (livro), Pausar e Reiniciar são representados por ícones, cada um acompanhado de um ícone de interrogação discreto e separado que abre uma explicação curta. História fica indisponível até encontrar o primeiro par. Na tela de partida, o rodapé geral foi removido; o aviso sobre IA permanece em Sobre, nas fichas históricas e no acervo. No celular e no desktop, a navegação fica dentro do menu hambúrguer no topo direito; o tabuleiro começa sempre 12 px abaixo do painel de dados, com a sobra de altura distribuída abaixo das cartas e uma margem inferior mínima de 12 px, além da área segura do dispositivo.
+- Os menus **Jogar** e **Acervo** apresentam as quatro primeiras fases planejadas.
+- A primeira fase está disponível desde o início, mas o acervo completo de cada fase só é liberado depois de encontrar seus 12 pares. Ao concluir a fase, a próxima partida é desbloqueada, e o acervo da fase concluída pode ser aberto diretamente no resultado ou pelo menu **Acervo**. Conteúdo ainda não produzido aparece como **Em preparação**, sem acesso a fichas ou partidas inexistentes.
+- O progresso, os recordes e os desbloqueios são guardados no navegador (não há sincronização entre dispositivos). O recorde da versão 0.1.0 continua válido.
+- Fases previstas: Lugares históricos, Lugares contemporâneos, Personagens históricos e Viajantes. Nesta versão, apenas a primeira contém as 12 cartas definitivas.
+- As 12 imagens fornecidas foram convertidas para WebP de 900 × 900 pixels para reduzir o tamanho do jogo.
+
+## Transparência das ilustrações
+
+As imagens são **representações artísticas aproximadas geradas por inteligência artificial**, a partir de referências fotográficas, informações históricas, descrições documentais e pesquisas bibliográficas. Não constituem fotografias, retratos históricos autênticos nem reproduções documentais exatas. Podem apresentar diferenças de arquitetura, vegetação, proporções e outros detalhes.
+
+A carta do Alambique dos Irmãos Vivan é uma reconstrução artística hipotética, com disposição de edificações, cultivos e equipamentos não comprovada. O texto do alambique é baseado em memória local; não atribui a Pedro Guilherme Vivan a fundação administrativa do distrito.
+
+## Referências
+
+- [Jaraguá SP Post](https://jaraguasp.blogspot.com/)
+- [Memória local, incluindo comentário sobre o alambique](https://jaraguasp.blogspot.com/2016/10/bairro-jaragua-completa-125-anos.html)
+- [Decreto nº 20.967 de 4 de junho de 1985 (denominação da praça)](https://legislacao.prefeitura.sp.gov.br/decreto-20967-de-4-de-junho-de-1985)
+- [Tombamento da antiga pedreira](https://noticias.r7.com/sao-paulo/conpresp-aprova-tombamento-de-muro-de-antiga-pedreira-do-jaragua-17052019/)
+- Demais fontes institucionais consultadas durante o desenvolvimento dos resumos: Prefeitura de São Paulo, Condephaat, Funai, Arquidiocese de São Paulo, Movimento Apostólico de Schoenstatt e Plano de Manejo do Parque Estadual do Jaraguá.
+
+## Licença e créditos
+
+**Copyright © 2026 Magpe Stack. Todos os direitos reservados.** Consulte [LICENSE.txt](LICENSE.txt) para as condições de uso. O projeto não adota uma licença de código aberto.
+
+## Links oficiais
+
+- [Aplicativo](https://magpe-stack.github.io/Jaragua-MEMO/)
+- [Repositório](https://github.com/magpe-stack/Jaragua-MEMO)
+- [Documentação](https://github.com/magpe-stack/Jaragua-MEMO/blob/main/README.md)
+
+## Estrutura
+
+- `index.html` — interface.
+- `style.css` — identidade visual e responsividade.
+- `app.js` — dados e lógica do jogo.
+- `pwa.js` — instalação no navegador.
+- `version.js` — versão do aplicativo e do cache offline.
+- `manifest.webmanifest` — metadados do PWA.
+- `sw.js` — cache e uso offline.
+- `assets/` — ilustrações.
+- `icons/` — ícones do aplicativo.
+- `LICENSE.txt` — licença proprietária.
+- `.nojekyll` — publicação estática pelo GitHub Pages.
+
+## Validação desta versão
+
+Os testes automatizados em `tests/game.test.cjs` e `tests/system.test.cjs` verificam o início direto, o bloqueio do acervo, consultas e preferências de abertura, preservação do tempo e da pontuação, a última descoberta, os desbloqueios, a persistência e o menu Sistema/PWA. Execute `node --test tests/*.test.cjs` em ambiente Node.js, se desejar. Node.js não é necessário para publicar ou jogar.
+
+As 12 ilustrações e seus textos históricos foram preservados. Também verificam a ajuda contextual, o encaixe geométrico das 24 cartas em áreas de diferentes tamanhos, a rotação das fichas encontradas, a soma dos recordes de fases e os estados do menu hambúrguer. A conferência visual em navegador real ainda está pendente, pois o navegador de testes não iniciou neste ambiente.

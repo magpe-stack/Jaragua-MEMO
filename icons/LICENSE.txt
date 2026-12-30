@@ -1,0 +1,26 @@
+JARAGUÁ MEMO — LICENÇA PROPRIETÁRIA DE USO
+Copyright © 2026 Magpe Stack. Todos os direitos reservados.
+
+O Jaraguá MEMO é um aplicativo disponibilizado gratuitamente para uso
+por seus jogadores. É permitido acessar, executar e instalar o PWA
+para sua finalidade educativa e recreativa, inclusive as cópias técnicas
+necessárias ao funcionamento e as exceções autorizadas por lei.
+
+Salvo autorização prévia e expressa do titular dos direitos, não é
+concedida licença para copiar com finalidade de redistribuição, publicar
+cópias em outras plataformas, modificar, remixar, criar ou distribuir
+versões derivadas, sublicenciar, vender ou explorar comercialmente
+o aplicativo ou seus elementos protegidos.
+
+A disponibilidade pública do código não constitui licença de código
+aberto nem autorização adicional de reutilização. Permanecem aplicáveis
+os termos do serviço de publicação (inclusive funcionalidades próprias
+do GitHub), as exceções legais e os direitos de terceiros.
+
+As ilustrações são representações artísticas aproximadas produzidas
+com inteligência artificial e não constituem documentos históricos
+autênticos. A reserva de direitos aplica-se aos elementos na medida
+em que sejam legalmente protegidos e de titularidade da Magpe Stack.
+
+O aplicativo é disponibilizado no estado em que se encontra, sem
+garantias adicionais, ressalvados os direitos assegurados em lei.

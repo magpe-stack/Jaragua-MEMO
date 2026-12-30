@@ -1,0 +1,253 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const root=path.join(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),src=read('app.js'),html=read('index.html');
+class Node{
+ constructor(tag='div'){this.tagName=tag;this.children=[];this._text='';this.className='';this.attributes={};this.listeners={};this.style={setProperty(k,v){this[k]=v}};this.hidden=false;this.disabled=false;this.open=false;this.clientWidth=900;this.clientHeight=530;
+  this.classList={toggle:(key,on)=>{const c=new Set(this.className.split(/\s+/).filter(Boolean));if(on===undefined)on=!c.has(key);on?c.add(key):c.delete(key);this.className=[...c].join(' ');return on},add:(key)=>this.classList.toggle(key,true),contains:key=>this.className.split(/\s+/).includes(key)};
+ }
+ set textContent(t){this._text=String(t);this.children=[]}
+ get textContent(){return this._text+this.children.map(n=>n.textContent).join('')}
+ append(...ns){ns.forEach(n=>{this.children.push(n);n.parent=this})}
+ replaceChildren(...ns){this._text='';this.children=[];this.append(...ns)}
+ get descendants(){return this.children.flatMap(n=>[n,...n.descendants])}
+ querySelector(s){return this.descendants.find(n=>s.startsWith('.')&&n.classList.contains(s.slice(1)))||null}
+ setAttribute(k,v){this.attributes[k]=String(v)}
+ addEventListener(k,fn){(this.listeners[k]??=[]).push(fn)}
+ focus(){this.focused=true}
+ click(){if(this.disabled||this.hidden)return;this.onclick?.();this.listeners.click?.forEach(f=>f())}
+ showModal(){this.open=true}
+ close(){if(!this.open)return;this.open=false;this.listeners.close?.forEach(f=>f())}
+}
+const cardActions=n=>n['modal-actions'].children.map(group=>group.children[0]);
+function harness(seed={}){
+ const nodes={};for(const m of html.matchAll(/<(\w+)[^>]*?\bid="([^"]+)"[^>]*>/g)){const n=new Node(m[1]);n.hidden=/\bhidden\b/.test(m[0]);nodes[m[2]]=n;}
+ const resultImage=new Node();resultImage.className='result-image';nodes.result.append(resultImage);
+ const mem=new Map(Object.entries(seed).map(([k,v])=>[k,JSON.stringify(v)]));let now=1000,id=0;const timers=new Map();
+ const context=vm.createContext({document:{getElementById:k=>nodes[k],createElement:tag=>new Node(tag),addEventListener(){},hidden:false,fullscreenEnabled:true},window:{addEventListener(){}},localStorage:{getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v)},innerWidth:1280,innerHeight:800,performance:{now:()=>now},Image:class{},ResizeObserver:class{observe(){}},requestAnimationFrame:f=>f(),setInterval(){},setTimeout:(f,ms)=>{timers.set(++id,{f,t:now+ms});return id},clearTimeout:n=>timers.delete(n)});
+ vm.runInContext(src,context);
+ const evalJS=code=>vm.runInContext(code,context);
+ function tick(ms){now+=ms;for(const [k,v] of [...timers])if(v.t<=now){timers.delete(k);v.f()}}
+ function phase(i=0){nodes['phase-grid'].children[i].click()}
+ const match=id=>{const pair=evalJS('game.deck').map((v,i)=>v===id?i:-1).filter(i=>i>=0);pair.forEach(i=>nodes.board.children[i].click());return pair}
+ return {nodes,evalJS,tick,phase,match,mem};
+}
+test('starts directly from phase catalog; archive is locked before completing and no presentation screen remains',()=>{
+ const h=harness(),{nodes:n}=h;assert.equal(h.evalJS('view'),'catalog');assert.equal(n.catalog.hidden,false);assert.equal(n.study.hidden,true);assert.equal(n['phase-grid'].children[0].disabled,false);assert.equal(n['phase-grid'].children[1].disabled,true);
+ n.collection.click();assert.equal(n['phase-grid'].children[0].disabled,true);n['phase-grid'].children[0].click();assert.equal(h.evalJS('view'),'catalog');n['catalog-back'].click();h.phase();
+ assert.equal(h.evalJS('view'),'play');assert.equal(n.board.children.length,24);assert.equal(n.study.hidden,true);assert.equal(n.discover.disabled,true);
+ assert.doesNotMatch(html,/id="review"/);
+});
+test('matched pairs reveal optional educational information, pause time and never change game counters',()=>{
+ const h=harness({'jaragua-memo-discovery-mode-v1':'manual'}),{nodes:n}=h;h.phase();h.tick(4000);const pair=h.match(0);assert.equal(h.evalJS('game.pairs'),1);assert.equal(h.evalJS('game.moves'),1);assert.equal(n.discover.disabled,false);assert.match(n['game-message'].textContent,/Pico do Jaraguá/);
+ n.board.children[pair[0]].click();assert.equal(n.modal.open,true);assert.equal(h.evalJS('game.started'),null);assert.match(n['modal-title'].textContent,/Pico do Jaraguá/);assert.match(n['modal-content'].textContent,/Ilustração aproximada por IA/);
+ const elapsed=h.evalJS('elapsed()');h.tick(60000);assert.equal(h.evalJS('elapsed()'),elapsed);cardActions(n).at(-1).click();assert.equal(n.modal.open,false);h.tick(1000);assert.equal(h.evalJS('elapsed()'),elapsed+1000);assert.equal(h.evalJS('game.pairs'),1);assert.equal(h.evalJS('game.moves'),1);assert.equal(n.board.children[pair[0]].disabled,false);
+ n.discover.click();assert.equal(n.modal.open,true);n['close-modal'].click();assert.equal(n.modal.open,false);
+ h.evalJS('openDiscovery(1)');assert.equal(n.modal.open,false);
+});
+test('misses still count; revealing a history does not remove open cards or reset game',()=>{
+ const h=harness({'jaragua-memo-discovery-mode-v1':'manual'}),{nodes:n}=h;h.phase();const deck=Array.from(h.evalJS('game.deck'));const a=deck.indexOf(0),b=deck.indexOf(1);n.board.children[a].click();n.board.children[b].click();assert.equal(h.evalJS('game.moves'),1);h.tick(850);assert.equal(h.evalJS('game.open.length'),0);assert.equal(h.evalJS('game.pairs'),0);
+ h.match(2);n.board.children[a].click();n.discover.click();assert.equal(n.modal.open,true);n['close-modal'].click();assert.equal(h.evalJS('game.open.length'),1);assert.equal(h.evalJS('game.open[0]'),a);assert.equal(h.evalJS('game.moves'),2);
+});
+test('complete all pairs, records persist before result animation; result unlocks full archive and replay is direct',()=>{
+ const h=harness({'jaragua-memo-discovery-mode-v1':'manual'}),{nodes:n}=h;h.phase();for(let i=0;i<12;i++){h.tick(200);h.match(i)}
+ assert.equal(h.evalJS('game.finished'),true);assert.equal(h.evalJS('archiveUnlocked(phases[0])'),true);assert.equal(h.evalJS('unlocked(phases[1])'),true);assert.equal(h.evalJS('archiveUnlocked(phases[1])'),false);
+ assert.deepEqual(JSON.parse(h.mem.get('jaragua-memo-progress-v1')),[1]);assert.equal(JSON.parse(h.mem.get('jaragua-memo-fase1-record-v1')).points,1200);h.tick(420);assert.equal(h.evalJS('view'),'result');
+ n['view-acervo'].click();assert.equal(h.evalJS('view'),'study');assert.match(n['study-title'].textContent,/Acervo/);assert.equal(n.prev.textContent,'Voltar');assert.equal(n['study-cards'].children.length,3);n.prev.click();assert.equal(h.evalJS('view'),'result');
+ n.again.click();assert.equal(h.evalJS('view'),'play');assert.equal(h.evalJS('game.pairs'),0);assert.equal(n.discover.disabled,true);assert.equal(h.evalJS('archiveUnlocked(phases[0])'),true);
+});
+test('archive of a completed phase can be consulted during another game without changing deck or progress',()=>{
+ const h=harness({'jaragua-memo-progress-v1':[1],'jaragua-memo-discovery-mode-v1':'manual'});const {nodes:n}=h;h.evalJS('phases[1].cards = historicalPlaces.map(p=>({...p}))');n['play-menu'].click();h.phase(1);
+ assert.equal(h.evalJS('currentPhase.id'),2);h.match(3);const deck=JSON.stringify(h.evalJS('game.deck'));
+ n.collection.click();assert.equal(n['phase-grid'].children[0].disabled,false);assert.equal(n['phase-grid'].children[1].disabled,true);h.phase(0);
+ assert.equal(h.evalJS('view'),'study');assert.equal(h.evalJS('archivePhase.id'),1);assert.equal(h.evalJS('currentPhase.id'),2);assert.equal(JSON.stringify(h.evalJS('game.deck')),deck);assert.equal(h.evalJS('game.pairs'),1);
+ n.prev.click();assert.equal(h.evalJS('view'),'catalog');n['catalog-back'].click();assert.equal(h.evalJS('view'),'play');assert.equal(h.evalJS('game.pairs'),1);assert.equal(JSON.stringify(h.evalJS('game.deck')),deck);
+});
+test('legacy records still unlock completed archives; service worker version includes all existing illustrations',()=>{
+ const h=harness({'jaragua-memo-fase1-record-v1':{points:1000,time:12345,moves:15}});assert.equal(h.evalJS('archiveUnlocked(phases[0])'),true);
+ h.nodes.collection.click();assert.equal(h.nodes['phase-grid'].children[0].disabled,false);assert.equal(h.nodes['phase-grid'].children[1].disabled,true);
+ const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.10'/);assert.match(sw,/length: 12/);
+ for(let i=1;i<=12;i++)assert.ok(fs.existsSync(path.join(root,'assets',String(i).padStart(2,'0')+'.webp')));
+});
+
+const MODE='jaragua-memo-discovery-mode-v1',SEEN='jaragua-memo-discovery-seen-v1';
+test('default first-discovery interlude waits for reveal, pauses time, and preserves scores',()=>{
+ const h=harness(),n=h.nodes;h.phase();h.tick(3500);const pair=h.match(0);
+ assert.equal(n.modal.open,false);assert.equal(h.evalJS('game.started'),null);const elapsed=h.evalJS('elapsed()');
+ const other=Array.from(h.evalJS('game.deck')).indexOf(1);n.board.children[other].click();assert.equal(h.evalJS('game.open.length'),0);
+ h.tick(519);assert.equal(n.modal.open,false);h.tick(1);assert.equal(n.modal.open,true);
+ assert.match(n['modal-title'].textContent,/Pico do Jaraguá/);assert.equal(cardActions(n).at(-1).attributes['aria-label'],'Voltar ao jogo');
+ h.tick(9000);assert.equal(h.evalJS('elapsed()'),elapsed);
+ cardActions(n).at(-1).click();h.tick(500);assert.equal(h.evalJS('elapsed()'),elapsed+500);
+ assert.equal(h.evalJS('game.pairs'),1);assert.equal(h.evalJS('game.moves'),1);assert.equal(n.score.textContent,'100');
+ assert.deepEqual(JSON.parse(h.mem.get(SEEN)),['1:0']);
+ n.board.children[pair[0]].click();assert.equal(n.modal.open,true);n['close-modal'].click();
+});
+test('first discovery is persisted across restarts; manual consultation remains accessible',()=>{
+ const h=harness({[SEEN]:['1:0']}),n=h.nodes;h.phase();h.match(0);h.tick(600);
+ assert.equal(n.modal.open,false);assert.notEqual(h.evalJS('game.started'),null);
+ n.discover.click();assert.equal(n.modal.open,true);n['close-modal'].click();
+ h.match(1);h.tick(520);assert.equal(n.modal.open,true);assert.deepEqual(JSON.parse(h.mem.get(SEEN)),['1:0','1:1']);
+});
+test('always and manual modes are selected via settings and saved',()=>{
+ const h=harness({[SEEN]:['1:0']}),n=h.nodes;
+ function select(mode){
+  n.settings.click();assert.equal(n.modal.open,true);
+  const radios=n['modal-content'].descendants.filter(node=>node.type==='radio');
+  assert.equal(radios.length,3);const radio=radios.find(node=>node.value===mode);radio.checked=true;
+  radio.listeners.change.forEach(fn=>fn());assert.equal(JSON.parse(h.mem.get(MODE)),mode);n['modal-actions'].children[0].click();
+ }
+ select('always');h.phase();h.match(0);h.tick(520);assert.equal(n.modal.open,true);n['close-modal'].click();
+ select('manual');h.match(1);h.tick(600);assert.equal(n.modal.open,false);n.discover.click();assert.equal(n.modal.open,true);n['close-modal'].click();n.discover.click();n['close-modal'].click();
+ assert.deepEqual(JSON.parse(h.mem.get(SEEN)),['1:0','1:1']);
+ select('first');h.evalJS('startGame()');h.match(1);h.tick(600);assert.equal(n.modal.open,false);
+});
+test('the final automatic discovery precedes the result and record is safely persisted',()=>{
+ const h=harness(),n=h.nodes;h.phase();for(let i=0;i<12;i++){h.tick(200);h.match(i);assert.equal(n.modal.open,false);h.tick(520);assert.equal(n.modal.open,true);if(i<11)cardActions(n).at(-1).click()}
+ assert.equal(h.evalJS('game.finished'),true);assert.equal(h.evalJS('view'),'play');assert.equal(JSON.parse(h.mem.get('jaragua-memo-fase1-record-v1')).points,1200);
+ h.tick(6000);assert.equal(h.evalJS('view'),'play');assert.equal(n.modal.open,true);
+ cardActions(n).at(-1).click();assert.equal(h.evalJS('view'),'result');assert.equal(h.evalJS('game.started'),null);
+});
+test('pending discovery defers when another modal is open; closing it does not resume timer early',()=>{
+ const h=harness(),n=h.nodes;h.phase();h.match(0);n.settings.click();assert.equal(n['modal-title'].textContent,'Configurações');h.tick(520);
+ assert.equal(n['modal-title'].textContent,'Configurações');assert.equal(h.evalJS('game.started'),null);
+ n['close-modal'].click();assert.match(n['modal-title'].textContent,/Pico do Jaraguá/);assert.equal(n.modal.open,true);
+ h.tick(600);assert.equal(h.evalJS('game.started'),null);cardActions(n).at(-1).click();assert.notEqual(h.evalJS('game.started'),null);
+});
+test('restart during pending reveal cancels the abandoned discovery, not the new game',()=>{
+ const h=harness(),n=h.nodes;h.phase();h.match(0);n.restart.click();n['modal-actions'].children[1].click();
+ h.tick(600);assert.equal(n.modal.open,false);assert.equal(h.evalJS('game.pairs'),0);assert.equal(h.mem.has(SEEN),false);assert.notEqual(h.evalJS('game.started'),null);
+});
+test('discovery history is phase-scoped, including cards sharing the same local ID',()=>{
+ const h=harness({[SEEN]:['1:0'],'jaragua-memo-progress-v1':[1]});h.evalJS('phases[1].cards = historicalPlaces.map(p=>({...p}))');h.nodes['play-menu'].click();h.phase(1);h.match(0);h.tick(520);
+ assert.equal(h.nodes.modal.open,true);assert.deepEqual(JSON.parse(h.mem.get(SEEN)),['1:0','2:0']);
+});
+
+test('Estrada Turística card uses revised visitor information without estimated illustration date',()=>{
+ const h=harness(),n=h.nodes;h.phase();h.match(7);h.tick(520);
+ assert.equal(n['modal-title'].textContent,'Estrada Turística do Jaraguá');
+ assert.match(n['modal-content'].textContent,/refúgio natural em meio à metrópole/);
+ assert.doesNotMatch(n['modal-content'].textContent,/1960/);
+ assert.doesNotMatch(read('README.md'),/década de 1960/);
+});
+test('icon help toggles independently of action and preserves the game',()=>{
+ const h=harness(),n=h.nodes;h.phase();assert.equal(n.discover.disabled,true);
+ n['help-discover'].click();assert.equal(n['control-tip'].hidden,false);assert.match(n['control-tip'].textContent,/ordem da descoberta/);assert.equal(n['help-discover'].attributes['aria-expanded'],'true');
+ n['help-pause'].click();assert.match(n['control-tip'].textContent,/cronômetro/);assert.equal(n['help-discover'].attributes['aria-expanded'],'false');assert.equal(n.modal.open,false);assert.notEqual(h.evalJS('game.started'),null);
+ n['help-pause'].click();assert.equal(n['control-tip'].hidden,true);
+ n['help-restart'].click();assert.equal(n['control-tip'].hidden,false);n.restart.click();assert.equal(n['control-tip'].hidden,true);assert.equal(n.modal.open,true);assert.equal(h.evalJS('game.moves'),0);
+});
+test('responsive board fits available area and keeps all 24 square cards',()=>{
+ const h=harness(),n=h.nodes;h.phase();
+ for(const [w,height] of [[310,355],[350,430],[380,600],[420,650],[550,205],[700,240],[1200,540]]){
+  n['board-zone'].clientWidth=w;n['board-zone'].clientHeight=height;h.evalJS('fitBoard()');
+  const cols=Number(n.board.style['--cols']),card=parseInt(n.board.style['--card']),gap=parseInt(n.board.style['--gap']),rows=24/cols;
+  assert.equal(rows*cols,24);assert.ok(card>0);assert.ok(cols*card+(cols-1)*gap<=w);assert.ok(rows*card+(rows-1)*gap<=height);
+ }
+});
+test('History rotates in discovery order, incorporates new pairs and resets on restart',()=>{
+ const h=harness({[MODE]:'manual'}),n=h.nodes;h.phase();
+ h.match(7);h.match(2);h.match(4);
+ function history(id){n.discover.click();assert.equal(n.modal.open,true);assert.equal(n['modal-title'].textContent,h.evalJS('places['+id+'].name'));n['close-modal'].click()}
+ history(7);history(2);history(4);history(7);history(2);
+ h.match(8);history(4);history(8);history(7);
+ assert.equal(h.evalJS('game.moves'),4);assert.equal(h.evalJS('game.pairs'),4);assert.equal(n.score.textContent,'400');
+ n.restart.click();n['modal-actions'].children[1].click();assert.equal(n.discover.disabled,true);assert.equal(h.evalJS('game.discoveries.length'),0);
+ h.match(6);history(6);
+});
+test('total score sums phase records, carries legacy scores, and does not duplicate replay',()=>{
+ const h=harness({[MODE]:'manual','jaragua-memo-fase1-record-v1':{points:1000,time:1000,moves:32},'jaragua-memo-fase2-record-v1':{points:800,time:3000,moves:52}}),n=h.nodes;
+ assert.equal(h.evalJS('totalPoints()'),1800);assert.equal(n['total-score'].textContent,(1800).toLocaleString('pt-BR'));
+ h.phase();h.match(0);assert.equal(h.evalJS('totalPoints()'),1800);
+ for(let i=1;i<12;i++)h.match(i);
+ assert.equal(h.evalJS('totalPoints()'),2000);assert.equal(n['total-score'].textContent,(2000).toLocaleString('pt-BR'));
+ h.tick(420);n.again.click();
+ for(let i=0;i<12;i++)h.match(i);
+ assert.equal(h.evalJS('totalPoints()'),2000);
+});
+test('hamburger opens and closes, navigation actions dismiss it without affecting record',()=>{
+ const h=harness(),n=h.nodes;
+ n['menu-toggle'].click();assert.equal(n.navigation.classList.contains('menu-open'),true);assert.equal(n['menu-toggle'].attributes['aria-expanded'],'true');
+ n['menu-toggle'].click();assert.equal(n.navigation.classList.contains('menu-open'),false);
+ n['menu-toggle'].click();n.collection.click();assert.equal(n.navigation.classList.contains('menu-open'),false);assert.equal(h.evalJS('catalogMode'),'archive');
+ n['menu-toggle'].click();n.settings.click();assert.equal(n.navigation.classList.contains('menu-open'),false);assert.equal(n.modal.open,true);
+});
+test('discovery modal shows navigation only with multiple pairs and cycles without resuming time',()=>{
+ const h=harness({[MODE]:'manual'}),n=h.nodes;h.phase();h.match(7);n.discover.click();
+ assert.deepEqual(cardActions(n).map(b=>b.attributes['aria-label']),['Configurações das fichas','Voltar ao jogo']);
+ cardActions(n).at(-1).click();h.match(2);h.match(4);h.tick(2300);
+ n.discover.click();assert.deepEqual(cardActions(n).map(b=>b.attributes['aria-label']),['Voltar à ficha anterior','Próxima ficha','Configurações das fichas','Voltar ao jogo']);
+ assert.equal(n['modal-title'].textContent,h.evalJS('places[2].name'));
+ const [back,next,,exit]=cardActions(n);
+ const elapsed=h.evalJS('elapsed()');
+ next.click();assert.equal(n['modal-title'].textContent,h.evalJS('places[4].name'));
+ next.click();assert.equal(n['modal-title'].textContent,h.evalJS('places[7].name'));
+ back.click();assert.equal(n['modal-title'].textContent,h.evalJS('places[4].name'));
+ h.tick(8000);assert.equal(h.evalJS('elapsed()'),elapsed);
+ assert.equal(n.modal.open,true);assert.equal(h.evalJS('game.pairs'),3);assert.equal(h.evalJS('game.moves'),3);
+ assert.equal(n.score.textContent,'300');
+ exit.click();assert.equal(n.modal.open,false);h.tick(1000);assert.equal(h.evalJS('elapsed()'),elapsed+1000);
+ n.discover.click();assert.equal(n['modal-title'].textContent,h.evalJS('places[7].name'));n['close-modal'].click();
+});
+test('automatic discovery navigation preserves pause and final phase transition',()=>{
+ const h=harness({[MODE]:'always'}),n=h.nodes;h.phase();
+ for(let i=0;i<12;i++){
+  h.match(i);h.tick(520);
+  assert.equal(n.modal.open,true);
+  const actions=cardActions(n);
+  if(i>0){
+   const elapsed=h.evalJS('elapsed()');
+   actions[0].click();assert.equal(n['modal-title'].textContent,h.evalJS('places['+(i-1)+'].name'));
+   h.tick(500);assert.equal(h.evalJS('elapsed()'),elapsed);
+  }
+  if(i===11){
+   assert.equal(actions.at(-1).attributes['aria-label'],'Ver resultado');
+   assert.equal(h.evalJS('view'),'play');assert.equal(h.evalJS('game.finished'),true);
+   assert.equal(h.evalJS('totalPoints()'),1200);
+  }
+  actions.at(-1).click();
+ }
+ assert.equal(h.evalJS('view'),'result');assert.equal(n.modal.open,false);assert.equal(h.evalJS('game.started'),null);
+});
+test('total is grouped with the four match statistics and synchronized with progress and result',()=>{
+ const h=harness({[MODE]:'manual','jaragua-memo-fase1-record-v1':{points:880,time:1000,moves:44}}),n=h.nodes;
+ const header=html.match(/<header\b[\s\S]*?<\/header>/)[0];
+ assert.doesNotMatch(header,/total-score/);
+ const panel=html.match(/<div class="stats"[\s\S]*?<div class="game-controls"/)[0];
+ assert.deepEqual([...panel.matchAll(/<strong id="([^"]+)"/g)].map(m=>m[1]),['pairs','time','moves','score','total-score']);
+ for(const id of ['total-score','catalog-total-score','result-total-score'])assert.equal(n[id].textContent,'880');
+ h.phase();for(let i=0;i<12;i++)h.match(i);h.tick(420);
+ for(const id of ['total-score','catalog-total-score','result-total-score'])assert.equal(n[id].textContent,(1200).toLocaleString('pt-BR'));
+ assert.equal(n['result-score'].textContent,'1200');
+ assert.equal(h.evalJS('view'),'result');
+});
+test('board uses a fixed top gap and top alignment instead of distributing vertical surplus above cards',()=>{
+ const css=read('style.css');
+ assert.match(css,/\.play\{--board-top-gap:12px;gap:var\(--board-top-gap\)\}/);
+ assert.match(css,/\.board-zone\{align-items:flex-start\}/);
+ assert.match(css,/\.game-head \.stats\{display:grid;grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
+});
+test('card controls are icons with accessible labels, touch help and settings that preserve the current card and timer',()=>{
+ const h=harness({[MODE]:'manual'}),n=h.nodes;h.phase();h.match(7);h.match(4);h.tick(1000);n.discover.click();
+ const title=n['modal-title'].textContent,elapsed=h.evalJS('elapsed()');
+ const controls=n['modal-actions'].children;
+ assert.equal(controls.length,4);
+ for(const group of controls){
+  const [action,help]=group.children;assert.equal(action.textContent,'');assert.match(action.innerHTML,/<svg/);
+  assert.ok(action.title);assert.ok(action.attributes['aria-label']);assert.ok(help.attributes['aria-label']);assert.equal(help.attributes['aria-controls'],'discovery-tip');
+ }
+ controls[0].children[1].click();assert.equal(n['discovery-tip'].hidden,false);assert.match(n['discovery-tip'].textContent,/anterior/);assert.equal(n['modal-title'].textContent,title);
+ controls[0].children[1].click();assert.equal(n['discovery-tip'].hidden,true);
+ cardActions(n)[2].click();assert.equal(n['card-settings-modal'].open,true);assert.equal(n.modal.open,true);
+ const radio=n['card-settings-body'].descendants.find(x=>x.type==='radio'&&x.value==='always');
+ radio.checked=true;radio.listeners.change.forEach(fn=>fn());
+ assert.equal(h.evalJS('discoveryMode'),'always');assert.equal(JSON.parse(h.mem.get(MODE)),'always');
+ h.tick(5000);assert.equal(h.evalJS('elapsed()'),elapsed);n['back-card-settings'].click();
+ assert.equal(n['card-settings-modal'].open,false);assert.equal(n.modal.open,true);assert.equal(n['modal-title'].textContent,title);
+ assert.equal(h.evalJS('elapsed()'),elapsed);cardActions(n).at(-1).click();h.tick(500);assert.equal(h.evalJS('elapsed()'),elapsed+500);
+});
+test('desktop hamburger uses global rules and is not closed merely on a desktop resize',()=>{
+ const css=read('style.css'),global=css.slice(css.indexOf('/* v0.1.10'));
+ assert.match(global,/\.menu-toggle\{display:grid/);
+ assert.match(global,/\.masthead nav,\.app:has\(#play:not\(\[hidden\]\)\) \.masthead nav\{display:none/);
+ assert.doesNotMatch(src,/innerWidth>900\)closeMainMenu/);
+});
