@@ -261,19 +261,47 @@ function presentPendingDiscovery(){
  openDiscovery(id,true);
  return true;
 }
-function openDiscovery(id,automatic=false){
- if(view!=='play'||modalInUse||dialog.open||!game||(!automatic&&(game.finished||game.locked))||!Array.from(game.matched).some(i=>game.deck[i]===id))return;
- const place=places.find(p=>p.id===id);if(!place)return;
- rememberDiscovery(game.phaseId,id);
- openModal(place.name);
- if(automatic){modalPause=!game.finished;finalDiscoveryGame=game.finished?game:null;}
+function renderDiscoveryCard(place){
+ $('modal-title').textContent=place.name;
+ rememberDiscovery(game.phaseId,place.id);
  const card=document.createElement('div');card.className='discovery-card';
  const img=document.createElement('img');img.className='discovery-image';img.src=place.img;img.alt=place.name+' — '+place.kind;
  const copy=document.createElement('div');copy.className='discovery-copy';
  const desc=document.createElement('p');desc.textContent=place.description;
  const kind=document.createElement('p');kind.className='kind';kind.textContent=place.kind;
- copy.append(desc,kind);card.append(img,copy);$('modal-content').append(card);
- $('modal-actions').append(modalButton(automatic?'Continuar':'Voltar ao jogo',()=>dialog.close()));
+ copy.append(desc,kind);card.append(img,copy);$('modal-content').replaceChildren(card);
+}
+function openDiscovery(id,automatic=false){
+ if(view!=='play'||modalInUse||dialog.open||!game||(!automatic&&(game.finished||game.locked))||!Array.from(game.matched).some(i=>game.deck[i]===id))return;
+ const place=places.find(p=>p.id===id);if(!place)return;
+ const currentGame=game;
+ const discovered=currentGame.discoveries.slice();
+ let index=discovered.indexOf(id);
+ if(index<0)return;
+ openModal(place.name);
+ if(automatic){modalPause=!game.finished;finalDiscoveryGame=game.finished?game:null;}
+ renderDiscoveryCard(place);
+ if(discovered.length>1){
+  const change=direction=>{
+   if(game!==currentGame||!dialog.open)return;
+   index=(index+direction+discovered.length)%discovered.length;
+   const nextPlace=places.find(p=>p.id===discovered[index]);
+   if(!nextPlace)return;
+   // Renderiza na mesma janela: não reinicia o cronômetro nem altera o resultado.
+   renderDiscoveryCard(nextPlace);
+   currentGame.historyCursor=index+1;
+  };
+  const back=modalButton('Voltar',()=>change(-1),false);
+  back.classList.add('discovery-nav');
+  back.setAttribute('aria-label','Voltar à ficha anterior');
+  const next=modalButton('Próximo',()=>change(1),false);
+  next.classList.add('discovery-nav');
+  next.setAttribute('aria-label','Próxima ficha');
+  $('modal-actions').append(back,next);
+ }
+ const exit=modalButton(game.finished?'Ver resultado':'Voltar ao jogo',()=>dialog.close());
+ exit.classList.add('discovery-exit');
+ $('modal-actions').append(exit);
  return true;
 }
 $('discover').onclick=()=>{
@@ -283,7 +311,7 @@ $('discover').onclick=()=>{
 };
 // Ajuda contextual por toque ou teclado, sem acionar ou redimensionar a partida.
 const controlHelp = {
- discover: 'História: percorra as fichas dos pares encontrados, na ordem da descoberta. Começa novamente após a última.',
+ discover: 'História: percorra as fichas dos pares encontrados, na ordem da descoberta. Use Voltar e Próximo na ficha.',
  pause: 'Pausar: interrompa temporariamente a partida e o cronômetro.',
  restart: 'Reiniciar: embaralhe as cartas e recomece esta fase após confirmar.'
 };

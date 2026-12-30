@@ -205,3 +205,16 @@ main:has(#play:not([hidden])){padding-bottom:calc(12px + env(safe-area-inset-bot
  .masthead nav .nav-button,.app:has(#play:not([hidden])) .masthead nav .nav-button,.masthead nav .icon-button{min-height:34px;padding:7px 12px}
  main:has(#play:not([hidden])){padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 }
+
+/* v0.1.8 — navegação dentro das fichas históricas sem fechar a janela. */
+#modal:has(.discovery-card) #modal-actions:has(.discovery-nav){justify-content:flex-start;align-items:stretch}
+#modal:has(.discovery-card) .discovery-exit{margin-left:auto}
+#modal:has(.discovery-card) #modal-actions .button{min-height:42px}
+@media(max-width:540px){
+ #modal:has(.discovery-card) #modal-actions:has(.discovery-nav){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr);gap:6px}
+ #modal:has(.discovery-card) #modal-actions:has(.discovery-nav) .button{min-width:0;padding:8px 5px;font-size:13px;white-space:normal}
+ #modal:has(.discovery-card) #modal-actions:has(.discovery-nav) .discovery-exit{margin-left:0}
+}
+@media(max-height:480px){
+ #modal:has(.discovery-card) #modal-actions .button{min-height:36px;padding-block:6px}
+}

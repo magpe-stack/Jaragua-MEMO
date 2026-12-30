@@ -64,7 +64,7 @@ test('archive of a completed phase can be consulted during another game without 
 test('legacy records still unlock completed archives; service worker version includes all existing illustrations',()=>{
  const h=harness({'jaragua-memo-fase1-record-v1':{points:1000,time:12345,moves:15}});assert.equal(h.evalJS('archiveUnlocked(phases[0])'),true);
  h.nodes.collection.click();assert.equal(h.nodes['phase-grid'].children[0].disabled,false);assert.equal(h.nodes['phase-grid'].children[1].disabled,true);
- const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.7'/);assert.match(sw,/length: 12/);
+ const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.8'/);assert.match(sw,/length: 12/);
  for(let i=1;i<=12;i++)assert.ok(fs.existsSync(path.join(root,'assets',String(i).padStart(2,'0')+'.webp')));
 });
 
@@ -74,7 +74,7 @@ test('default first-discovery interlude waits for reveal, pauses time, and prese
  assert.equal(n.modal.open,false);assert.equal(h.evalJS('game.started'),null);const elapsed=h.evalJS('elapsed()');
  const other=Array.from(h.evalJS('game.deck')).indexOf(1);n.board.children[other].click();assert.equal(h.evalJS('game.open.length'),0);
  h.tick(519);assert.equal(n.modal.open,false);h.tick(1);assert.equal(n.modal.open,true);
- assert.match(n['modal-title'].textContent,/Pico do Jaraguá/);assert.equal(n['modal-actions'].children[0].textContent,'Continuar');
+ assert.match(n['modal-title'].textContent,/Pico do Jaraguá/);assert.equal(n['modal-actions'].children[0].textContent,'Voltar ao jogo');
  h.tick(9000);assert.equal(h.evalJS('elapsed()'),elapsed);
  n['modal-actions'].children[0].click();h.tick(500);assert.equal(h.evalJS('elapsed()'),elapsed+500);
  assert.equal(h.evalJS('game.pairs'),1);assert.equal(h.evalJS('game.moves'),1);assert.equal(n.score.textContent,'100');
@@ -101,10 +101,10 @@ test('always and manual modes are selected via settings and saved',()=>{
  select('first');h.evalJS('startGame()');h.match(1);h.tick(600);assert.equal(n.modal.open,false);
 });
 test('the final automatic discovery precedes the result and record is safely persisted',()=>{
- const h=harness(),n=h.nodes;h.phase();for(let i=0;i<12;i++){h.tick(200);h.match(i);assert.equal(n.modal.open,false);h.tick(520);assert.equal(n.modal.open,true);if(i<11)n['modal-actions'].children[0].click()}
+ const h=harness(),n=h.nodes;h.phase();for(let i=0;i<12;i++){h.tick(200);h.match(i);assert.equal(n.modal.open,false);h.tick(520);assert.equal(n.modal.open,true);if(i<11)n['modal-actions'].children.at(-1).click()}
  assert.equal(h.evalJS('game.finished'),true);assert.equal(h.evalJS('view'),'play');assert.equal(JSON.parse(h.mem.get('jaragua-memo-fase1-record-v1')).points,1200);
  h.tick(6000);assert.equal(h.evalJS('view'),'play');assert.equal(n.modal.open,true);
- n['modal-actions'].children[0].click();assert.equal(h.evalJS('view'),'result');assert.equal(h.evalJS('game.started'),null);
+ n['modal-actions'].children.at(-1).click();assert.equal(h.evalJS('view'),'result');assert.equal(h.evalJS('game.started'),null);
 });
 test('pending discovery defers when another modal is open; closing it does not resume timer early',()=>{
  const h=harness(),n=h.nodes;h.phase();h.match(0);n.settings.click();assert.equal(n['modal-title'].textContent,'Configurações');h.tick(520);
@@ -169,4 +169,41 @@ test('hamburger opens and closes, navigation actions dismiss it without affectin
  n['menu-toggle'].click();assert.equal(n.navigation.classList.contains('menu-open'),false);
  n['menu-toggle'].click();n.collection.click();assert.equal(n.navigation.classList.contains('menu-open'),false);assert.equal(h.evalJS('catalogMode'),'archive');
  n['menu-toggle'].click();n.settings.click();assert.equal(n.navigation.classList.contains('menu-open'),false);assert.equal(n.modal.open,true);
+});
+test('discovery modal shows navigation only with multiple pairs and cycles without resuming time',()=>{
+ const h=harness({[MODE]:'manual'}),n=h.nodes;h.phase();h.match(7);n.discover.click();
+ assert.deepEqual(n['modal-actions'].children.map(b=>b.textContent),['Voltar ao jogo']);
+ n['modal-actions'].children[0].click();h.match(2);h.match(4);h.tick(2300);
+ n.discover.click();assert.deepEqual(n['modal-actions'].children.map(b=>b.textContent),['Voltar','Próximo','Voltar ao jogo']);
+ assert.equal(n['modal-title'].textContent,h.evalJS('places[2].name'));
+ const [back,next,exit]=n['modal-actions'].children;
+ const elapsed=h.evalJS('elapsed()');
+ next.click();assert.equal(n['modal-title'].textContent,h.evalJS('places[4].name'));
+ next.click();assert.equal(n['modal-title'].textContent,h.evalJS('places[7].name'));
+ back.click();assert.equal(n['modal-title'].textContent,h.evalJS('places[4].name'));
+ h.tick(8000);assert.equal(h.evalJS('elapsed()'),elapsed);
+ assert.equal(n.modal.open,true);assert.equal(h.evalJS('game.pairs'),3);assert.equal(h.evalJS('game.moves'),3);
+ assert.equal(n.score.textContent,'300');
+ exit.click();assert.equal(n.modal.open,false);h.tick(1000);assert.equal(h.evalJS('elapsed()'),elapsed+1000);
+ n.discover.click();assert.equal(n['modal-title'].textContent,h.evalJS('places[7].name'));n['close-modal'].click();
+});
+test('automatic discovery navigation preserves pause and final phase transition',()=>{
+ const h=harness({[MODE]:'always'}),n=h.nodes;h.phase();
+ for(let i=0;i<12;i++){
+  h.match(i);h.tick(520);
+  assert.equal(n.modal.open,true);
+  const actions=n['modal-actions'].children;
+  if(i>0){
+   const elapsed=h.evalJS('elapsed()');
+   actions[0].click();assert.equal(n['modal-title'].textContent,h.evalJS('places['+(i-1)+'].name'));
+   h.tick(500);assert.equal(h.evalJS('elapsed()'),elapsed);
+  }
+  if(i===11){
+   assert.equal(actions.at(-1).textContent,'Ver resultado');
+   assert.equal(h.evalJS('view'),'play');assert.equal(h.evalJS('game.finished'),true);
+   assert.equal(h.evalJS('totalPoints()'),1200);
+  }
+  actions.at(-1).click();
+ }
+ assert.equal(h.evalJS('view'),'result');assert.equal(n.modal.open,false);assert.equal(h.evalJS('game.started'),null);
 });
