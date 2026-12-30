@@ -63,7 +63,7 @@ test('archive of a completed phase can be consulted during another game without 
 test('legacy records still unlock completed archives; service worker version includes all existing illustrations',()=>{
  const h=harness({'jaragua-memo-fase1-record-v1':{points:1000,time:12345,moves:15}});assert.equal(h.evalJS('archiveUnlocked(phases[0])'),true);
  h.nodes.collection.click();assert.equal(h.nodes['phase-grid'].children[0].disabled,false);assert.equal(h.nodes['phase-grid'].children[1].disabled,true);
- const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.4'/);assert.match(sw,/length: 12/);
+ const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.5'/);assert.match(sw,/length: 12/);
  for(let i=1;i<=12;i++)assert.ok(fs.existsSync(path.join(root,'assets',String(i).padStart(2,'0')+'.webp')));
 });
 
@@ -118,4 +118,12 @@ test('restart during pending reveal cancels the abandoned discovery, not the new
 test('discovery history is phase-scoped, including cards sharing the same local ID',()=>{
  const h=harness({[SEEN]:['1:0'],'jaragua-memo-progress-v1':[1]});h.evalJS('phases[1].cards = historicalPlaces.map(p=>({...p}))');h.nodes['play-menu'].click();h.phase(1);h.match(0);h.tick(520);
  assert.equal(h.nodes.modal.open,true);assert.deepEqual(JSON.parse(h.mem.get(SEEN)),['1:0','2:0']);
+});
+
+test('Estrada Turística card uses revised visitor information without estimated illustration date',()=>{
+ const h=harness(),n=h.nodes;h.phase();h.match(7);h.tick(520);
+ assert.equal(n['modal-title'].textContent,'Estrada Turística do Jaraguá');
+ assert.match(n['modal-content'].textContent,/refúgio natural em meio à metrópole/);
+ assert.doesNotMatch(n['modal-content'].textContent,/1960/);
+ assert.doesNotMatch(read('README.md'),/década de 1960/);
 });

@@ -1,4 +1,4 @@
-# Jaraguá MEMO — v0.1.4
+# Jaraguá MEMO — v0.1.5
 
 Jogo educativo da memória sobre a história e o patrimônio do distrito do Jaraguá, um dos 96 distritos da cidade de São Paulo. Esta versão contém a **Fase 1 — Lugares históricos**, com 12 ilustrações, 12 fichas educativas e 24 cartas embaralhadas.
 
@@ -38,7 +38,7 @@ A versão do aplicativo e do cache é definida em `version.js`; incremente `JARA
 
 As imagens são **representações artísticas aproximadas geradas por inteligência artificial**, a partir de referências fotográficas, informações históricas, descrições documentais e pesquisas bibliográficas. Não constituem fotografias, retratos históricos autênticos nem reproduções documentais exatas. Podem apresentar diferenças de arquitetura, vegetação, proporções e outros detalhes.
 
-A carta do Alambique dos Irmãos Vivan é uma reconstrução artística hipotética, com disposição de edificações, cultivos e equipamentos não comprovada. Para a Estrada Turística, a fotografia de referência foi possivelmente registrada no final da década de 1960, sem confirmação conclusiva. O texto do alambique é baseado em memória local; não atribui a Pedro Guilherme Vivan a fundação administrativa do distrito.
+A carta do Alambique dos Irmãos Vivan é uma reconstrução artística hipotética, com disposição de edificações, cultivos e equipamentos não comprovada. O texto do alambique é baseado em memória local; não atribui a Pedro Guilherme Vivan a fundação administrativa do distrito.
 
 ## Referências
 
