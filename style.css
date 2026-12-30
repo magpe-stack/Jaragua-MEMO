@@ -161,3 +161,47 @@ main:has(#play:not([hidden])){padding:8px clamp(8px,2vw,28px) max(8px,env(safe-a
  .app:has(#play:not([hidden])) .masthead{padding-block:3px;flex-wrap:nowrap}
  .app:has(#play:not([hidden])) .masthead nav{width:auto}
 }
+
+/* v0.1.7 — menu compacto, ajuda independente e respiro abaixo das cartas. */
+.masthead .brand{margin-right:auto}
+.total-points{display:flex;align-items:baseline;gap:4px;flex:none;color:#e9ce93;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.total-points strong{font-size:19px;color:#fff;font-weight:750}
+.menu-toggle{display:none}
+.game-controls{gap:5px}
+.game-control{background:none;border:0;border-radius:0;gap:1px}
+.control-action{border:1px solid #bdcbbd;background:var(--paper);border-radius:8px}
+.control-help{border:0;background:transparent;border-radius:4px;width:24px;height:32px;color:#688072}
+.control-help svg{width:15px;height:15px}
+.control-help:hover,.control-help[aria-expanded="true"]{background:transparent;color:var(--forest)}
+.control-help[aria-expanded="true"] svg{color:var(--green);filter:drop-shadow(0 0 2px #92aa8d)}
+main:has(#play:not([hidden])){padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+@media(max-width:900px){
+ .masthead,.app:has(#play:not([hidden])) .masthead{flex-wrap:nowrap;gap:8px;padding:4px max(10px,env(safe-area-inset-right,0px)) 4px max(10px,env(safe-area-inset-left,0px))}
+ .masthead .brand{margin:0 auto 0 0;min-width:0}
+ .masthead .brand small{display:none}
+ .total-points{font-size:10px;gap:3px}
+ .total-points strong{font-size:16px}
+ .menu-toggle{display:grid;place-items:center;flex:none;width:42px;height:42px;padding:0;border:1px solid #ffffff35;border-radius:7px;color:#fff}
+ .menu-toggle svg{width:24px;height:24px}
+ .menu-toggle[aria-expanded="true"]{background:#ffffff20}
+ .masthead nav,.app:has(#play:not([hidden])) .masthead nav{display:none;position:absolute;right:max(8px,env(safe-area-inset-right,0px));top:calc(100% + 5px);width:min(220px,calc(100vw - 16px));padding:6px;gap:2px;background:var(--forest);border:1px solid #6b8576;border-radius:9px;box-shadow:0 8px 22px #102c2445}
+ .masthead nav.menu-open,.app:has(#play:not([hidden])) .masthead nav.menu-open{display:grid;grid-template-columns:1fr;align-items:stretch;justify-content:stretch}
+ .masthead nav .nav-button,.app:has(#play:not([hidden])) .masthead nav .nav-button,.masthead nav .icon-button{width:100%;text-align:left;padding:10px 12px;font-size:14px;min-height:38px}
+ .masthead nav #fullscreen:not([hidden]){display:block;font-size:16px}
+ .masthead nav .system-options{position:static;min-width:0;margin-top:2px}
+ .masthead nav .system-options button{padding:8px 10px}
+ .game-controls{gap:4px}
+ .control-help{width:24px;height:32px}
+ .control-help svg{width:15px;height:15px}
+}
+@media(max-width:350px){
+ .masthead,.app:has(#play:not([hidden])) .masthead{gap:5px;padding-inline:7px}
+ .game-controls{gap:2px}
+ .control-help{width:24px}
+ .total-points{gap:2px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ .masthead nav.menu-open,.app:has(#play:not([hidden])) .masthead nav.menu-open{width:min(370px,calc(100vw - 16px));grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ .masthead nav .nav-button,.app:has(#play:not([hidden])) .masthead nav .nav-button,.masthead nav .icon-button{min-height:34px;padding:7px 12px}
+ main:has(#play:not([hidden])){padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+}

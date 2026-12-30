@@ -44,6 +44,16 @@ const savedProgress=safeStore.get(progressKey);
 const completedPhases=new Set(Array.isArray(savedProgress)?savedProgress.filter(id=>phases.some(p=>p.id===id)):[]);
 // Compatibilidade com os recordes de versões anteriores.
 for(const phase of phases)if(safeStore.get(phaseKey(phase.id)))completedPhases.add(phase.id);
+// O total é a soma dos recordes de cada fase, sem duplicar pontos ao rejogar.
+function totalPoints(){
+ return phases.reduce((sum,phase)=>{
+  const points=safeStore.get(phaseKey(phase.id))?.points;
+  return sum+(Number.isFinite(points)&&points>=0?Math.floor(points):0);
+ },0);
+}
+function updateTotalPoints(){
+ $('total-score').textContent=totalPoints().toLocaleString('pt-BR');
+}
 function unlocked(phase){const position=phases.indexOf(phase);return position>=0&&phases.slice(0,position).every(p=>completedPhases.has(p.id))}
 function ready(phase){return Array.isArray(phase.cards)&&phase.cards.length===12&&phase.cards.every((p,i)=>p.id===i&&p.name&&p.description&&p.img)}
 let currentPhase=phases[0],places=currentPhase.cards,view='catalog',archivePhase=null,archiveReturn='catalog',studyIndex=0,perPage=0,game=null,modalPause=false,aboutPage=0,catalogMode='play',catalogReturn=null;
@@ -53,7 +63,38 @@ function selectNav(){
  $('play-menu').classList.toggle('active',view==='play'||view==='result'||(view==='catalog'&&catalogMode==='play'));
  $('collection').classList.toggle('active',view==='study'||(view==='catalog'&&catalogMode==='archive'));
 }
-function show(id){closeControlHelp();view=id;['catalog','study','play','result'].forEach(s=>$(s).hidden=s!==id);selectNav();requestAnimationFrame(()=>{if(id==='study')renderStudy();if(id==='play')fitBoard();if(id==='catalog')renderCatalog()});}
+let mainMenuOpen=false;
+function closeMainMenu(focus=false){
+ if(!mainMenuOpen)return;
+ mainMenuOpen=false;
+ $('navigation').classList.toggle('menu-open',false);
+ $('menu-toggle').setAttribute('aria-expanded','false');
+ $('menu-toggle').setAttribute('aria-label','Abrir menu');
+ $('system-options').hidden=true;
+ $('system').setAttribute('aria-expanded','false');
+ if(focus)$('menu-toggle').focus();
+}
+$('menu-toggle').onclick=()=>{
+ if(mainMenuOpen){closeMainMenu();return;}
+ closeControlHelp();
+ mainMenuOpen=true;
+ $('navigation').classList.toggle('menu-open',true);
+ $('menu-toggle').setAttribute('aria-expanded','true');
+ $('menu-toggle').setAttribute('aria-label','Fechar menu');
+};
+document.addEventListener('click',event=>{
+ if(!mainMenuOpen)return;
+ if(!event.target.closest('#navigation, #menu-toggle'))closeMainMenu();
+ else if(event.target.closest('#navigation button:not(#system)'))closeMainMenu();
+});
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&mainMenuOpen&&$('system-options').hidden){
+  closeMainMenu(true);event.preventDefault();
+ }
+});
+window.addEventListener('resize',()=>{if(innerWidth>900)closeMainMenu()});
+window.addEventListener('storage',event=>{if(event.key===null||phases.some(phase=>event.key===phaseKey(phase.id)))updateTotalPoints()});
+function show(id){closeControlHelp();closeMainMenu();view=id;['catalog','study','play','result'].forEach(s=>$(s).hidden=s!==id);selectNav();requestAnimationFrame(()=>{if(id==='study')renderStudy();if(id==='play')fitBoard();if(id==='catalog')renderCatalog()});}
 function archiveUnlocked(phase){return unlocked(phase)&&ready(phase)&&completedPhases.has(phase.id)}
 function renderCatalog(){
  if(view!=='catalog')return;
@@ -167,7 +208,7 @@ setInterval(()=>{if(game&&game.started!==null)updateStats()},250);
 function startGame(){
  if(!ready(currentPhase)||!unlocked(currentPhase))return;
  if(game?.pending)clearTimeout(game.pending);
- game={phaseId:currentPhase.id,deck:shuffled(),open:[],matched:new Set(),pairs:0,moves:0,elapsed:0,started:null,pending:null,locked:false,finished:false,lastFound:null,autoDiscovery:null,autoReady:false};
+ game={phaseId:currentPhase.id,deck:shuffled(),open:[],matched:new Set(),pairs:0,moves:0,elapsed:0,started:null,pending:null,locked:false,finished:false,discoveries:[],historyCursor:0,autoDiscovery:null,autoReady:false};
  $('game-phase').textContent='FASE '+currentPhase.id;$('game-title').textContent=currentPhase.title;
  const board=$('board');board.replaceChildren();
  game.deck.forEach((id,i)=>{
@@ -192,8 +233,8 @@ function choose(i){
  game.moves++;const [a,b]=game.open;
  if(game.deck[a]===game.deck[b]){
  game.matched.add(a);game.matched.add(b);game.pairs++;setTile(a,'matched');setTile(b,'matched');game.open=[];
- const place=places[game.deck[a]];game.lastFound=place.id;$('game-message').textContent='Par encontrado: '+place.name+'.';
- $('discover').disabled=false;$('discover').setAttribute('aria-label','Conhecer a história de '+place.name);
+ const place=places[game.deck[a]];game.discoveries.push(place.id);$('game-message').textContent='Par encontrado: '+place.name+'.';
+ $('discover').disabled=false;$('discover').setAttribute('aria-label','Consultar próxima história descoberta');
  updateStats();
  const completed=game.pairs===12;
  if(completed){game.locked=true;stopClock();game.finished=true;completedPhases.add(game.phaseId);safeStore.set(progressKey,[...completedPhases]);prepareResult()}
@@ -233,11 +274,16 @@ function openDiscovery(id,automatic=false){
  const kind=document.createElement('p');kind.className='kind';kind.textContent=place.kind;
  copy.append(desc,kind);card.append(img,copy);$('modal-content').append(card);
  $('modal-actions').append(modalButton(automatic?'Continuar':'Voltar ao jogo',()=>dialog.close()));
+ return true;
 }
-$('discover').onclick=()=>{if(game&&game.lastFound!==null)openDiscovery(game.lastFound)};
+$('discover').onclick=()=>{
+ if(!game?.discoveries.length)return;
+ const index=game.historyCursor%game.discoveries.length;
+ if(openDiscovery(game.discoveries[index]))game.historyCursor=index+1;
+};
 // Ajuda contextual por toque ou teclado, sem acionar ou redimensionar a partida.
 const controlHelp = {
- discover: 'História: consulte a ficha do último par encontrado. Disponível após descobrir um par.',
+ discover: 'História: percorra as fichas dos pares encontrados, na ordem da descoberta. Começa novamente após a última.',
  pause: 'Pausar: interrompa temporariamente a partida e o cronômetro.',
  restart: 'Reiniciar: embaralhe as cartas e recomece esta fase após confirmar.'
 };
@@ -280,6 +326,7 @@ function prepareResult(){
  const key=phaseKey(game.phaseId),points=Math.max(0,1200-(game.moves-12)*10),best=safeStore.get(key),time=Math.round(game.elapsed);
  const isRecord=!best||points>best.points||(points===best.points&&time<best.time);
  if(isRecord)safeStore.set(key,{points,time,moves:game.moves});
+ updateTotalPoints();
  completedPhases.add(game.phaseId);safeStore.set(progressKey,[...completedPhases]);
  $('result-phase').textContent='FASE '+game.phaseId+' CONCLUÍDA';
  $('result-description').textContent='Você encontrou os 12 pares da fase '+currentPhase.title+'.';
@@ -291,7 +338,7 @@ function prepareResult(){
 $('again').onclick=()=>startGame();
 function modalButton(label,fn,primary=true){const b=document.createElement('button');b.className='button '+(primary?'primary':'secondary');b.textContent=label;b.onclick=fn;return b}
 function openModal(title){
- closeControlHelp();
+ closeControlHelp();closeMainMenu();
  modalPause=view==='play'&&game&&!game.finished&&game.started!==null;
  if(modalPause)stopClock();
  $('modal-title').textContent=title;$('modal-content').replaceChildren();$('modal-actions').replaceChildren();modalInUse=true;if(!dialog.open)dialog.showModal();
@@ -314,7 +361,7 @@ $('settings').onclick=()=>{
  const choices=[
   ['always','Sempre apresentar','Ao encontrar qualquer par.'],
   ['first','Apenas na primeira descoberta','Uma vez por lugar; depois, consulte ao clicar.'],
-  ['manual','Somente ao clicar','Clique no par encontrado ou no botão História.']
+  ['manual','Somente ao clicar','Clique no par encontrado ou em História para rever as fichas em sequência.']
  ];
  for(const [value,title,detail] of choices){
   const label=document.createElement('label');label.className='discovery-choice';
@@ -344,4 +391,4 @@ $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await docume
 if(!document.fullscreenEnabled)$('fullscreen').hidden=true;
 document.addEventListener('visibilitychange',()=>{if(view==='play'&&game&&!game.finished){if(document.hidden)stopClock();else if(!dialog.open)startClock()}});
 places.forEach(p=>{const img=new Image();img.src=p.img});
-renderCatalog();selectNav();
+renderCatalog();selectNav();updateTotalPoints();

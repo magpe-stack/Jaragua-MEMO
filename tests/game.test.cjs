@@ -13,6 +13,7 @@ class Node{
  querySelector(s){return this.descendants.find(n=>s.startsWith('.')&&n.classList.contains(s.slice(1)))||null}
  setAttribute(k,v){this.attributes[k]=String(v)}
  addEventListener(k,fn){(this.listeners[k]??=[]).push(fn)}
+ focus(){this.focused=true}
  click(){if(this.disabled||this.hidden)return;this.onclick?.();this.listeners.click?.forEach(f=>f())}
  showModal(){this.open=true}
  close(){if(!this.open)return;this.open=false;this.listeners.close?.forEach(f=>f())}
@@ -63,7 +64,7 @@ test('archive of a completed phase can be consulted during another game without 
 test('legacy records still unlock completed archives; service worker version includes all existing illustrations',()=>{
  const h=harness({'jaragua-memo-fase1-record-v1':{points:1000,time:12345,moves:15}});assert.equal(h.evalJS('archiveUnlocked(phases[0])'),true);
  h.nodes.collection.click();assert.equal(h.nodes['phase-grid'].children[0].disabled,false);assert.equal(h.nodes['phase-grid'].children[1].disabled,true);
- const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.6'/);assert.match(sw,/length: 12/);
+ const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.7'/);assert.match(sw,/length: 12/);
  for(let i=1;i<=12;i++)assert.ok(fs.existsSync(path.join(root,'assets',String(i).padStart(2,'0')+'.webp')));
 });
 
@@ -95,7 +96,7 @@ test('always and manual modes are selected via settings and saved',()=>{
   radio.listeners.change.forEach(fn=>fn());assert.equal(JSON.parse(h.mem.get(MODE)),mode);n['modal-actions'].children[0].click();
  }
  select('always');h.phase();h.match(0);h.tick(520);assert.equal(n.modal.open,true);n['close-modal'].click();
- select('manual');h.match(1);h.tick(600);assert.equal(n.modal.open,false);n.discover.click();assert.equal(n.modal.open,true);n['close-modal'].click();
+ select('manual');h.match(1);h.tick(600);assert.equal(n.modal.open,false);n.discover.click();assert.equal(n.modal.open,true);n['close-modal'].click();n.discover.click();n['close-modal'].click();
  assert.deepEqual(JSON.parse(h.mem.get(SEEN)),['1:0','1:1']);
  select('first');h.evalJS('startGame()');h.match(1);h.tick(600);assert.equal(n.modal.open,false);
 });
@@ -129,7 +130,7 @@ test('Estrada Turística card uses revised visitor information without estimated
 });
 test('icon help toggles independently of action and preserves the game',()=>{
  const h=harness(),n=h.nodes;h.phase();assert.equal(n.discover.disabled,true);
- n['help-discover'].click();assert.equal(n['control-tip'].hidden,false);assert.match(n['control-tip'].textContent,/último par/);assert.equal(n['help-discover'].attributes['aria-expanded'],'true');
+ n['help-discover'].click();assert.equal(n['control-tip'].hidden,false);assert.match(n['control-tip'].textContent,/ordem da descoberta/);assert.equal(n['help-discover'].attributes['aria-expanded'],'true');
  n['help-pause'].click();assert.match(n['control-tip'].textContent,/cronômetro/);assert.equal(n['help-discover'].attributes['aria-expanded'],'false');assert.equal(n.modal.open,false);assert.notEqual(h.evalJS('game.started'),null);
  n['help-pause'].click();assert.equal(n['control-tip'].hidden,true);
  n['help-restart'].click();assert.equal(n['control-tip'].hidden,false);n.restart.click();assert.equal(n['control-tip'].hidden,true);assert.equal(n.modal.open,true);assert.equal(h.evalJS('game.moves'),0);
@@ -141,4 +142,31 @@ test('responsive board fits available area and keeps all 24 square cards',()=>{
   const cols=Number(n.board.style['--cols']),card=parseInt(n.board.style['--card']),gap=parseInt(n.board.style['--gap']),rows=24/cols;
   assert.equal(rows*cols,24);assert.ok(card>0);assert.ok(cols*card+(cols-1)*gap<=w);assert.ok(rows*card+(rows-1)*gap<=height);
  }
+});
+test('History rotates in discovery order, incorporates new pairs and resets on restart',()=>{
+ const h=harness({[MODE]:'manual'}),n=h.nodes;h.phase();
+ h.match(7);h.match(2);h.match(4);
+ function history(id){n.discover.click();assert.equal(n.modal.open,true);assert.equal(n['modal-title'].textContent,h.evalJS('places['+id+'].name'));n['close-modal'].click()}
+ history(7);history(2);history(4);history(7);history(2);
+ h.match(8);history(4);history(8);history(7);
+ assert.equal(h.evalJS('game.moves'),4);assert.equal(h.evalJS('game.pairs'),4);assert.equal(n.score.textContent,'400');
+ n.restart.click();n['modal-actions'].children[1].click();assert.equal(n.discover.disabled,true);assert.equal(h.evalJS('game.discoveries.length'),0);
+ h.match(6);history(6);
+});
+test('total score sums phase records, carries legacy scores, and does not duplicate replay',()=>{
+ const h=harness({[MODE]:'manual','jaragua-memo-fase1-record-v1':{points:1000,time:1000,moves:32},'jaragua-memo-fase2-record-v1':{points:800,time:3000,moves:52}}),n=h.nodes;
+ assert.equal(h.evalJS('totalPoints()'),1800);assert.equal(n['total-score'].textContent,(1800).toLocaleString('pt-BR'));
+ h.phase();h.match(0);assert.equal(h.evalJS('totalPoints()'),1800);
+ for(let i=1;i<12;i++)h.match(i);
+ assert.equal(h.evalJS('totalPoints()'),2000);assert.equal(n['total-score'].textContent,(2000).toLocaleString('pt-BR'));
+ h.tick(420);n.again.click();
+ for(let i=0;i<12;i++)h.match(i);
+ assert.equal(h.evalJS('totalPoints()'),2000);
+});
+test('hamburger opens and closes, navigation actions dismiss it without affecting record',()=>{
+ const h=harness(),n=h.nodes;
+ n['menu-toggle'].click();assert.equal(n.navigation.classList.contains('menu-open'),true);assert.equal(n['menu-toggle'].attributes['aria-expanded'],'true');
+ n['menu-toggle'].click();assert.equal(n.navigation.classList.contains('menu-open'),false);
+ n['menu-toggle'].click();n.collection.click();assert.equal(n.navigation.classList.contains('menu-open'),false);assert.equal(h.evalJS('catalogMode'),'archive');
+ n['menu-toggle'].click();n.settings.click();assert.equal(n.navigation.classList.contains('menu-open'),false);assert.equal(n.modal.open,true);
 });
