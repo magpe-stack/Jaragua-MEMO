@@ -63,6 +63,6 @@ test('archive of a completed phase can be consulted during another game without 
 test('legacy records still unlock completed archives; service worker version includes all existing illustrations',()=>{
  const h=harness({'jaragua-memo-fase1-record-v1':{points:1000,time:12345,moves:15}});assert.equal(h.evalJS('archiveUnlocked(phases[0])'),true);
  h.nodes.collection.click();assert.equal(h.nodes['phase-grid'].children[0].disabled,false);assert.equal(h.nodes['phase-grid'].children[1].disabled,true);
- const sw=read('sw.js');assert.match(sw,/APP_VERSION = '0\.1\.2'/);assert.match(sw,/length: 12/);
+ const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.3'/);assert.match(sw,/length: 12/);
  for(let i=1;i<=12;i++)assert.ok(fs.existsSync(path.join(root,'assets',String(i).padStart(2,'0')+'.webp')));
 });

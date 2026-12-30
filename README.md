@@ -1,4 +1,4 @@
-# Jaraguá MEMO — v0.1.2
+# Jaraguá MEMO — v0.1.3
 
 Jogo educativo da memória sobre a história e o patrimônio do distrito do Jaraguá, um dos 96 distritos da cidade de São Paulo. Esta versão contém a **Fase 1 — Lugares históricos**, com 12 ilustrações, 12 fichas educativas e 24 cartas embaralhadas.
 
@@ -13,9 +13,11 @@ Nenhuma dependência, servidor local, banco de dados ou etapa de compilação é
 
 ## Instalação PWA e modo offline
 
-O jogo possui um manifesto web, ícones para instalação e um service worker que prepara todos os recursos da primeira fase para uso offline. Na primeira visita ao endereço HTTPS, deixe a página carregar por completo com internet. O botão **Instalar** utiliza o recurso de instalação do navegador, quando disponível; caso contrário, exibe instruções. A instalação e o cache offline dependem do navegador e de HTTPS. Abrir o arquivo localmente permite jogar, mas não instalar o PWA nem registrar seu service worker.
+O jogo possui um manifesto web, ícones para instalação e um service worker que prepara todos os recursos da primeira fase para uso offline. Na primeira visita ao endereço HTTPS, deixe a página carregar por completo com internet. O menu **Sistema > Instalar** utiliza o recurso de instalação do navegador, quando disponível; caso contrário, exibe instruções. A instalação e o cache offline dependem do navegador e de HTTPS. Abrir o arquivo localmente permite jogar, mas não instalar o PWA nem registrar seu service worker.
 
-A atualização do cache é gerenciada pela versão em `sw.js`; incremente `APP_VERSION` quando alterar o aplicativo ou as imagens em versões futuras.
+**Sistema > Verificar** informa a versão atual e consulta a versão publicada, sem recorrer ao cache offline. Quando houver uma nova versão, o aplicativo prepara os recursos e oferece o botão Atualizar. Se houver uma partida inacabada, confirme antes de reiniciar o aplicativo. Os recordes e as fases concluídas permanecem no armazenamento local. Sem conexão, a janela informa que não pôde verificar.
+
+A versão do aplicativo e do cache é definida em `version.js`; incremente `JARAGUA_VERSION` a cada nova publicação. Para migrar de uma versão anterior à 0.1.3, feche todas as janelas e abas do jogo e abra-o novamente depois que o novo service worker tiver sido baixado.
 
 ## Regras e interface
 
@@ -60,6 +62,7 @@ A carta do Alambique dos Irmãos Vivan é uma reconstrução artística hipotét
 - `style.css` — identidade visual e responsividade.
 - `app.js` — dados e lógica do jogo.
 - `pwa.js` — instalação no navegador.
+- `version.js` — versão do aplicativo e do cache offline.
 - `manifest.webmanifest` — metadados do PWA.
 - `sw.js` — cache e uso offline.
 - `assets/` — ilustrações.

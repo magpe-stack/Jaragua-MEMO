@@ -1,11 +1,12 @@
 'use strict';
-// Increment APP_VERSION whenever the application shell, data or images change.
-const APP_VERSION = '0.1.2';
+// version.js is the single source of the release version.
+importScripts('./version.js');
+const APP_VERSION = JARAGUA_VERSION;
 const SCOPE = self.registration.scope;
 const CACHE_PREFIX = 'jaragua-memo:' + SCOPE + ':';
 const CACHE_NAME = CACHE_PREFIX + APP_VERSION;
 const ASSETS = [
-  './','index.html','style.css','app.js','pwa.js','manifest.webmanifest','LICENSE.txt',
+  './','index.html','style.css','app.js','pwa.js','version.js','manifest.webmanifest','LICENSE.txt',
   'icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png',
   ...Array.from({length: 12}, (_, i) => 'assets/' + String(i + 1).padStart(2, '0') + '.webp')
 ].map(path => new URL(path, SCOPE).href);
@@ -17,7 +18,6 @@ self.addEventListener('install', event => {
     const cache = await caches.open(CACHE_NAME);
     // An incomplete offline package must not replace a working installation.
     await cache.addAll(ASSETS.map(url => new Request(url, {cache: 'reload'})));
-    await self.skipWaiting();
   })());
 });
 
@@ -46,6 +46,8 @@ self.addEventListener('fetch', event => {
     })());
     return;
   }
+  // The explicit update check must consult the server, not the offline cache.
+  if (normalized === new URL('version.js', SCOPE).href && url.searchParams.has('verificar')) return;
   if (!assetSet.has(normalized)) return;
 
   event.respondWith((async () => {
@@ -56,4 +58,9 @@ self.addEventListener('fetch', event => {
     if (response.ok) await cache.put(normalized, response.clone());
     return response;
   })());
+});
+
+self.addEventListener('message', event => {
+  if (event.data?.type === 'GET_VERSION') event.ports[0]?.postMessage({version: APP_VERSION});
+  if (event.data?.type === 'SKIP_WAITING') event.waitUntil(self.skipWaiting());
 });

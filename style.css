@@ -78,3 +78,15 @@ dialog{padding:0;border:0;border-radius:16px;background:var(--paper);color:var(-
 @media(max-height:450px) and (orientation:portrait){
  .discovery-image{height:min(23dvh,120px);max-height:23dvh}
 }
+
+/* System menu: same palette and compact proportions as the navigation. */
+.masthead{position:relative;z-index:10}
+.system-menu{position:relative;flex:none}
+#system[aria-expanded="true"]{background:#ffffff20;color:#e9ce93}
+.system-options{position:absolute;right:0;top:calc(100% + 5px);min-width:154px;display:grid;gap:3px;padding:5px;background:var(--paper);color:var(--ink);border:1px solid #b3c4b3;border-radius:8px;box-shadow:0 7px 20px #102c2426;z-index:11}
+.system-options button{width:100%;padding:11px 13px;border:0;border-radius:5px;text-align:left;background:transparent;color:inherit;font:inherit;font-size:14px;white-space:nowrap}
+.system-options button:hover,.system-options button:focus-visible{background:#e5efe4;color:#17382d}
+.system-update-actions{display:flex;flex-direction:column;gap:8px}
+.system-update-actions .button{width:100%;min-height:40px}
+#modal-content .system-version{color:var(--ink);font-weight:600}
+@media(max-width:420px){.masthead{flex-wrap:wrap;gap:3px;padding:7px 10px}.masthead nav{width:100%;justify-content:space-between}.masthead .brand{margin-bottom:1px}.system-options{right:0}}
