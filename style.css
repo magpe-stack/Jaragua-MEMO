@@ -164,8 +164,6 @@ main:has(#play:not([hidden])){padding:8px clamp(8px,2vw,28px) max(8px,env(safe-a
 
 /* v0.1.7 — menu compacto, ajuda independente e respiro abaixo das cartas. */
 .masthead .brand{margin-right:auto}
-.total-points{display:flex;align-items:baseline;gap:4px;flex:none;color:#e9ce93;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
-.total-points strong{font-size:19px;color:#fff;font-weight:750}
 .menu-toggle{display:none}
 .game-controls{gap:5px}
 .game-control{background:none;border:0;border-radius:0;gap:1px}
@@ -179,8 +177,6 @@ main:has(#play:not([hidden])){padding-bottom:calc(12px + env(safe-area-inset-bot
  .masthead,.app:has(#play:not([hidden])) .masthead{flex-wrap:nowrap;gap:8px;padding:4px max(10px,env(safe-area-inset-right,0px)) 4px max(10px,env(safe-area-inset-left,0px))}
  .masthead .brand{margin:0 auto 0 0;min-width:0}
  .masthead .brand small{display:none}
- .total-points{font-size:10px;gap:3px}
- .total-points strong{font-size:16px}
  .menu-toggle{display:grid;place-items:center;flex:none;width:42px;height:42px;padding:0;border:1px solid #ffffff35;border-radius:7px;color:#fff}
  .menu-toggle svg{width:24px;height:24px}
  .menu-toggle[aria-expanded="true"]{background:#ffffff20}
@@ -198,7 +194,6 @@ main:has(#play:not([hidden])){padding-bottom:calc(12px + env(safe-area-inset-bot
  .masthead,.app:has(#play:not([hidden])) .masthead{gap:5px;padding-inline:7px}
  .game-controls{gap:2px}
  .control-help{width:24px}
- .total-points{gap:2px}
 }
 @media(max-height:480px) and (orientation:landscape){
  .masthead nav.menu-open,.app:has(#play:not([hidden])) .masthead nav.menu-open{width:min(370px,calc(100vw - 16px));grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
@@ -217,4 +212,43 @@ main:has(#play:not([hidden])){padding-bottom:calc(12px + env(safe-area-inset-bot
 }
 @media(max-height:480px){
  #modal:has(.discovery-card) #modal-actions .button{min-height:36px;padding-block:6px}
+}
+
+/* v0.1.9 — proximidade dos indicadores e distância constante até as cartas. */
+.play{--board-top-gap:12px;gap:var(--board-top-gap)}
+.game-head{align-items:end}
+.game-head .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));flex:1 1 430px;min-width:0;max-width:650px}
+.game-head .stats>div{min-width:0;padding-inline:clamp(4px,1vw,16px)}
+.stats-total strong{color:var(--green)}
+.board-zone{align-items:flex-start}
+.board{flex:none}
+.catalog-total{font-weight:600;white-space:nowrap}
+.catalog-total strong{font-variant-numeric:tabular-nums;color:var(--green)}
+.result-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.result-stats>div{min-width:0;padding-inline:4px}
+.result-stats strong{font-size:clamp(17px,2.4vw,27px)}
+@media(max-width:900px) and (orientation:portrait){
+ .game-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px}
+ .game-head .stats{grid-column:1/-1;grid-row:2;max-width:none;width:100%;padding:4px 0}
+ .game-head .game-controls{grid-column:2;grid-row:1}
+ .game-head .stats>div{padding-inline:3px}
+ .stats span{font-size:clamp(9px,2.6vw,12px)}
+ .stats strong{font-size:clamp(16px,4.5vw,23px)}
+}
+@media(max-width:760px) and (orientation:landscape) and (min-height:481px){
+ .game-head .stats{max-width:none;width:100%}
+ .game-head .stats>div{padding-inline:3px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ .game-head{grid-template-columns:minmax(0,1fr) minmax(0,auto) auto;align-items:end}
+ .game-head .stats{max-width:none;width:auto}
+ .game-head .stats>div{padding-inline:3px}
+ .stats span{font-size:10px}
+ .stats strong{font-size:16px}
+}
+@media(max-width:400px){
+ .result-stats{gap:4px}
+ .result-stats>div{padding:7px 2px}
+ .result-stats span{font-size:10px}
+ .result-stats strong{font-size:17px}
 }

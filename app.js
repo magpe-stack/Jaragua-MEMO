@@ -52,7 +52,8 @@ function totalPoints(){
  },0);
 }
 function updateTotalPoints(){
- $('total-score').textContent=totalPoints().toLocaleString('pt-BR');
+ const total=totalPoints().toLocaleString('pt-BR');
+ for(const id of ['total-score','catalog-total-score','result-total-score'])$(id).textContent=total;
 }
 function unlocked(phase){const position=phases.indexOf(phase);return position>=0&&phases.slice(0,position).every(p=>completedPhases.has(p.id))}
 function ready(phase){return Array.isArray(phase.cards)&&phase.cards.length===12&&phase.cards.every((p,i)=>p.id===i&&p.name&&p.description&&p.img)}
@@ -359,7 +360,7 @@ function prepareResult(){
  $('result-phase').textContent='FASE '+game.phaseId+' CONCLUÍDA';
  $('result-description').textContent='Você encontrou os 12 pares da fase '+currentPhase.title+'.';
  $('result').querySelector('.result-image').style.backgroundImage='url('+places[0].img+')';
- $('result-stats').replaceChildren(...[['Tempo',fmt(time)],['Tentativas',game.moves],['Pontos',points]].map(([label,value])=>{const div=document.createElement('div'),s=document.createElement('span'),b=document.createElement('strong');s.textContent=label;b.textContent=value;div.append(s,b);return div}));
+ $('result-time').textContent=fmt(time);$('result-moves').textContent=game.moves;$('result-score').textContent=points;
  const following=phases[phases.indexOf(currentPhase)+1];
  $('record').textContent=(isRecord?'Novo recorde! ':'')+'Acervo desta fase liberado. '+(following?'Fase '+following.id+' desbloqueada.'+(ready(following)?'':' Conteúdo em preparação.'):'Todas as fases foram concluídas!');
 }

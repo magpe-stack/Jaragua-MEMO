@@ -64,7 +64,7 @@ test('archive of a completed phase can be consulted during another game without 
 test('legacy records still unlock completed archives; service worker version includes all existing illustrations',()=>{
  const h=harness({'jaragua-memo-fase1-record-v1':{points:1000,time:12345,moves:15}});assert.equal(h.evalJS('archiveUnlocked(phases[0])'),true);
  h.nodes.collection.click();assert.equal(h.nodes['phase-grid'].children[0].disabled,false);assert.equal(h.nodes['phase-grid'].children[1].disabled,true);
- const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.8'/);assert.match(sw,/length: 12/);
+ const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.9'/);assert.match(sw,/length: 12/);
  for(let i=1;i<=12;i++)assert.ok(fs.existsSync(path.join(root,'assets',String(i).padStart(2,'0')+'.webp')));
 });
 
@@ -206,4 +206,22 @@ test('automatic discovery navigation preserves pause and final phase transition'
   actions.at(-1).click();
  }
  assert.equal(h.evalJS('view'),'result');assert.equal(n.modal.open,false);assert.equal(h.evalJS('game.started'),null);
+});
+test('total is grouped with the four match statistics and synchronized with progress and result',()=>{
+ const h=harness({[MODE]:'manual','jaragua-memo-fase1-record-v1':{points:880,time:1000,moves:44}}),n=h.nodes;
+ const header=html.match(/<header\b[\s\S]*?<\/header>/)[0];
+ assert.doesNotMatch(header,/total-score/);
+ const panel=html.match(/<div class="stats"[\s\S]*?<div class="game-controls"/)[0];
+ assert.deepEqual([...panel.matchAll(/<strong id="([^"]+)"/g)].map(m=>m[1]),['pairs','time','moves','score','total-score']);
+ for(const id of ['total-score','catalog-total-score','result-total-score'])assert.equal(n[id].textContent,'880');
+ h.phase();for(let i=0;i<12;i++)h.match(i);h.tick(420);
+ for(const id of ['total-score','catalog-total-score','result-total-score'])assert.equal(n[id].textContent,(1200).toLocaleString('pt-BR'));
+ assert.equal(n['result-score'].textContent,'1200');
+ assert.equal(h.evalJS('view'),'result');
+});
+test('board uses a fixed top gap and top alignment instead of distributing vertical surplus above cards',()=>{
+ const css=read('style.css');
+ assert.match(css,/\.play\{--board-top-gap:12px;gap:var\(--board-top-gap\)\}/);
+ assert.match(css,/\.board-zone\{align-items:flex-start\}/);
+ assert.match(css,/\.game-head \.stats\{display:grid;grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
 });
