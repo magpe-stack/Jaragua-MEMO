@@ -7,20 +7,21 @@ const CACHE_PREFIX = 'jaragua-memo:' + SCOPE + ':';
 const CACHE_NAME = CACHE_PREFIX + APP_VERSION;
 const ASSETS = [
   './','index.html','style.css','app.js','pwa.js','version.js','manifest.webmanifest','LICENSE.txt',
-  'icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','assets/audio/ecos-do-passado.mp3',
-  ...Array.from({length: 12}, (_, i) => 'assets/' + String(i + 1).padStart(2, '0') + '.webp')
+  'icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','assets/audio/ecos-do-passado.mp3','assets/audio/pulso-do-jaragua.mp3',
+  ...Array.from({length: 12}, (_, i) => 'assets/' + String(i + 1).padStart(2, '0') + '.webp'),
+  ...Array.from({length: 12}, (_, i) => 'assets/fase2/' + String(i + 1).padStart(2, '0') + '.webp')
 ].map(path => new URL(path, SCOPE).href);
 const APP_SHELL = new URL('index.html', SCOPE).href;
 const assetSet = new Set(ASSETS);
-const MUSIC_URL = new URL('assets/audio/ecos-do-passado.mp3', SCOPE).href;
+const MUSIC_URLS = new Set(['assets/audio/ecos-do-passado.mp3','assets/audio/pulso-do-jaragua.mp3'].map(path => new URL(path,SCOPE).href));
 
 // Requisições de leitura parcial são comuns na reprodução de áudio móvel.
 // O cache guarda o MP3 inteiro; devolvemos os intervalos pedidos sem internet.
-async function serveMusic(request, cache) {
-  let response = await cache.match(MUSIC_URL);
+async function serveMusic(request, cache, musicURL) {
+  let response = await cache.match(musicURL);
   if (!response) {
-    response = await fetch(new Request(MUSIC_URL, {cache:'reload'}));
-    if (response.status === 200) await cache.put(MUSIC_URL,response.clone());
+    response = await fetch(new Request(musicURL, {cache:'reload'}));
+    if (response.status === 200) await cache.put(musicURL,response.clone());
   }
   const range = request.headers.get('Range');
   if (!range || response.status!==200) return response;
@@ -81,7 +82,7 @@ self.addEventListener('fetch', event => {
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
-    if(normalized===MUSIC_URL)return serveMusic(request,cache);
+    if(MUSIC_URLS.has(normalized))return serveMusic(request,cache,normalized);
     const cached = await cache.match(normalized);
     if (cached) return cached;
     const response = await fetch(request);

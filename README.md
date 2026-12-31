@@ -1,6 +1,6 @@
-# Jaraguá MEMO — v0.1.12
+# Jaraguá MEMO — v0.1.13
 
-Jogo educativo da memória sobre a história e o patrimônio do distrito do Jaraguá, um dos 96 distritos da cidade de São Paulo. Esta versão contém a **Fase 1 — Lugares históricos**, com 12 ilustrações, 12 fichas educativas e 24 cartas embaralhadas.
+Jogo educativo da memória sobre a história e o patrimônio do distrito do Jaraguá, um dos 96 distritos da cidade de São Paulo. Esta versão contém a **Fase 1 — Lugares históricos** e a **Fase 2 — Lugares contemporâneos**, cada uma com 12 ilustrações, 12 fichas educativas e 24 cartas embaralhadas.
 
 ## Publicação pelo GitHub Desktop
 
@@ -13,7 +13,7 @@ Nenhuma dependência, servidor local, banco de dados ou etapa de compilação é
 
 ## Instalação PWA e modo offline
 
-O jogo possui um manifesto web, ícones para instalação e um service worker que prepara todos os recursos da primeira fase, incluindo o MP3 da trilha sonora, para uso offline. Na primeira visita ao endereço HTTPS, deixe a página carregar por completo com internet. O menu **Sistema > Instalar** utiliza o recurso de instalação do navegador, quando disponível; caso contrário, exibe instruções. A instalação e o cache offline dependem do navegador e de HTTPS. Abrir o arquivo localmente permite jogar, mas não instalar o PWA nem registrar seu service worker.
+O jogo possui um manifesto web, ícones para instalação e um service worker que prepara todos os recursos das duas fases, incluindo os MP3 das trilhas sonoras, para uso offline. Na primeira visita ao endereço HTTPS, deixe a página carregar por completo com internet. O menu **Sistema > Instalar** utiliza o recurso de instalação do navegador, quando disponível; caso contrário, exibe instruções. A instalação e o cache offline dependem do navegador e de HTTPS. Abrir o arquivo localmente permite jogar, mas não instalar o PWA nem registrar seu service worker.
 
 **Sistema > Verificar** informa a versão atual e consulta a versão publicada, sem recorrer ao cache offline. Quando houver uma nova versão, o aplicativo prepara os recursos e oferece o botão Atualizar. Se houver uma partida inacabada, confirme antes de reiniciar o aplicativo. Os recordes e as fases concluídas permanecem no armazenamento local. Sem conexão, a janela informa que não pôde verificar.
 
@@ -31,20 +31,23 @@ A versão do aplicativo e do cache é definida em `version.js`; incremente `JARA
 - Os menus **Jogar** e **Acervo** apresentam as quatro primeiras fases planejadas.
 - A primeira fase está disponível desde o início, mas o acervo completo de cada fase só é liberado depois de encontrar seus 12 pares. Ao concluir a fase, a próxima partida é desbloqueada, e o acervo da fase concluída pode ser aberto diretamente no resultado ou pelo menu **Acervo**. Conteúdo ainda não produzido aparece como **Em preparação**, sem acesso a fichas ou partidas inexistentes.
 - O progresso, os recordes e os desbloqueios são guardados no navegador (não há sincronização entre dispositivos). O recorde da versão 0.1.0 continua válido.
-- Fases previstas: Lugares históricos, Lugares contemporâneos, Personagens históricos e Viajantes. Nesta versão, a primeira contém as 12 cartas ilustradas; a segunda já contém as 12 fichas textuais revisadas, mas permanece em preparação até a inclusão das ilustrações.
-- As 12 imagens fornecidas foram convertidas para WebP de 900 × 900 pixels para reduzir o tamanho do jogo.
+- Fases previstas: Lugares históricos, Lugares contemporâneos, Personagens históricos e Viajantes. Nesta versão, as duas primeiras fases estão completas. A segunda fica disponível após a conclusão da primeira; as fases 3 e 4 permanecem em preparação.
+- As 24 imagens fornecidas foram convertidas para WebP de 900 × 900 pixels para reduzir o tamanho do jogo.
 
-## Atualização v0.1.12
+## Atualização v0.1.13
 
-- Revisão histórica de três fichas da Fase 1.
-- Cadastro dos 12 textos de Lugares contemporâneos (Fase 2), aguardando ilustrações.
-- Preservação da trilha sonora, das preferências, dos recordes e dos desbloqueios anteriores.
+- Fase 2 completa: 12 lugares contemporâneos, com imagens e fichas educativas.
+- Nova trilha sonora exclusiva, Pulso do Jaraguá.
+- Correção do nome Biblioteca Pública Érico Veríssimo e da ficha da antiga pedreira.
+- Preservação dos recordes, preferências, desbloqueios e trilha da Fase 1.
 
 ## Trilha sonora
 
 **Ecos do Passado** — trilha sonora original da Fase 1 (72 segundos), produzida para acompanhar a memória e o patrimônio do Jaraguá. Produção e direção artística: Magpe Stack. Geração musical assistida por inteligência artificial — OpenAI, 2026. A trilha foi criada a partir de orientações de atmosfera e instrumentação, sem incorporar trechos da gravação de referência. O arquivo MP3 é incluído no pacote e no cache offline.
 
-A música começa ao iniciar a primeira fase, repete enquanto o jogador está na partida e pausa com o cronômetro, durante as fichas e quando a página fica em segundo plano. O ícone de som no topo permite silenciar e reativar; a preferência é guardada no navegador. Não há reprodução automática ao abrir o catálogo. O cronômetro e o jogo funcionam mesmo se o navegador impedir o áudio.
+**Pulso do Jaraguá** — trilha sonora original da Fase 2, com pulsação de relógio e piano, gerada com assistência de inteligência artificial para o jogo (OpenAI, 2026). Não utiliza trechos do áudio de referência.
+
+A música de cada fase começa ao iniciar a partida, repete enquanto o jogador está na partida e pausa com o cronômetro, durante as fichas e quando a página fica em segundo plano. O ícone de som no topo permite silenciar e reativar; a preferência é guardada no navegador. Não há reprodução automática ao abrir o catálogo. O cronômetro e o jogo funcionam mesmo se o navegador impedir o áudio.
 
 ## Transparência das ilustrações
 
@@ -91,4 +94,4 @@ A carta do Alambique dos Irmãos Vivan é uma reconstrução artística hipotét
 
 Os testes automatizados em `tests/game.test.cjs` e `tests/system.test.cjs` verificam o início direto, o bloqueio do acervo, consultas e preferências de abertura, preservação do tempo e da pontuação, a última descoberta, os desbloqueios, a persistência e o menu Sistema/PWA. Execute `node --test tests/*.test.cjs` em ambiente Node.js, se desejar. Node.js não é necessário para publicar ou jogar.
 
-As 12 ilustrações foram preservadas e as fichas da Terra Indígena Jaraguá, Galeria Narciza e Estrada Turística do Jaraguá foram revisadas. Os 12 textos da fase 2 estão cadastrados no código, sem imagens provisórias. Os testes verificam também que essa fase não pode iniciar enquanto faltarem as ilustrações. Também verificam a ajuda contextual, o encaixe geométrico das 24 cartas em áreas de diferentes tamanhos, a rotação das fichas encontradas, a soma dos recordes de fases e os estados do menu hambúrguer. A conferência visual em navegador real ainda está pendente, pois o navegador de testes não iniciou neste ambiente.
+As ilustrações da primeira fase foram preservadas. Os testes verificam também os 12 novos arquivos, desbloqueio da segunda fase, conclusão, recordes acumulados, troca de trilha e cache offline das duas músicas. A conferência visual em navegador real ainda não foi realizada nesta versão.

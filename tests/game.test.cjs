@@ -67,7 +67,7 @@ test('archive of a completed phase can be consulted during another game without 
 test('legacy records still unlock completed archives; service worker version includes all existing illustrations',()=>{
  const h=harness({'jaragua-memo-fase1-record-v1':{points:1000,time:12345,moves:15}});assert.equal(h.evalJS('archiveUnlocked(phases[0])'),true);
  h.nodes.collection.click();assert.equal(h.nodes['phase-grid'].children[0].disabled,false);assert.equal(h.nodes['phase-grid'].children[1].disabled,true);
- const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.12'/);assert.match(sw,/length: 12/);
+ const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.13'/);assert.match(sw,/length: 12/);
  for(let i=1;i<=12;i++)assert.ok(fs.existsSync(path.join(root,'assets',String(i).padStart(2,'0')+'.webp')));
 });
 
@@ -266,12 +266,12 @@ test('phase one soundtrack follows clock, mute preference, navigation and restar
  for(let i=0;i<12;i++)h.match(i);assert.equal(audio.paused,true);
  const muted=harness({[MODE]:'manual','jaragua-memo-music-v1':false});muted.phase();assert.equal(muted.nodes['phase-music'].paused,true);
 });
-test('music is exclusive to phase one and automatically pauses on discovered pair reading',()=>{
+test('music follows the phase and automatically pauses on discovered pair reading',()=>{
  const h=harness(),n=h.nodes;h.phase();h.match(0);assert.equal(n['phase-music'].paused,true);h.tick(520);assert.equal(n.modal.open,true);cardActions(n).at(-1).click();assert.equal(n['phase-music'].paused,false);
- const other=harness({[MODE]:'manual','jaragua-memo-progress-v1':[1]});other.evalJS('phases[1].cards=historicalPlaces.map(p=>({...p}))');other.nodes['play-menu'].click();other.phase(1);assert.equal(other.nodes['phase-music'].paused,true);
+ const other=harness({[MODE]:'manual','jaragua-memo-progress-v1':[1]});other.phase(1);assert.equal(other.nodes['phase-music'].paused,false);assert.equal(other.nodes['phase-music'].src,'assets/audio/pulso-do-jaragua.mp3');other.nodes.pause.click();assert.equal(other.nodes['phase-music'].paused,true);other.nodes['modal-actions'].children[0].click();assert.equal(other.nodes['phase-music'].paused,false);
 });
 
-test('revised phase one and all twelve phase two descriptions are present; missing art cannot launch a game',()=>{
+test('revised phase one and complete phase two content are present',()=>{
  const h=harness({'jaragua-memo-progress-v1':[1]});
  const history=JSON.parse(h.evalJS('JSON.stringify(historicalPlaces)'));
  assert.match(history[4].description,/aldeamento de Barueri/);
@@ -280,14 +280,30 @@ test('revised phase one and all twelve phase two descriptions are present; missi
  const cards=JSON.parse(h.evalJS('JSON.stringify(phases[1].cards)'));
  assert.equal(cards.length,12);
  assert.equal(new Set(cards.map(card=>card.name)).size,12);
- assert.equal(cards.every((card,i)=>card.id===i&&card.description.trim().split(/\s+/).length<=50&&card.img===null),true);
+ assert.equal(cards.every((card,i)=>card.id===i&&card.description.trim().split(/\s+/).length<=50&&card.img==='assets/fase2/'+String(i+1).padStart(2,'0')+'.webp'&&fs.existsSync(path.join(root,card.img))),true);
  assert.match(cards[1].description,/Camocim de São Félix/);
  assert.match(cards[3].description,/Vila Chica Luísa/);
  assert.match(cards[10].description,/dezembro de 1998/);
  assert.match(cards[11].description,/julho de 2014/);
  assert.equal(h.evalJS('unlocked(phases[1])'),true);
- assert.equal(h.evalJS('ready(phases[1])'),false);
- assert.match(h.nodes['phase-grid'].children[1].textContent,/Em preparação/);
- assert.equal(h.nodes['phase-grid'].children[1].disabled,true);
- h.phase(1);assert.equal(h.evalJS('view'),'catalog');
+ assert.equal(h.evalJS('ready(phases[1])'),true);
+ assert.equal(h.nodes['phase-grid'].children[1].disabled,false);
+ assert.match(cards[5].name,/Biblioteca Pública Érico Veríssimo/);
+ assert.match(history[8].description,/quartzito/);
+ h.phase(1);assert.equal(h.evalJS('view'),'play');
+});
+
+test('phase two has independent artwork, persistent progress, combined record and music switching',()=>{
+ const h=harness({[MODE]:'manual'}),n=h.nodes;
+ h.phase();for(let i=0;i<12;i++)h.match(i);h.tick(420);
+ n['play-menu'].click();h.phase(1);assert.equal(h.evalJS('game.phaseId'),2);
+ assert.equal(n['phase-music'].src,'assets/audio/pulso-do-jaragua.mp3');
+ for(let i=0;i<12;i++)h.match(i);h.tick(420);
+ assert.equal(h.evalJS('totalPoints()'),2400);
+ assert.deepEqual(JSON.parse(h.mem.get('jaragua-memo-progress-v1')),[1,2]);
+ assert.equal(h.evalJS('archiveUnlocked(phases[1])'),true);
+ assert.equal(h.evalJS('ready(phases[2])'),false);
+ n['play-menu'].click();h.phase();assert.equal(n['phase-music'].src,'assets/audio/ecos-do-passado.mp3');
+ const restored=harness(Object.fromEntries([...h.mem].map(([k,v])=>[k,JSON.parse(v)])));
+ assert.equal(restored.evalJS('totalPoints()'),2400);assert.equal(restored.evalJS('archiveUnlocked(phases[1])'),true);
 });

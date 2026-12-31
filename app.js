@@ -8,28 +8,28 @@ const historicalPlaces=[
 ['Parque Estadual do Jaraguá','Criado em 1961, o Parque Estadual do Jaraguá protege aproximadamente 492 hectares de vegetação, incluindo remanescentes da Mata Atlântica. Abriga trilhas, nascentes, espécies nativas e vestígios históricos da mineração colonial, conciliando conservação ambiental, educação e lazer.'],
 ["Galeria Narciza", "Fundada em 1963 pelo pintor, cenógrafo e restaurador Henrique Manzo, recebeu seu nome em homenagem à esposa do artista. Localizada aos pés do Pico do Jaraguá, abriga um acervo de aproximadamente 150 pinturas e destaca-se pelo mural Coral da Paz, composto por figuras indígenas."],
 ["Estrada Turística do Jaraguá", "Sua implantação começou na década de 1950, com obras de pavimentação iniciadas nos anos 1960. Em 1964, já permitia o acesso de automóveis às proximidades do cume. Com aproximadamente oito quilômetros de extensão, conecta a Rodovia Anhanguera ao Pico do Jaraguá, favorecendo o turismo e o lazer."],
-['Antiga Pedreira do Jaraguá','Antiga área de extração de quartzo, cujos remanescentes testemunham o passado minerador do Jaraguá. Em 2019, o Conpresp aprovou o tombamento de um muro da antiga pedreira, reconhecendo sua importância para a preservação do patrimônio histórico e da memória das atividades econômicas locais.'],
+['Antiga Pedreira do Jaraguá','Datada do início do século XX, fornecia quartzito para a construção civil durante a expansão urbana e industrial de São Paulo. Seus remanescentes, incluindo um muro de pedra, um paiol e uma cava de mineração, foram tombados pelo Conpresp em 2019, devido à sua relevância histórica e arqueológica.'],
 ['Escola Isabel Vieira','Referência da memória educacional do Jaraguá, a escola recebeu o nome de Isabel Vieira por meio do Decreto nº 26.118, de 16 de julho de 1956. A homenageada foi professora e poetisa. A instituição integra as lembranças de diversas gerações de moradores do distrito.'],
 ['Santuário de Schoenstatt','Inaugurado em 31 de maio de 1969, o Santuário Sião da Unidade dos Corações no Pai foi o primeiro santuário de Schoenstatt construído na Região Sudeste do Brasil. Tornou-se um importante centro de peregrinação, espiritualidade e formação religiosa.'],
 ['Alambique dos Irmãos Vivan','Segundo registros de memória local, o estabelecimento produtor de aguardente ficava na área do atual Jardim Vivan, em meio a uma fazenda com plantações. A família é lembrada também na Praça Pedro Guilherme Vivan, denominada oficialmente em 1985. A arquitetura ilustrada é hipotética.']
 ].map(([name,description],id)=>({id,name,description,img:'assets/'+String(id+1).padStart(2,'0')+'.webp',kind:id===11?'Reconstrução hipotética por IA':'Ilustração aproximada por IA'}));
 const $=id=>document.getElementById(id);
 const safeStore={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-// Textos revisados da fase 2; img permanece nulo até a inclusão das 12 ilustrações correspondentes.
+// Lugares contemporâneos: fichas e ilustrações da fase 2.
 const contemporaryPlaces=[
 ["Estação Vila Aurora", "Inaugurada em 2013, integra a Linha 7–Rubi do sistema ferroviário metropolitano. Sua implantação ampliou as opções de transporte público no Jaraguá, facilitando o deslocamento dos moradores e a conexão do distrito com outras regiões de São Paulo."],
 ["Viaduto do Jaraguá", "Reivindicado pela população durante mais de 40 anos, foi inaugurado em 2010. Denominado Complexo Viário Jaraguá pela SPTrans, aparece nos mapas como Rua Camocim de São Félix. Sua construção representou uma importante conquista dos moradores, facilitando a transposição da ferrovia e a mobilidade urbana do distrito."],
 ["Ecoponto Voith", "Inaugurado em 2012, no Parque Nações Unidas, recebe gratuitamente resíduos eletroeletrônicos, madeira, MDF, móveis inservíveis, restos de poda, papel, papelão e plástico. Contribui para a destinação adequada de resíduos, a preservação ambiental e o combate ao descarte irregular de materiais."],
 ["Ecoponto Alexios Jafet", "Inaugurado em 2012, na Vila Chica Luísa, recebe gratuitamente eletroeletrônicos, madeira, MDF, móveis inservíveis, resíduos vegetais, papel, papelão e plástico. Integra a rede municipal de ecopontos, incentivando a responsabilidade ambiental, a reciclagem e a conservação dos espaços públicos do Jaraguá."],
 ["Sacolão Municipal City Jaraguá", "Inaugurado em 2024, abriga o Armazém Solidário, que comercializa alimentos e produtos de higiene e limpeza a preços até 50% inferiores aos do comércio tradicional. O benefício é destinado exclusivamente às pessoas inscritas no Cadastro Único (CadÚnico), contribuindo para a segurança alimentar e a economia familiar."],
-["Biblioteca Érico Veríssimo", "Inaugurada em novembro de 1985, iniciou suas atividades em setembro de 1986, como resultado da mobilização comunitária da Cohab Parada de Taipas. Transferida para um prédio maior em 1997, tornou-se referência cultural na região, promovendo leitura, oficinas, contação de histórias e iniciativas de valorização da memória local."],
-["TEIA Taipas", "Inaugurado em maio de 2019, foi a primeira unidade da rede municipal de coworkings públicos TEIA. Instalado na Biblioteca Érico Veríssimo, oferece infraestrutura gratuita de trabalho compartilhado, capacitação e apoio ao empreendedorismo, incentivando o desenvolvimento econômico local."],
+["Biblioteca Pública Érico Veríssimo", "Inaugurada em novembro de 1985, iniciou suas atividades em setembro de 1986, como resultado da mobilização comunitária da Cohab Parada de Taipas. Transferida para um prédio maior em 1997, tornou-se referência cultural na região, promovendo leitura, oficinas, contação de histórias e iniciativas de valorização da memória local."],
+["TEIA Taipas", "Inaugurado em maio de 2019, foi a primeira unidade da rede municipal de coworkings públicos TEIA. Instalado na Biblioteca Pública Érico Veríssimo, oferece infraestrutura gratuita de trabalho compartilhado, capacitação e apoio ao empreendedorismo, incentivando o desenvolvimento econômico local."],
 ["TEIA Pinheirinho", "Inaugurado em 16 de outubro de 2024, no CEU Pinheirinho D’Água, tornou-se a 21ª unidade da rede de coworkings públicos da Ade Sampa. Oferece gratuitamente estações de trabalho, internet, salas de reunião, estúdio de podcast e atividades de capacitação, incentivando o empreendedorismo e a geração de renda."],
 ["74º Distrito Policial", "Também conhecido como 74º DP de Parada de Taipas, atende aproximadamente 223 mil habitantes dos distritos de Jaraguá, Brasilândia e Pirituba. Integra a Polícia Civil, atuando no registro de ocorrências e na investigação criminal. Suas estatísticas criminais podem ser consultadas no portal Crimes São Paulo desde 2002."],
 ["Posto de Bombeiros do Jaraguá", "Inaugurado em 2002, na Rua Friedrich Von Voith, integra o Corpo de Bombeiros do Estado de São Paulo. Atua no combate a incêndios, em operações de resgate, salvamento e atendimento a emergências, contribuindo para a segurança da população e a proteção do patrimônio."],
 ["CIC Oeste", "Inaugurado em dezembro de 1998, o Centro de Integração da Cidadania Oeste — José Soares da Silva reúne serviços públicos, orientação jurídica, emissão de documentos, qualificação profissional e ações sociais. Em 2018, recebeu o primeiro Centro Intersetorial de Assistência à Mulher do estado de São Paulo."],
 ["CECCO Jaraguá", "Cadastrado no Ministério da Saúde em julho de 2014, o Centro de Convivência e Cooperativa Jaraguá está instalado no Parque Pinheirinho D’Água. Integra a rede municipal de saúde mental, promovendo inclusão social, autonomia e convivência comunitária por meio de oficinas culturais, artísticas, esportivas e terapêuticas."]
-].map(([name,description],id)=>({id,name,description,img:null,kind:null}));
+].map(([name,description],id)=>({id,name,description,img:'assets/fase2/'+String(id+1).padStart(2,'0')+'.webp',kind:'Ilustração aproximada por IA'}));
 const phases=[
  {id:1,title:'Lugares históricos',cards:historicalPlaces},
  {id:2,title:'Lugares contemporâneos',cards:contemporaryPlaces},
@@ -74,23 +74,33 @@ function ready(phase){return Array.isArray(phase.cards)&&phase.cards.length===12
 let currentPhase=phases[0],places=currentPhase.cards,view='catalog',archivePhase=null,archiveReturn='catalog',studyIndex=0,perPage=0,game=null,modalPause=false,aboutPage=0,catalogMode='play',catalogReturn=null;
 const dialog=$('modal');
 let finalDiscoveryGame=null, modalInUse=false;
-// Trilha original da fase 1. A preferência sobrevive a atualizações e reinícios.
+// Trilhas originais das fases. A preferência sobrevive a atualizações e reinícios.
 const musicKey='jaragua-memo-music-v1';
 let musicEnabled=safeStore.get(musicKey)!==false;
 const phaseMusic=$('phase-music');
 phaseMusic.volume=.8;
+const phaseTracks={1:{src:'assets/audio/ecos-do-passado.mp3',title:'Ecos do Passado'},2:{src:'assets/audio/pulso-do-jaragua.mp3',title:'Pulso do Jaraguá'}};
+let loadedMusicPhase=1;
+function selectPhaseMusic(id){
+ if(loadedMusicPhase===id)return;
+ phaseMusic.pause();
+ loadedMusicPhase=id;
+ if(phaseTracks[id])phaseMusic.src=phaseTracks[id].src;
+ updateMusicControl();
+}
 const speakerPath='<path d="M3 9v6h4l5 4V5L7 9z"/>';
 function updateMusicControl(){
  const button=$('music-toggle');
  const state=musicEnabled?'Silenciar trilha sonora':'Ativar trilha sonora';
  button.setAttribute('aria-label',state);
  button.setAttribute('aria-pressed',String(musicEnabled));
- button.title=state+' — Ecos do Passado';
+ button.title=state+(phaseTracks[loadedMusicPhase]?' — '+phaseTracks[loadedMusicPhase].title:'');
  button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+speakerPath+(musicEnabled?'<path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>':'<path d="m16 9 6 6m0-6-6 6"/>')+'</svg>';
 }
 function syncMusic(){
- const shouldPlay=musicEnabled&&view==='play'&&game?.phaseId===1&&!game.finished&&game.started!==null&&!document.hidden&&!dialog.open;
+ const shouldPlay=musicEnabled&&view==='play'&&phaseTracks[game?.phaseId]&&!game.finished&&game.started!==null&&!document.hidden&&!dialog.open;
  if(!shouldPlay){if(!phaseMusic.paused)phaseMusic.pause();return;}
+ selectPhaseMusic(game.phaseId);
  if(phaseMusic.paused){
   // A reprodução começa após o clique em jogar; navegadores que bloqueiam áudio não impedem a partida.
   try{const pending=phaseMusic.play();if(pending&&typeof pending.catch==='function')pending.catch(()=>{});}catch{}
@@ -249,7 +259,7 @@ setInterval(()=>{if(game&&game.started!==null)updateStats()},250);
 function startGame(){
  if(!ready(currentPhase)||!unlocked(currentPhase))return;
  if(game?.pending)clearTimeout(game.pending);
- phaseMusic.pause();try{phaseMusic.currentTime=0}catch{}
+ phaseMusic.pause();selectPhaseMusic(currentPhase.id);try{phaseMusic.currentTime=0}catch{}
  game={phaseId:currentPhase.id,deck:shuffled(),open:[],matched:new Set(),pairs:0,moves:0,elapsed:0,started:null,pending:null,locked:false,finished:false,discoveries:[],historyCursor:0,autoDiscovery:null,autoReady:false};
  $('game-phase').textContent='FASE '+currentPhase.id;$('game-title').textContent=currentPhase.title;
  const board=$('board');board.replaceChildren();
@@ -492,9 +502,9 @@ $('settings').onclick=()=>{
  $('modal-actions').append(modalButton('Fechar',()=>dialog.close()));
 };
 const aboutContent=[
- ['Sobre o jogo','Jaraguá MEMO é um jogo educativo da memória sobre a história e o patrimônio do distrito do Jaraguá, um dos 96 distritos da cidade de São Paulo. A primeira fase apresenta doze lugares históricos. As imagens são representações artísticas aproximadas feitas por IA, não fotografias nem reproduções documentais exatas. Podem apresentar diferenças de arquitetura, vegetação e outros detalhes.'],
+ ['Sobre o jogo','Jaraguá MEMO é um jogo educativo da memória sobre a história e o patrimônio do distrito do Jaraguá, um dos 96 distritos da cidade de São Paulo. As duas primeiras fases apresentam doze lugares históricos e doze contemporâneos. As imagens são representações artísticas aproximadas feitas por IA, não fotografias nem reproduções documentais exatas. Podem apresentar diferenças de arquitetura, vegetação e outros detalhes.'],
  ['Licença e créditos','Jaraguá MEMO. Copyright © 2026 Magpe Stack. Todos os direitos reservados. Uso gratuito para jogar e instalar. Não é permitida a redistribuição, modificação, criação de versões derivadas ou comercialização sem autorização, respeitadas as exceções legais e os direitos de terceiros.',[['Licença proprietária','LICENSE.txt']]],
- ['Trilha sonora','Ecos do Passado — trilha sonora original da fase Lugares históricos. Produção e direção artística: Magpe Stack. Geração musical assistida por inteligência artificial — OpenAI, 2026. A faixa não incorpora a gravação de referência. Use o ícone de som para silenciar ou reativar a música.'],
+ ['Trilha sonora','Ecos do Passado (Lugares históricos) e Pulso do Jaraguá (Lugares contemporâneos) são trilhas originais. Produção e direção artística: Magpe Stack. Geração musical assistida por inteligência artificial — OpenAI, 2026. Nenhuma faixa incorpora gravações de referência. Use o ícone de som para silenciar ou reativar a música.'],
  ['Sobre as ilustrações','Imagens de referência foram fornecidas ao longo do projeto. O Alambique dos Irmãos Vivan é uma reconstrução artística hipotética: a disposição das construções, dos cultivos e dos equipamentos não está documentada. Os textos têm finalidade educativa.'],
  ['Referências históricas','A pesquisa baseou-se em publicações municipais, registros patrimoniais, estudos históricos, relatos de memória local e fontes institucionais.',[['Jaraguá SP Post','https://jaraguasp.blogspot.com/'],['Conpresp: antiga pedreira (R7)','https://noticias.r7.com/sao-paulo/conpresp-aprova-tombamento-de-muro-de-antiga-pedreira-do-jaragua-17052019/'],['Decreto nº 20.967/1985','https://legislacao.prefeitura.sp.gov.br/decreto-20967-de-4-de-junho-de-1985'],['Memórias locais: 125 anos','https://jaraguasp.blogspot.com/2016/10/bairro-jaragua-completa-125-anos.html']]],
  ['Como jogar','Escolha uma fase e vire duas cartas. Se forem iguais, elas permanecem reveladas. A ficha histórica abre automaticamente na primeira descoberta. Você também pode clicar em um par encontrado ou em História. Em Configurações, escolha quando as fichas devem abrir. A leitura pausa o cronômetro. Encontre os 12 pares para concluir a fase e liberar seu acervo e a próxima fase. Cada par vale 100 pontos; cada tentativa sem par desconta 10, até zero. O progresso fica salvo neste navegador.']
