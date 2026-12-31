@@ -97,7 +97,20 @@ function playFlipSound(phaseId){
  if(!musicEnabled||!sound||document.hidden)return;
  try{sound.currentTime=0;const pending=sound.play();if(pending&&typeof pending.catch==='function')pending.catch(()=>{});}catch{}
 }
-phaseMusic.volume=.8;
+const volumeKey='jaragua-memo-volume-v1';
+const savedVolume=safeStore.get(volumeKey);
+let gameVolume=typeof savedVolume==='number'&&Number.isFinite(savedVolume)?Math.max(0,Math.min(100,savedVolume)):80;
+function applyVolume(){
+ const value=gameVolume/100;
+ for(const sound of [phaseMusic,...Object.values(phaseFlips),matchSound]){try{sound.volume=value;sound.muted=!musicEnabled||gameVolume===0;}catch{}}
+ $('volume-level').value=String(gameVolume);$('volume-value').textContent=gameVolume+'%';
+}
+function closeVolume(){ $('volume-panel').hidden=true;$('volume-toggle').setAttribute('aria-expanded','false'); }
+$('volume-toggle').onclick=()=>{const open=$('volume-panel').hidden;$('volume-panel').hidden=!open;$('volume-toggle').setAttribute('aria-expanded',String(open));if(open)$('volume-level').focus();};
+$('volume-level').addEventListener('input',()=>{gameVolume=Math.max(0,Math.min(100,Number($('volume-level').value)||0));safeStore.set(volumeKey,gameVolume);applyVolume();});
+document.addEventListener('click',event=>{if(!$('volume-panel').hidden&&!event.target.closest('#audio-controls'))closeVolume()});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('volume-panel').hidden){closeVolume();$('volume-toggle').focus();event.preventDefault()}});
+applyVolume();
 const phaseTracks={1:{src:'assets/audio/ecos-do-passado.mp3',title:'Ecos do Passado'},2:{src:'assets/audio/pulso-do-jaragua.mp3',title:'Pulso do Jaraguá'}};
 let loadedMusicPhase=1;
 function selectPhaseMusic(id){
@@ -128,7 +141,7 @@ function syncMusic(){
  }
 }
 $('music-toggle').onclick=()=>{
- musicEnabled=!musicEnabled;safeStore.set(musicKey,musicEnabled);updateMusicControl();syncMusic();
+ musicEnabled=!musicEnabled;safeStore.set(musicKey,musicEnabled);applyVolume();updateMusicControl();syncMusic();
 };
 updateMusicControl();
 
@@ -166,8 +179,8 @@ document.addEventListener('keydown',event=>{
   closeMainMenu(true);event.preventDefault();
  }
 });
-window.addEventListener('storage',event=>{if(event.key===null||phases.some(phase=>event.key===phaseKey(phase.id)))updateTotalPoints();if(event.key===null||event.key===musicKey){musicEnabled=safeStore.get(musicKey)!==false;updateMusicControl();syncMusic()}});
-function show(id){closeControlHelp();closeMainMenu();view=id;['start','catalog','study','play','result'].forEach(s=>$(s).hidden=s!==id);selectNav();syncMusic();requestAnimationFrame(()=>{if(id==='study')renderStudy();if(id==='play')fitBoard();if(id==='catalog')renderCatalog();if(id==='start')renderStart()});}
+window.addEventListener('storage',event=>{if(event.key===null||phases.some(phase=>event.key===phaseKey(phase.id)))updateTotalPoints();if(event.key===null||event.key===volumeKey){const v=safeStore.get(volumeKey);gameVolume=typeof v==='number'&&Number.isFinite(v)?Math.max(0,Math.min(100,v)):80;applyVolume()}if(event.key===null||event.key===musicKey){musicEnabled=safeStore.get(musicKey)!==false;applyVolume();updateMusicControl();syncMusic()}});
+function show(id){closeControlHelp();closeMainMenu();closeVolume();view=id;$('audio-controls').hidden=id!=='play'&&id!=='result';['start','catalog','study','play','result'].forEach(s=>$(s).hidden=s!==id);selectNav();syncMusic();requestAnimationFrame(()=>{if(id==='study')renderStudy();if(id==='play')fitBoard();if(id==='catalog')renderCatalog();if(id==='start')renderStart()});}
 function archiveUnlocked(phase){return unlocked(phase)&&ready(phase)&&completedPhases.has(phase.id)}
 function refreshCompleted(){
  const persisted=safeStore.get(progressKey);
@@ -264,6 +277,64 @@ function studyPageSize(){
  if(w>=720&&h>=580)return 2;
  return 1;
 }
+const GAME_URL='https://magpe-stack.github.io/Jaragua-MEMO/';
+const SHARE_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>';
+let sharedData=null;
+function cardShareData(place){
+ return {title:place.name+' — Jaraguá MEMO',text:place.name+'\n'+place.description+'\nConheça o distrito jogando Jaraguá MEMO!',url:GAME_URL};
+}
+function resultShareData(){
+ return {title:'Fase '+game.phaseId+' concluída — Jaraguá MEMO',text:'Concluí a fase '+game.phaseId+' — '+currentPhase.title+' no Jaraguá MEMO!\n12/12 pares · Tempo: '+$('result-time').textContent+' · Tentativas: '+$('result-moves').textContent+' · Pontos: '+$('result-score').textContent+' · Total: '+$('result-total-score').textContent+'\nVenha jogar e descobrir o Jaraguá!',url:GAME_URL,result:true,phase:game.phaseId,phaseTitle:currentPhase.title,time:$('result-time').textContent,moves:$('result-moves').textContent,points:$('result-score').textContent,total:$('result-total-score').textContent};
+}
+function makeShareButton(place){
+ const button=document.createElement('button');button.type='button';button.className='share-card-button icon-button';button.innerHTML=SHARE_ICON;button.title='Compartilhar '+place.name;button.setAttribute('aria-label',button.title);button.onclick=()=>openShare(cardShareData(place));return button;
+}
+function openShare(data){
+ sharedData=data;
+ const message=data.text+'\n'+data.url,encoded=encodeURIComponent(message);
+ $('share-preview').textContent=data.text.split('\n')[0];
+ $('share-whatsapp').href='https://wa.me/?text='+encoded;
+ $('share-facebook').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(data.url);
+ $('share-telegram').href='https://t.me/share/url?url='+encodeURIComponent(data.url)+'&text='+encodeURIComponent(data.text);
+ $('share-copy-text').value=message;$('share-copy-text').hidden=true;$('share-status').textContent='';
+ $('native-share').hidden=typeof navigator==='undefined'||typeof navigator.share!=='function';
+ $('download-result').hidden=!data.result;
+ if(!$('share-modal').open)$('share-modal').showModal();
+}
+$('close-share').onclick=()=>$('share-modal').close();
+$('native-share').onclick=async()=>{
+ if(!sharedData||typeof navigator.share!=='function')return;
+ const {title,text,url}=sharedData;
+ try{
+  let payload={title,text,url};
+  if(sharedData.result&&typeof navigator.canShare==='function'&&typeof File!=='undefined'){
+   try{const raw=atob(resultImage(sharedData).toDataURL('image/png').split(',')[1]);const file=new File([Uint8Array.from(raw,c=>c.charCodeAt(0))],'Jaragua-MEMO-fase-'+sharedData.phase+'.png',{type:'image/png'});const withImage={...payload,files:[file]};if(navigator.canShare(withImage))payload=withImage;}catch{}
+  }
+  await navigator.share(payload);$('share-modal').close()
+ }catch(e){if(e?.name!=='AbortError')$('share-status').textContent='Escolha uma rede ou copie o texto e o link.';}
+};
+$('copy-share').onclick=async()=>{
+ if(!sharedData)return;
+ const value=sharedData.text+'\n'+sharedData.url;
+ try{await navigator.clipboard.writeText(value);$('share-status').textContent='Texto e link copiados.'}
+ catch{$('share-copy-text').hidden=false;$('share-copy-text').focus();$('share-copy-text').select();$('share-status').textContent='Selecione e copie o texto.'}
+};
+function resultImage(data){
+ const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1080;
+ const ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas indisponível');
+ ctx.fillStyle='#17382d';ctx.fillRect(0,0,1080,1080);ctx.fillStyle='#f5f3ed';ctx.fillRect(48,48,984,984);
+ const logo=$('result-logo');if(logo.complete&&logo.naturalWidth)ctx.drawImage(logo,464,92,152,152);
+ ctx.textAlign='center';ctx.fillStyle='#17382d';ctx.font='bold 48px system-ui';ctx.fillText('Jaraguá MEMO',540,305);
+ ctx.font='bold 35px system-ui';ctx.fillText('FASE '+data.phase+' CONCLUÍDA',540,373);ctx.font='34px Georgia';ctx.fillText(data.phaseTitle,540,425);
+ ctx.font='25px system-ui';ctx.fillText('12 de 12 pares encontrados',540,481);
+ const stats=[['Tempo',data.time],['Tentativas',data.moves],['Pontos',data.points],['Total',data.total]];
+ stats.forEach(([label,value],i)=>{const x=90+(i%2)*455,y=525+Math.floor(i/2)*145;ctx.fillStyle='#e1eadc';ctx.fillRect(x,y,445,132);ctx.fillStyle='#52705a';ctx.font='26px system-ui';ctx.fillText(label,x+222,y+38);ctx.fillStyle='#17382d';ctx.font='bold 48px system-ui';ctx.fillText(value,x+222,y+95)});
+ ctx.fillStyle='#285445';ctx.fillRect(90,840,900,128);ctx.fillStyle='#fff';ctx.font='bold 32px system-ui';ctx.fillText('Venha descobrir o Jaraguá!',540,888);ctx.font='26px system-ui';ctx.fillText('magpe-stack.github.io/Jaragua-MEMO/',540,938);return canvas;
+}
+$('download-result').onclick=()=>{
+ if(!sharedData?.result)return;
+ try{const a=document.createElement('a');a.download='Jaragua-MEMO-fase-'+sharedData.phase+'.png';a.href=resultImage(sharedData).toDataURL('image/png');a.click();$('share-status').textContent='Imagem preparada para salvar.'}catch{$('share-status').textContent='Não foi possível gerar a imagem. Compartilhe o texto e link.'}
+};
 function renderStudy(){
  if(view!=='study'||!archivePhase||!archiveUnlocked(archivePhase))return;
  const cards=archivePhase.cards;
@@ -279,9 +350,9 @@ function renderStudy(){
  const article=document.createElement('article');article.className='study-card';
  const photo=document.createElement('div');photo.className='study-photo';const img=document.createElement('img');img.src=p.img;img.alt=p.name;photo.append(img);
  const copy=document.createElement('div');copy.className='study-copy';
- const h=document.createElement('h2');h.textContent=p.name;
+ const h=document.createElement('h2');h.textContent=p.name;const heading=document.createElement('div');heading.className='study-heading';heading.append(h,makeShareButton(p));
  const desc=document.createElement('p');desc.textContent=p.description;
- const kind=document.createElement('p');kind.className='kind';kind.textContent=p.kind;copy.append(h,desc,kind);article.append(photo,copy);return article;
+ const kind=document.createElement('p');kind.className='kind';kind.textContent=p.kind;copy.append(heading,desc,kind);article.append(photo,copy);return article;
  }));
  $('prev').textContent=studyIndex===0?'Voltar':'Anterior';$('prev').disabled=false;
  $('next').textContent=last?'Voltar':'Próximo';
@@ -392,6 +463,7 @@ function presentPendingDiscovery(){
 }
 function renderDiscoveryCard(place){
  $('modal-title').textContent=place.name;
+ $('share-card').hidden=false;$('share-card').onclick=()=>openShare(cardShareData(place));
  rememberDiscovery(game.phaseId,place.id);
  const card=document.createElement('div');card.className='discovery-card';
  const img=document.createElement('img');img.className='discovery-image';img.src=place.img;img.alt=place.name+' — '+place.kind;
@@ -528,7 +600,7 @@ function prepareResult(){
  completedPhases.add(game.phaseId);safeStore.set(progressKey,[...completedPhases]);safeStore.set(activeGameKey,null);
  $('result-phase').textContent='FASE '+game.phaseId+' CONCLUÍDA';
  $('result-description').textContent='Você encontrou os 12 pares da fase '+currentPhase.title+'.';
- $('result').querySelector('.result-image').style.backgroundImage='url('+places[0].img+')';
+ $('share-result').onclick=()=>openShare(resultShareData());
  $('result-time').textContent=fmt(time);$('result-moves').textContent=game.moves;$('result-score').textContent=points;
  const following=phases[phases.indexOf(currentPhase)+1];
  $('continue-game').hidden=!following||!ready(following);
@@ -536,7 +608,7 @@ function prepareResult(){
 }
 function modalButton(label,fn,primary=true){const b=document.createElement('button');b.className='button '+(primary?'primary':'secondary');b.textContent=label;b.onclick=fn;return b}
 function openModal(title){
- closeControlHelp();closeDiscoveryHelp();closeMainMenu();
+ closeControlHelp();closeDiscoveryHelp();closeMainMenu();closeVolume();$('share-card').hidden=true;
  modalPause=view==='play'&&game&&!game.finished&&game.started!==null;
  if(modalPause)stopClock();
  $('modal-title').textContent=title;$('modal-content').replaceChildren();$('modal-actions').replaceChildren();modalInUse=true;stopFlipSounds();if(!dialog.open)dialog.showModal();
@@ -544,7 +616,7 @@ function openModal(title){
 function openMessage(title,message){openModal(title);const p=document.createElement('p');p.textContent=message;$('modal-content').append(p);$('modal-actions').append(modalButton('Entendi',()=>dialog.close()))}
 $('close-modal').onclick=()=>dialog.close();
 dialog.addEventListener('close',()=>{
- closeDiscoveryHelp();if(cardSettingsDialog.open)cardSettingsDialog.close();
+ $('share-card').hidden=true;closeDiscoveryHelp();if(cardSettingsDialog.open)cardSettingsDialog.close();
  const resume=modalPause, finished=finalDiscoveryGame;
  modalPause=false;finalDiscoveryGame=null;modalInUse=false;
  if(finished&&game===finished&&view==='play'){show('result');return}
@@ -590,7 +662,13 @@ function renderAbout(){
 }
 $('about').onclick=()=>{openModal('Sobre');aboutPage=0;renderAbout()};
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{openMessage('Tela cheia','Seu navegador não permite tela cheia neste momento. O jogo continua ajustado à área disponível.')}};
-if(!document.fullscreenEnabled)$('fullscreen').hidden=true;
+function updateFullscreen(){
+ const active=!!document.fullscreenElement,button=$('fullscreen');
+ button.setAttribute('aria-pressed',String(active));button.setAttribute('aria-label',active?'Sair da tela cheia':'Tela cheia');button.title=active?'Sair da tela cheia':'Tela cheia';
+}
+document.addEventListener('fullscreenchange',updateFullscreen);updateFullscreen();
+// Mantém o controle visível; navegadores sem API recebem a explicação ao clicar.
+
 document.addEventListener('visibilitychange',()=>{if(view==='play'&&game&&!game.finished){if(document.hidden)stopClock();else if(!dialog.open)startClock()}syncMusic()});
 window.addEventListener('pagehide',()=>{saveActiveGame();phaseMusic.pause();stopFlipSounds();stopMatchSound()});
 places.forEach(p=>{const img=new Image();img.src=p.img});

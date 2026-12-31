@@ -1,4 +1,4 @@
-# Jaraguá MEMO — v0.1.16
+# Jaraguá MEMO — v0.1.17
 
 Jogo educativo da memória sobre a história e o patrimônio do distrito do Jaraguá, um dos 96 distritos da cidade de São Paulo. Esta versão contém a **Fase 1 — Lugares históricos** e a **Fase 2 — Lugares contemporâneos**, cada uma com 12 ilustrações, 12 fichas educativas e 24 cartas embaralhadas.
 
@@ -34,6 +34,14 @@ A versão do aplicativo e do cache é definida em `version.js`; incremente `JARA
 - Fases previstas: Lugares históricos, Lugares contemporâneos, Personagens históricos e Viajantes. Nesta versão, as duas primeiras fases estão completas. A segunda fica disponível após a conclusão da primeira; as fases 3 e 4 permanecem em preparação.
 - As 24 imagens fornecidas foram convertidas para WebP de 900 × 900 pixels para reduzir o tamanho do jogo.
 
+## Atualização v0.1.17
+
+- Botões independentes de volume e silenciar/reativar, visíveis nas telas de partida e resultado. Preferências armazenadas no navegador.
+- Tela cheia movida para o topo; o joystick (controle de jogo) de Iniciar utiliza o mesmo ícone de retorno à partida nas fichas.
+- Compartilhamento de fichas durante a fase ou no Acervo: compartilhamento nativo quando disponível, WhatsApp, Facebook, Telegram e cópia do texto com o link oficial.
+- Resultado apresentado em um cartão central com logo, fase, tempo, tentativas, pontos, total, botão Compartilhar, CTA e opção de salvar a imagem PNG da conquista.
+- O compartilhamento nativo inclui a imagem do resultado quando o dispositivo aceita o envio de arquivos; caso contrário, disponibiliza texto e link. As plataformas externas podem limitar a personalização do texto compartilhado. O volume e a tela cheia dependem dos recursos do navegador, especialmente em dispositivos móveis.
+
 ## Atualização v0.1.16
 
 - Nova página Iniciar com instruções, progresso e joystick.
@@ -68,7 +76,7 @@ A versão do aplicativo e do cache é definida em `version.js`; incremente `JARA
 
 **Pulso do Jaraguá** — trilha sonora original da Fase 2, com pulsação de relógio e piano, gerada com assistência de inteligência artificial para o jogo (OpenAI, 2026). Não utiliza trechos do áudio de referência.
 
-A música de cada fase começa ao iniciar a partida, repete enquanto o jogador está na partida e pausa com o cronômetro, durante as fichas e quando a página fica em segundo plano. O ícone de som no topo permite silenciar e reativar as músicas e os efeitos; a preferência é guardada no navegador. Não há reprodução automática ao abrir Iniciar ou Acervo. O cronômetro e o jogo funcionam mesmo se o navegador impedir o áudio.
+A música de cada fase começa ao iniciar a partida, repete enquanto o jogador está na partida e pausa com o cronômetro, durante as fichas e quando a página fica em segundo plano. Os botões de volume e de som no topo controlam as músicas e os efeitos separadamente da navegação; as preferências são guardadas no navegador. Não há reprodução automática ao abrir Iniciar ou Acervo. O cronômetro e o jogo funcionam mesmo se o navegador impedir o áudio.
 
 ### Efeitos sonoros
 

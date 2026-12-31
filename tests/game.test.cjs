@@ -21,11 +21,11 @@ class Node{
  close(){if(!this.open)return;this.open=false;this.listeners.close?.forEach(f=>f())}
 }
 const cardActions=n=>n['modal-actions'].children.map(group=>group.children[0]);
-function harness(seed={}){
+function harness(seed={},navigatorMock={}){
  const nodes={};for(const m of html.matchAll(/<(\w+)[^>]*?\bid="([^"]+)"[^>]*>/g)){const n=new Node(m[1]);n.hidden=/\bhidden\b/.test(m[0]);nodes[m[2]]=n;}
  const resultImage=new Node();resultImage.className='result-image';nodes.result.append(resultImage);
  const mem=new Map(Object.entries(seed).map(([k,v])=>[k,JSON.stringify(v)]));let now=1000,id=0;const timers=new Map();
- const context=vm.createContext({document:{getElementById:k=>nodes[k],createElement:tag=>new Node(tag),addEventListener(){},hidden:false,fullscreenEnabled:true},window:{addEventListener(){}},localStorage:{getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v)},innerWidth:1280,innerHeight:800,performance:{now:()=>now},Image:class{},ResizeObserver:class{observe(){}},requestAnimationFrame:f=>f(),setInterval(){},setTimeout:(f,ms)=>{timers.set(++id,{f,t:now+ms});return id},clearTimeout:n=>timers.delete(n)});
+ const context=vm.createContext({navigator:navigatorMock,document:{getElementById:k=>nodes[k],createElement:tag=>new Node(tag),addEventListener(){},hidden:false,fullscreenEnabled:true},window:{addEventListener(){}},localStorage:{getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v)},innerWidth:1280,innerHeight:800,performance:{now:()=>now},Image:class{},ResizeObserver:class{observe(){}},requestAnimationFrame:f=>f(),setInterval(){},setTimeout:(f,ms)=>{timers.set(++id,{f,t:now+ms});return id},clearTimeout:n=>timers.delete(n)});
  vm.runInContext(src,context);
  const evalJS=code=>vm.runInContext(code,context);
  function tick(ms){now+=ms;for(const [k,v] of [...timers])if(v.t<=now){timers.delete(k);v.f()}}
@@ -67,7 +67,7 @@ test('archive of a completed phase can be consulted during another game without 
 test('legacy records still unlock completed archives; service worker version includes all existing illustrations',()=>{
  const h=harness({'jaragua-memo-fase1-record-v1':{points:1000,time:12345,moves:15}});assert.equal(h.evalJS('archiveUnlocked(phases[0])'),true);
  h.nodes.collection.click();assert.equal(h.nodes['phase-grid'].children[0].disabled,false);assert.equal(h.nodes['phase-grid'].children[1].disabled,true);
- const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.16'/);assert.match(sw,/length: 12/);
+ const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.17'/);assert.match(sw,/length: 12/);
  for(let i=1;i<=12;i++)assert.ok(fs.existsSync(path.join(root,'assets',String(i).padStart(2,'0')+'.webp')));
 });
 
@@ -343,4 +343,30 @@ test('saved unfinished game restores exact deck, first open card, matches, time 
  assert.equal(JSON.stringify(restored.evalJS('game.deck')),deck);assert.equal(restored.evalJS('game.pairs'),1);assert.equal(restored.evalJS('game.moves'),2);assert.equal(restored.evalJS('game.elapsed'),Math.round(elapsed));assert.equal(restored.evalJS('game.open[0]'),a);
  restored.evalJS('startGame()');assert.equal(JSON.stringify(restored.evalJS('game.deck')),deck);
  restored.phase(1);assert.equal(restored.evalJS('game.phaseId'),1);
+});
+
+test('volume and mute are separate, persisted and applied to every sound, visible only in play/result',()=>{
+ const h=harness({'jaragua-memo-volume-v1':35}),n=h.nodes;
+ assert.equal(n['audio-controls'].hidden,true);h.phase();assert.equal(n['audio-controls'].hidden,false);
+ n['volume-toggle'].click();assert.equal(n['volume-panel'].hidden,false);
+ n['volume-level'].value='47';n['volume-level'].listeners.input[0]();assert.equal(n['volume-value'].textContent,'47%');
+ for(const id of ['phase-music','flip-fase1','flip-fase2','match-sound'])assert.equal(n[id].volume,.47);
+ n['music-toggle'].click();assert.equal(n['phase-music'].muted,true);assert.equal(JSON.parse(h.mem.get('jaragua-memo-volume-v1')),47);
+ n['music-toggle'].click();assert.equal(n['phase-music'].muted,false);n['start-menu'].click();assert.equal(n['audio-controls'].hidden,true);assert.equal(n['volume-panel'].hidden,true);
+});
+test('shares the current card, not the previous one, with official link and preserves discovery or archive',()=>{
+ const h=harness({[MODE]:'manual'}),n=h.nodes;h.phase();h.match(0);h.match(1);n.discover.click();n['share-card'].click();
+ assert.equal(n['share-modal'].open,true);assert.match(n['share-whatsapp'].href,/Pico/);assert.match(decodeURIComponent(n['share-whatsapp'].href),/https:\/\/magpe-stack.github.io\/Jaragua-MEMO\//);
+ n['close-share'].click();cardActions(n)[1].click();n['share-card'].click();assert.match(decodeURIComponent(n['share-telegram'].href),/Casarão/);assert.equal(n.modal.open,true);
+ n['close-share'].click();n['close-modal'].click();assert.equal(n['share-card'].hidden,true);
+ for(let i=2;i<12;i++)h.match(i);h.tick(420);n['view-acervo'].click();n['phase-grid'].children[0].click();
+ const share=n['study-cards'].descendants.find(el=>el.classList.contains('share-card-button'));share.click();assert.equal(n['share-modal'].open,true);assert.match(n['share-preview'].textContent,/Pico/);
+});
+test('result has logo, score and share CTA with accurate result and native sharing',async()=>{
+ let data;const h=harness({[MODE]:'manual'},{share:async value=>{data=value}}),n=h.nodes;h.phase();for(let i=0;i<12;i++)h.match(i);h.tick(420);
+ n['share-result'].click();assert.equal(n['share-modal'].open,true);assert.equal(n['download-result'].hidden,false);await n['native-share'].onclick();
+ assert.match(data.text,/1200/);assert.equal(data.url,'https://magpe-stack.github.io/Jaragua-MEMO/');assert.equal(n['share-modal'].open,false);
+ assert.match(html,/id="result-logo" src="icons\/icon-192.png"/);assert.match(html,/class="result-cta" href="https:\/\/magpe-stack.github.io\/Jaragua-MEMO\/"/);
+ const nav=html.match(/<nav[\s\S]*?<\/nav>/)[0];assert.doesNotMatch(nav,/id="fullscreen"/);
+ const joystick=html.match(/id="start-play"[\s\S]*?<path d="([^"]+)"/)[1];assert.ok(src.includes(joystick));
 });
