@@ -79,8 +79,17 @@ const musicKey='jaragua-memo-music-v1';
 let musicEnabled=safeStore.get(musicKey)!==false;
 const phaseMusic=$('phase-music');
 const phaseFlips={1:$('flip-fase1'),2:$('flip-fase2')};
+const matchSound=$('match-sound');
 function stopFlipSounds(){
  for(const sound of Object.values(phaseFlips)){sound.pause();try{sound.currentTime=0}catch{}}
+}
+function stopMatchSound(){
+ matchSound.pause();try{matchSound.currentTime=0}catch{}
+}
+function playMatchSound(){
+ if(!musicEnabled||document.hidden)return;
+ stopFlipSounds();
+ try{matchSound.currentTime=0;const pending=matchSound.play();if(pending&&typeof pending.catch==='function')pending.catch(()=>{});}catch{}
 }
 function playFlipSound(phaseId){
  const sound=phaseFlips[phaseId];
@@ -108,6 +117,7 @@ function updateMusicControl(){
 }
 function syncMusic(){
  if(!musicEnabled||view!=='play'||document.hidden||dialog.open)stopFlipSounds();
+ if(!musicEnabled||document.hidden||view==='catalog'||view==='study')stopMatchSound();
  const shouldPlay=musicEnabled&&view==='play'&&phaseTracks[game?.phaseId]&&!game.finished&&game.started!==null&&!document.hidden&&!dialog.open;
  if(!shouldPlay){if(!phaseMusic.paused)phaseMusic.pause();return;}
  selectPhaseMusic(game.phaseId);
@@ -269,7 +279,7 @@ setInterval(()=>{if(game&&game.started!==null)updateStats()},250);
 function startGame(){
  if(!ready(currentPhase)||!unlocked(currentPhase))return;
  if(game?.pending)clearTimeout(game.pending);
- stopFlipSounds();phaseMusic.pause();selectPhaseMusic(currentPhase.id);try{phaseMusic.currentTime=0}catch{}
+ stopFlipSounds();stopMatchSound();phaseMusic.pause();selectPhaseMusic(currentPhase.id);try{phaseMusic.currentTime=0}catch{}
  game={phaseId:currentPhase.id,deck:shuffled(),open:[],matched:new Set(),pairs:0,moves:0,elapsed:0,started:null,pending:null,locked:false,finished:false,discoveries:[],historyCursor:0,autoDiscovery:null,autoReady:false};
  $('game-phase').textContent='FASE '+currentPhase.id;$('game-title').textContent=currentPhase.title;
  const board=$('board');board.replaceChildren();
@@ -290,10 +300,11 @@ function choose(i){
  if(view!=='play'||modalInUse||dialog.open||!game||game.finished||game.locked)return;
  if(game.matched.has(i)){openDiscovery(game.deck[i]);return}
  if(game.open.includes(i))return;
- game.open.push(i);setTile(i,'open');playFlipSound(game.phaseId);
- if(game.open.length===1){$('game-message').textContent='Encontre outra carta igual.';return}
+ game.open.push(i);setTile(i,'open');
+ if(game.open.length===1){playFlipSound(game.phaseId);$('game-message').textContent='Encontre outra carta igual.';return}
  game.moves++;const [a,b]=game.open;
  if(game.deck[a]===game.deck[b]){
+ playMatchSound();
  game.matched.add(a);game.matched.add(b);game.pairs++;setTile(a,'matched');setTile(b,'matched');game.open=[];
  const place=places[game.deck[a]];game.discoveries.push(place.id);$('game-message').textContent='Par encontrado: '+place.name+'.';
  $('discover').disabled=false;$('discover').setAttribute('aria-label','Consultar próxima história descoberta');
@@ -313,6 +324,7 @@ function choose(i){
   setTimeout(()=>{if(game===finished&&view==='play')show('result')},420);
  }
  }else{
+ playFlipSound(game.phaseId);
  game.locked=true;$('game-message').textContent='Não foi dessa vez. Tente outro par.';updateStats();
  const g=game;game.pending=setTimeout(()=>{if(game!==g)return;setTile(a,'down');setTile(b,'down');g.open=[];g.locked=false;g.pending=null},850);
  }
@@ -514,7 +526,7 @@ $('settings').onclick=()=>{
 const aboutContent=[
  ['Sobre o jogo','Jaraguá MEMO é um jogo educativo da memória sobre a história e o patrimônio do distrito do Jaraguá, um dos 96 distritos da cidade de São Paulo. As duas primeiras fases apresentam doze lugares históricos e doze contemporâneos. As imagens são representações artísticas aproximadas feitas por IA, não fotografias nem reproduções documentais exatas. Podem apresentar diferenças de arquitetura, vegetação e outros detalhes.'],
  ['Licença e créditos','Jaraguá MEMO. Copyright © 2026 Magpe Stack. Todos os direitos reservados. Uso gratuito para jogar e instalar. Não é permitida a redistribuição, modificação, criação de versões derivadas ou comercialização sem autorização, respeitadas as exceções legais e os direitos de terceiros.',[['Licença proprietária','LICENSE.txt']]],
- ['Trilha sonora','Ecos do Passado (Lugares históricos) e Pulso do Jaraguá (Lugares contemporâneos) são trilhas originais. Produção e direção artística: Magpe Stack. Geração musical assistida por inteligência artificial — OpenAI, 2026. Nenhuma faixa incorpora gravações de referência. Cada fase possui um efeito de virada adaptado ao clima da trilha. Use o ícone de som para silenciar ou reativar todos os sons.'],
+ ['Trilha sonora','Ecos do Passado (Lugares históricos) e Pulso do Jaraguá (Lugares contemporâneos) são trilhas originais. Produção e direção artística: Magpe Stack. Geração musical assistida por inteligência artificial — OpenAI, 2026. Nenhuma faixa incorpora gravações de referência. Cada fase possui um efeito de virada adaptado ao clima da trilha. Um efeito original sinaliza o acerto de um par. Use o ícone de som para silenciar ou reativar todos os sons.'],
  ['Sobre as ilustrações','Imagens de referência foram fornecidas ao longo do projeto. O Alambique dos Irmãos Vivan é uma reconstrução artística hipotética: a disposição das construções, dos cultivos e dos equipamentos não está documentada. Os textos têm finalidade educativa.'],
  ['Referências históricas','A pesquisa baseou-se em publicações municipais, registros patrimoniais, estudos históricos, relatos de memória local e fontes institucionais.',[['Jaraguá SP Post','https://jaraguasp.blogspot.com/'],['Conpresp: antiga pedreira (R7)','https://noticias.r7.com/sao-paulo/conpresp-aprova-tombamento-de-muro-de-antiga-pedreira-do-jaragua-17052019/'],['Decreto nº 20.967/1985','https://legislacao.prefeitura.sp.gov.br/decreto-20967-de-4-de-junho-de-1985'],['Memórias locais: 125 anos','https://jaraguasp.blogspot.com/2016/10/bairro-jaragua-completa-125-anos.html']]],
  ['Como jogar','Escolha uma fase e vire duas cartas. Se forem iguais, elas permanecem reveladas. A ficha histórica abre automaticamente na primeira descoberta. Você também pode clicar em um par encontrado ou em História. Em Configurações, escolha quando as fichas devem abrir. A leitura pausa o cronômetro. Encontre os 12 pares para concluir a fase e liberar seu acervo e a próxima fase. Cada par vale 100 pontos; cada tentativa sem par desconta 10, até zero. O progresso fica salvo neste navegador.']
@@ -528,6 +540,6 @@ $('about').onclick=()=>{openModal('Sobre');aboutPage=0;renderAbout()};
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{openMessage('Tela cheia','Seu navegador não permite tela cheia neste momento. O jogo continua ajustado à área disponível.')}};
 if(!document.fullscreenEnabled)$('fullscreen').hidden=true;
 document.addEventListener('visibilitychange',()=>{if(view==='play'&&game&&!game.finished){if(document.hidden)stopClock();else if(!dialog.open)startClock()}syncMusic()});
-window.addEventListener('pagehide',()=>{phaseMusic.pause();stopFlipSounds()});
+window.addEventListener('pagehide',()=>{phaseMusic.pause();stopFlipSounds();stopMatchSound()});
 places.forEach(p=>{const img=new Image();img.src=p.img});
 renderCatalog();selectNav();updateTotalPoints();

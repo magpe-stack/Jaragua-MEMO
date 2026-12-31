@@ -67,7 +67,7 @@ test('archive of a completed phase can be consulted during another game without 
 test('legacy records still unlock completed archives; service worker version includes all existing illustrations',()=>{
  const h=harness({'jaragua-memo-fase1-record-v1':{points:1000,time:12345,moves:15}});assert.equal(h.evalJS('archiveUnlocked(phases[0])'),true);
  h.nodes.collection.click();assert.equal(h.nodes['phase-grid'].children[0].disabled,false);assert.equal(h.nodes['phase-grid'].children[1].disabled,true);
- const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.14'/);assert.match(sw,/length: 12/);
+ const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.15'/);assert.match(sw,/length: 12/);
  for(let i=1;i<=12;i++)assert.ok(fs.existsSync(path.join(root,'assets',String(i).padStart(2,'0')+'.webp')));
 });
 
@@ -313,11 +313,22 @@ test('phase-specific flip sounds play once per valid flip and respect global mut
  h.phase();const a=h.evalJS('game.deck.indexOf(0)'),b=h.evalJS('game.deck.lastIndexOf(0)');
  n.board.children[a].click();assert.equal(n['flip-fase1'].playCount,1);assert.equal(n['flip-fase2'].playCount,undefined);
  n.board.children[a].click();assert.equal(n['flip-fase1'].playCount,1);
- n.board.children[b].click();assert.equal(n['flip-fase1'].playCount,2);
- n.board.children[b].click();assert.equal(n['flip-fase1'].playCount,2);assert.equal(n['flip-fase1'].paused,true);n['close-modal'].click();
- n['music-toggle'].click();h.match(1);assert.equal(n['flip-fase1'].playCount,2);assert.equal(n['phase-music'].paused,true);
+ n.board.children[b].click();assert.equal(n['flip-fase1'].playCount,1);assert.equal(n['match-sound'].playCount,1);
+ n.board.children[b].click();assert.equal(n['flip-fase1'].playCount,1);assert.equal(n['match-sound'].playCount,1);assert.equal(n['flip-fase1'].paused,true);n['close-modal'].click();
+ n['music-toggle'].click();h.match(1);assert.equal(n['flip-fase1'].playCount,1);assert.equal(n['phase-music'].paused,true);
  n['music-toggle'].click();n['play-menu'].click();h.phase(1);n['modal-actions'].children[1].click();h.match(0);
- assert.equal(n['flip-fase2'].playCount,2);assert.equal(n['flip-fase1'].playCount,2);assert.equal(n['flip-fase1'].paused,true);
- n['music-toggle'].click();assert.equal(n['flip-fase2'].paused,true);
+ assert.equal(n['flip-fase2'].playCount,1);assert.equal(n['match-sound'].playCount,2);assert.equal(n['flip-fase1'].playCount,1);assert.equal(n['flip-fase1'].paused,true);
+ n['music-toggle'].click();assert.equal(n['flip-fase2'].paused,true);assert.equal(n['match-sound'].paused,true);
  for(const name of ['flip-fase1','flip-fase2']) assert.ok(fs.existsSync(path.join(root,'assets/audio',name+'.mp3')));
+});
+
+test('match cue plays only on real success, not a mistake or history card, and stays audible on automatic discovery',()=>{
+ const h=harness(),n=h.nodes;h.phase();
+ const a=h.evalJS('game.deck.indexOf(0)'),b=h.evalJS('game.deck.indexOf(1)');
+ n.board.children[a].click();n.board.children[b].click();assert.equal(n['match-sound'].playCount,undefined);h.tick(850);
+ h.match(2);assert.equal(n['match-sound'].playCount,1);assert.equal(n['match-sound'].paused,false);
+ h.tick(520);assert.equal(n.modal.open,true);assert.equal(n['match-sound'].paused,false);
+ cardActions(n).at(-1).click();n.discover.click();assert.equal(n['match-sound'].playCount,1);n['close-modal'].click();
+ n['music-toggle'].click();h.match(3);assert.equal(n['match-sound'].playCount,1);assert.equal(n['match-sound'].paused,true);
+ assert.ok(fs.existsSync(path.join(root,'assets/audio/par-encontrado.mp3')));
 });

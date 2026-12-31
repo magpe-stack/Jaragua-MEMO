@@ -7,13 +7,13 @@ const CACHE_PREFIX = 'jaragua-memo:' + SCOPE + ':';
 const CACHE_NAME = CACHE_PREFIX + APP_VERSION;
 const ASSETS = [
   './','index.html','style.css','app.js','pwa.js','version.js','manifest.webmanifest','LICENSE.txt',
-  'icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','assets/audio/ecos-do-passado.mp3','assets/audio/pulso-do-jaragua.mp3','assets/audio/flip-fase1.mp3','assets/audio/flip-fase2.mp3',
+  'icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','assets/audio/ecos-do-passado.mp3','assets/audio/pulso-do-jaragua.mp3','assets/audio/flip-fase1.mp3','assets/audio/flip-fase2.mp3','assets/audio/par-encontrado.mp3',
   ...Array.from({length: 12}, (_, i) => 'assets/' + String(i + 1).padStart(2, '0') + '.webp'),
   ...Array.from({length: 12}, (_, i) => 'assets/fase2/' + String(i + 1).padStart(2, '0') + '.webp')
 ].map(path => new URL(path, SCOPE).href);
 const APP_SHELL = new URL('index.html', SCOPE).href;
 const assetSet = new Set(ASSETS);
-const MUSIC_URLS = new Set(['assets/audio/ecos-do-passado.mp3','assets/audio/pulso-do-jaragua.mp3','assets/audio/flip-fase1.mp3','assets/audio/flip-fase2.mp3'].map(path => new URL(path,SCOPE).href));
+const MUSIC_URLS = new Set(['assets/audio/ecos-do-passado.mp3','assets/audio/pulso-do-jaragua.mp3','assets/audio/flip-fase1.mp3','assets/audio/flip-fase2.mp3','assets/audio/par-encontrado.mp3'].map(path => new URL(path,SCOPE).href));
 
 // Requisições de leitura parcial são comuns na reprodução de áudio móvel.
 // O cache guarda o MP3 inteiro; devolvemos os intervalos pedidos sem internet.
