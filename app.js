@@ -38,6 +38,7 @@ const phases=[
 ];
 const phaseKey=id=>'jaragua-memo-fase'+id+'-record-v1';
 const progressKey='jaragua-memo-progress-v1';
+const activeGameKey='jaragua-memo-active-v1';
 const discoveryModeKey='jaragua-memo-discovery-mode-v1';
 const discoverySeenKey='jaragua-memo-discovery-seen-v1';
 const validDiscoveryModes=['always','first','manual'];
@@ -58,7 +59,7 @@ const savedProgress=safeStore.get(progressKey);
 const completedPhases=new Set(Array.isArray(savedProgress)?savedProgress.filter(id=>phases.some(p=>p.id===id)):[]);
 // Compatibilidade com os recordes de versões anteriores.
 for(const phase of phases)if(safeStore.get(phaseKey(phase.id)))completedPhases.add(phase.id);
-// O total é a soma dos recordes de cada fase, sem duplicar pontos ao rejogar.
+// O total é a soma das pontuações permanentes das fases concluídas.
 function totalPoints(){
  return phases.reduce((sum,phase)=>{
   const points=safeStore.get(phaseKey(phase.id))?.points;
@@ -67,11 +68,11 @@ function totalPoints(){
 }
 function updateTotalPoints(){
  const total=totalPoints().toLocaleString('pt-BR');
- for(const id of ['total-score','catalog-total-score','result-total-score'])$(id).textContent=total;
+ for(const id of ['total-score','catalog-total-score','result-total-score','start-total-score'])$(id).textContent=total;
 }
 function unlocked(phase){const position=phases.indexOf(phase);return position>=0&&phases.slice(0,position).every(p=>completedPhases.has(p.id))}
 function ready(phase){return Array.isArray(phase.cards)&&phase.cards.length===12&&phase.cards.every((p,i)=>p.id===i&&p.name&&p.description&&p.img)}
-let currentPhase=phases[0],places=currentPhase.cards,view='catalog',archivePhase=null,archiveReturn='catalog',studyIndex=0,perPage=0,game=null,modalPause=false,aboutPage=0,catalogMode='play',catalogReturn=null;
+let currentPhase=phases[0],places=currentPhase.cards,view='start',archivePhase=null,archiveReturn='catalog',studyIndex=0,perPage=0,game=null,modalPause=false,aboutPage=0,catalogMode='archive',catalogReturn=null;
 const dialog=$('modal');
 let finalDiscoveryGame=null, modalInUse=false;
 // Trilhas originais das fases. A preferência sobrevive a atualizações e reinícios.
@@ -117,7 +118,7 @@ function updateMusicControl(){
 }
 function syncMusic(){
  if(!musicEnabled||view!=='play'||document.hidden||dialog.open)stopFlipSounds();
- if(!musicEnabled||document.hidden||view==='catalog'||view==='study')stopMatchSound();
+ if(!musicEnabled||document.hidden||view==='catalog'||view==='study'||view==='start')stopMatchSound();
  const shouldPlay=musicEnabled&&view==='play'&&phaseTracks[game?.phaseId]&&!game.finished&&game.started!==null&&!document.hidden&&!dialog.open;
  if(!shouldPlay){if(!phaseMusic.paused)phaseMusic.pause();return;}
  selectPhaseMusic(game.phaseId);
@@ -132,8 +133,9 @@ $('music-toggle').onclick=()=>{
 updateMusicControl();
 
 function selectNav(){
- $('play-menu').classList.toggle('active',view==='play'||view==='result'||(view==='catalog'&&catalogMode==='play'));
- $('collection').classList.toggle('active',view==='study'||(view==='catalog'&&catalogMode==='archive'));
+ $('start-menu').classList.toggle('active',view==='start');
+ $('play-menu').classList.toggle('active',view==='play'||view==='result');
+ $('collection').classList.toggle('active',view==='study'||view==='catalog');
 }
 let mainMenuOpen=false;
 function closeMainMenu(focus=false){
@@ -165,20 +167,52 @@ document.addEventListener('keydown',event=>{
  }
 });
 window.addEventListener('storage',event=>{if(event.key===null||phases.some(phase=>event.key===phaseKey(phase.id)))updateTotalPoints();if(event.key===null||event.key===musicKey){musicEnabled=safeStore.get(musicKey)!==false;updateMusicControl();syncMusic()}});
-function show(id){closeControlHelp();closeMainMenu();view=id;['catalog','study','play','result'].forEach(s=>$(s).hidden=s!==id);selectNav();syncMusic();requestAnimationFrame(()=>{if(id==='study')renderStudy();if(id==='play')fitBoard();if(id==='catalog')renderCatalog()});}
+function show(id){closeControlHelp();closeMainMenu();view=id;['start','catalog','study','play','result'].forEach(s=>$(s).hidden=s!==id);selectNav();syncMusic();requestAnimationFrame(()=>{if(id==='study')renderStudy();if(id==='play')fitBoard();if(id==='catalog')renderCatalog();if(id==='start')renderStart()});}
 function archiveUnlocked(phase){return unlocked(phase)&&ready(phase)&&completedPhases.has(phase.id)}
+function refreshCompleted(){
+ const persisted=safeStore.get(progressKey);
+ for(const phase of phases)if((Array.isArray(persisted)&&persisted.includes(phase.id))||safeStore.get(phaseKey(phase.id)))completedPhases.add(phase.id);
+}
+function nextPhase(){refreshCompleted();return phases.find(p=>unlocked(p)&&!completedPhases.has(p.id))||null}
+function renderStart(){
+ const phase=nextPhase(),active=game&&!game.finished;
+ $('start-count').textContent=completedPhases.size+'/'+phases.length;
+ const enabled=active||!!(phase&&ready(phase));
+ const label=active?'Continuar':enabled?'Jogar':'Indisponível';
+ const button=$('start-play');button.disabled=!enabled;const accessibleLabel=label+(phase?' — Fase '+phase.id:'');button.setAttribute('aria-label',accessibleLabel);button.title=accessibleLabel;
+ $('start-play-label').textContent=label;
+ $('start-status').textContent=active?'Fase '+game.phaseId+' em andamento · '+game.pairs+'/12 pares':!phase?'Você concluiu todas as fases. Consulte o Acervo.':ready(phase)?'Fase '+phase.id+' — '+phase.title:'Fase '+phase.id+' — '+phase.title+' · Em preparação';
+ updateTotalPoints();
+}
+function pendingBeforeNavigation(){
+ if(view==='play'&&game&&game.autoDiscovery!==null&&!dialog.open){game.autoReady=true;presentPendingDiscovery();return true}
+ return false;
+}
+function showStart(){
+ if(pendingBeforeNavigation())return;
+ if(game&&!game.finished)stopClock();
+ show('start');
+}
+function playNext(){
+ if(pendingBeforeNavigation())return;
+ refreshCompleted();
+ if(game&&!game.finished&&completedPhases.has(game.phaseId)){if(game.pending)clearTimeout(game.pending);game=null;}
+ if(!game)restoreActiveGame();
+ if(game&&!game.finished){resumeGame();return}
+ const phase=nextPhase();
+ if(!phase||!ready(phase)){showStart();return}
+ openPhase(phase,'play');
+}
 function renderCatalog(){
  if(view!=='catalog')return;
- const isArchive=catalogMode==='archive';
- $('catalog-title').textContent=isArchive?'Acervo':'Escolha uma fase';
- $('catalog-description').textContent=isArchive?'Conclua uma fase para liberar seu acervo.':'Encontre os 12 pares para desbloquear a fase seguinte.';
+ refreshCompleted();
+ $('catalog-title').textContent='Acervo';
+ $('catalog-description').textContent='Conclua uma fase para liberar suas fichas.';
  $('catalog-count').textContent=completedPhases.size+' de '+phases.length+' concluídas';
  $('catalog-progress').style.width=(completedPhases.size/phases.length*100)+'%';
  const grid=$('phase-grid');
  grid.replaceChildren(...phases.map(phase=>{
-  const available=unlocked(phase),hasCards=ready(phase),done=completedPhases.has(phase.id);
-  const active=game&&!game.finished&&game.phaseId===phase.id;
-  const canOpen=isArchive?archiveUnlocked(phase):available&&hasCards;
+  const available=unlocked(phase),hasCards=ready(phase),done=completedPhases.has(phase.id),canOpen=archiveUnlocked(phase);
   const button=document.createElement('button');button.type='button';button.className='phase-option';
   button.disabled=!canOpen;button.classList.add(canOpen?'available':'unavailable');
   const picture=document.createElement('div');picture.className='phase-picture';
@@ -188,49 +222,42 @@ function renderCatalog(){
   const label=document.createElement('span');label.className='phase-label';label.textContent='Fase '+phase.id;
   const title=document.createElement('strong');title.className='phase-title';title.textContent=phase.title;
   const badge=document.createElement('span');badge.className='phase-status';
-  badge.textContent=!available?'Bloqueada':!hasCards?'Em preparação':isArchive?(done?'Liberado':'Conclua a fase'):active?'Em andamento':done?'Concluída':'Disponível';
+  badge.textContent=done?'Liberado':!available?'Bloqueado':!hasCards?'Em preparação':'Conclua a fase';
   if(done)badge.classList.add('done');
   details.append(label,title,badge);button.append(picture,details);
   button.setAttribute('aria-label','Fase '+phase.id+' — '+phase.title+' — '+badge.textContent);
-  button.onclick=()=>openPhase(phase,catalogMode);
+  button.onclick=()=>enterArchive(phase);
   return button;
  }));
- const next=phases.find(p=>unlocked(p)&&!completedPhases.has(p.id));
- $('catalog-note').textContent=isArchive?'As fichas dos pares encontrados também podem ser lidas durante a partida.':next&&!ready(next)?'A fase '+next.id+' foi desbloqueada, mas seu conteúdo ainda está em preparação.':'As fases são liberadas em sequência.';
- $('catalog-back').hidden=!isArchive&&!(game&&(catalogReturn==='play'||catalogReturn==='result'));
+ $('catalog-note').textContent='Consulte as cartas e histórias das fases concluídas.';
+ $('catalog-back').hidden=false;
+ updateTotalPoints();
 }
-function showCatalog(mode){
- // If a match just triggered an automatic discovery, finish that interaction first.
- if(view==='play'&&game&&game.autoDiscovery!==null&&!dialog.open){
-  game.autoReady=true;presentPendingDiscovery();return;
- }
- if(view==='play'||view==='result')catalogReturn=view;else if(view==='study'&&archiveReturn==='result')catalogReturn='result';
+function showCatalog(){
+ if(pendingBeforeNavigation())return;
  if(game&&!game.finished)stopClock();
- catalogMode=mode;show('catalog');
+ show('catalog');
 }
 function openPhase(phase,mode){
- if(mode==='archive'){if(archiveUnlocked(phase))enterArchive(phase);return}
- if(!unlocked(phase)||!ready(phase))return;
- const activate=()=>{
-  if(game&&!game.finished&&game.phaseId===phase.id){resumeGame();return}
-  if(currentPhase!==phase){if(game?.pending)clearTimeout(game.pending);game=null;currentPhase=phase;places=phase.cards;places.forEach(p=>{const img=new Image();img.src=p.img})}
-  startGame();
- };
- if(game&&!game.finished&&game.phaseId!==phase.id){
-  openModal('Trocar de fase?');
-  const p=document.createElement('p');p.textContent='O progresso da partida em andamento será perdido, mas as fases concluídas continuarão salvas.';
-  $('modal-content').append(p);
-  $('modal-actions').append(modalButton('Cancelar',()=>dialog.close(),false),modalButton('Trocar',()=>{modalPause=false;dialog.close();activate()}));
- }else activate();
+ if(mode==='archive'){enterArchive(phase);return}
+ if(!unlocked(phase)||!ready(phase)||completedPhases.has(phase.id)||phase!==nextPhase())return;
+ if(game&&!game.finished){if(game.phaseId===phase.id)resumeGame();return}
+ currentPhase=phase;places=phase.cards;places.forEach(p=>{const img=new Image();img.src=p.img});
+ startGame();
 }
-$('play-menu').onclick=()=>showCatalog('play');
-$('home').onclick=()=>showCatalog('play');
-$('collection').onclick=()=>showCatalog('archive');
-$('catalog-back').onclick=()=>{
- if(game&&!game.finished&&catalogReturn==='play'){resumeGame();return}
- if(game?.finished&&(catalogReturn==='result'||catalogReturn==='play')){show('result');return}
- catalogReturn=null;showCatalog('play');
-};
+function selectStartHelp(menu){
+ $('start-instructions').classList.toggle('show-resources',menu);
+ $('start-help-how').setAttribute('aria-pressed',String(!menu));
+ $('start-help-menu').setAttribute('aria-pressed',String(menu));
+}
+$('start-help-how').onclick=()=>selectStartHelp(false);
+$('start-help-menu').onclick=()=>selectStartHelp(true);
+$('start-menu').onclick=showStart;
+$('home').onclick=showStart;
+$('start-play').onclick=playNext;
+$('play-menu').onclick=playNext;
+$('collection').onclick=showCatalog;
+$('catalog-back').onclick=showStart;
 function studyPageSize(){
  const w=innerWidth,h=innerHeight;
  if(w>=1040&&h>=620)return 3;
@@ -261,35 +288,60 @@ function renderStudy(){
  const dots=$('dots');dots.replaceChildren();
  for(let i=0;i<12;i+=perPage){const b=document.createElement('button');b.className='dot'+(i===studyIndex?' active':'');b.setAttribute('aria-label','Cartas '+(i+1)+' a '+Math.min(i+perPage,12));b.setAttribute('aria-current',i===studyIndex?'page':'false');b.onclick=()=>{studyIndex=i;renderStudy()};dots.append(b)}
 }
-function leaveArchive(){if(archiveReturn==='result'&&game?.finished){show('result')}else{showCatalog('archive')}}
+function leaveArchive(){showCatalog()}
 $('prev').onclick=()=>{if(studyIndex===0){leaveArchive();return}studyIndex=Math.max(0,studyIndex-perPage);renderStudy()};
 $('next').onclick=()=>{if(studyIndex+perPage<12){studyIndex+=perPage;renderStudy()}else leaveArchive()};
 function enterArchive(phase,returnTo='catalog'){
  if(!archiveUnlocked(phase))return;
  if(game&&!game.finished)stopClock();archivePhase=phase;archiveReturn=returnTo;studyIndex=0;show('study');
 }
-$('view-acervo').onclick=()=>{if(game?.finished)enterArchive(currentPhase,'result')};
+$('view-acervo').onclick=showCatalog;
+$('continue-game').onclick=playNext;
 function shuffled(){const list=places.flatMap(p=>[p.id,p.id]);for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}return list;}
 function fmt(ms){const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function elapsed(){return game?game.elapsed+(game.started===null?0:performance.now()-game.started):0}
-function stopClock(){if(game&&game.started!==null){game.elapsed=elapsed();game.started=null;updateStats()}syncMusic()}
+function stopClock(){if(game&&game.started!==null){game.elapsed=elapsed();game.started=null;updateStats()}saveActiveGame();syncMusic()}
 function startClock(){if(game&&!game.finished&&game.autoDiscovery===null&&game.started===null&&!document.hidden&&!dialog.open)game.started=performance.now();syncMusic()}
 function updateStats(){if(!game)return;$('pairs').textContent=game.pairs+'/12';$('time').textContent=fmt(elapsed());$('moves').textContent=game.moves;$('score').textContent=Math.max(0,game.pairs*100-(game.moves-game.pairs)*10)}
 setInterval(()=>{if(game&&game.started!==null)updateStats()},250);
+setInterval(()=>{if(game&&game.started!==null)saveActiveGame()},1000);
+function saveActiveGame(){
+ refreshCompleted();
+ if(!game||game.finished||completedPhases.has(game.phaseId))return;
+ safeStore.set(activeGameKey,{phaseId:game.phaseId,deck:game.deck,open:game.open.length===1?game.open:[],discoveries:game.discoveries,moves:game.moves,elapsed:Math.round(elapsed()),historyCursor:game.historyCursor,autoDiscovery:game.autoDiscovery});
+}
+function restoreActiveGame(){
+ const saved=safeStore.get(activeGameKey),phase=nextPhase();
+ if(!saved||!phase||!ready(phase)||saved.phaseId!==phase.id)return false;
+ if(!Array.isArray(saved.deck)||saved.deck.length!==24||phase.cards.some(p=>saved.deck.filter(id=>id===p.id).length!==2))return false;
+ const discoveries=Array.isArray(saved.discoveries)?[...new Set(saved.discoveries.filter(id=>Number.isInteger(id)&&id>=0&&id<12))]:[];
+ if(discoveries.length>=12)return false;
+ const matched=new Set(saved.deck.flatMap((id,i)=>discoveries.includes(id)?[i]:[]));
+ const open=Array.isArray(saved.open)&&saved.open.length===1&&Number.isInteger(saved.open[0])&&saved.open[0]>=0&&saved.open[0]<24&&!matched.has(saved.open[0])?saved.open:[];
+ const autoDiscovery=discoveries.includes(saved.autoDiscovery)&&shouldPresentDiscovery(phase.id,saved.autoDiscovery)?saved.autoDiscovery:null;
+ currentPhase=phase;places=phase.cards;
+ game={phaseId:phase.id,deck:saved.deck,open,matched,pairs:discoveries.length,moves:Math.max(discoveries.length,Number.isFinite(saved.moves)?Math.floor(saved.moves):0),elapsed:Math.max(0,Number.isFinite(saved.elapsed)?saved.elapsed:0),started:null,pending:null,locked:autoDiscovery!==null,finished:false,discoveries,historyCursor:Number.isInteger(saved.historyCursor)&&saved.historyCursor>=0?saved.historyCursor:0,autoDiscovery,autoReady:autoDiscovery!==null};
+ renderGameBoard();return true;
+}
 function startGame(){
- if(!ready(currentPhase)||!unlocked(currentPhase))return;
+ if(!ready(currentPhase)||!unlocked(currentPhase)||completedPhases.has(currentPhase.id)||currentPhase!==nextPhase())return;
+ if(game&&!game.finished){resumeGame();return}
  if(game?.pending)clearTimeout(game.pending);
  stopFlipSounds();stopMatchSound();phaseMusic.pause();selectPhaseMusic(currentPhase.id);try{phaseMusic.currentTime=0}catch{}
  game={phaseId:currentPhase.id,deck:shuffled(),open:[],matched:new Set(),pairs:0,moves:0,elapsed:0,started:null,pending:null,locked:false,finished:false,discoveries:[],historyCursor:0,autoDiscovery:null,autoReady:false};
+ saveActiveGame();renderGameBoard();show('play');startClock();requestAnimationFrame(fitBoard);
+}
+function renderGameBoard(){
  $('game-phase').textContent='FASE '+currentPhase.id;$('game-title').textContent=currentPhase.title;
  const board=$('board');board.replaceChildren();
  game.deck.forEach((id,i)=>{
  const b=document.createElement('button');b.type='button';b.className='tile';b.setAttribute('aria-label','Carta '+(i+1)+' virada para baixo');
  const flip=document.createElement('span');flip.className='flip';const back=document.createElement('span');back.className='side back';back.innerHTML='<span class="brand-mark" aria-hidden="true"><i></i></span>';const front=document.createElement('span');front.className='side front';const img=document.createElement('img');img.src=places[id].img;img.alt='';img.draggable=false;front.append(img);flip.append(back,front);b.append(flip);b.addEventListener('click',()=>choose(i));board.append(b);
  });
- $('game-message').textContent='Vire duas cartas para encontrar um par.';$('discover').disabled=true;$('discover').setAttribute('aria-label','História (disponível após encontrar um par)');updateStats();show('play');startClock();requestAnimationFrame(fitBoard);
+ for(const i of game.matched)setTile(i,'matched');for(const i of game.open)setTile(i,'open');
+ $('game-message').textContent=game.open.length?'Encontre outra carta igual.':'Vire duas cartas para encontrar um par.';$('discover').disabled=!game.discoveries.length;$('discover').setAttribute('aria-label',game.discoveries.length?'Consultar próxima história descoberta':'História (disponível após encontrar um par)');updateStats();
 }
-function resumeGame(){show('play');if(!presentPendingDiscovery())startClock();}
+function resumeGame(){if(!game||game.finished||completedPhases.has(game.phaseId))return;show('play');if(!presentPendingDiscovery())startClock();}
 function setTile(i,state){
  const tile=$('board').children[i],place=places[game.deck[i]];
  tile.classList.toggle('open',state==='open');tile.classList.toggle('matched',state==='matched');
@@ -297,11 +349,13 @@ function setTile(i,state){
  tile.title=state==='matched'?'Conhecer a história: '+place.name:'';
 }
 function choose(i){
- if(view!=='play'||modalInUse||dialog.open||!game||game.finished||game.locked)return;
+ refreshCompleted();
+ if(game&&!game.finished&&completedPhases.has(game.phaseId)){if(game.pending)clearTimeout(game.pending);game=null;showStart();return;}
+ if(view!=='play'||modalInUse||dialog.open||!game||game.finished||completedPhases.has(game.phaseId)||game.locked)return;
  if(game.matched.has(i)){openDiscovery(game.deck[i]);return}
  if(game.open.includes(i))return;
  game.open.push(i);setTile(i,'open');
- if(game.open.length===1){playFlipSound(game.phaseId);$('game-message').textContent='Encontre outra carta igual.';return}
+ if(game.open.length===1){playFlipSound(game.phaseId);$('game-message').textContent='Encontre outra carta igual.';saveActiveGame();return}
  game.moves++;const [a,b]=game.open;
  if(game.deck[a]===game.deck[b]){
  playMatchSound();
@@ -310,7 +364,7 @@ function choose(i){
  $('discover').disabled=false;$('discover').setAttribute('aria-label','Consultar próxima história descoberta');
  updateStats();
  const completed=game.pairs===12;
- if(completed){game.locked=true;stopClock();game.finished=true;completedPhases.add(game.phaseId);safeStore.set(progressKey,[...completedPhases]);prepareResult()}
+ if(completed){game.locked=true;stopClock();game.finished=true;prepareResult()}
  if(shouldPresentDiscovery(game.phaseId,place.id)){
   // The reveal and educational interlude never count against the player's time.
   game.locked=true;game.autoDiscovery=place.id;game.autoReady=false;stopClock();
@@ -326,13 +380,14 @@ function choose(i){
  }else{
  playFlipSound(game.phaseId);
  game.locked=true;$('game-message').textContent='Não foi dessa vez. Tente outro par.';updateStats();
- const g=game;game.pending=setTimeout(()=>{if(game!==g)return;setTile(a,'down');setTile(b,'down');g.open=[];g.locked=false;g.pending=null},850);
+ const g=game;game.pending=setTimeout(()=>{if(game!==g)return;setTile(a,'down');setTile(b,'down');g.open=[];g.locked=false;g.pending=null;saveActiveGame()},850);
  }
+ saveActiveGame();
 }
 function presentPendingDiscovery(){
  if(view!=='play'||modalInUse||dialog.open||!game||game.autoDiscovery===null||!game.autoReady)return false;
  const id=game.autoDiscovery;game.autoDiscovery=null;game.autoReady=false;game.locked=game.finished;
- openDiscovery(id,true);
+ openDiscovery(id,true);saveActiveGame();
  return true;
 }
 function renderDiscoveryCard(place){
@@ -408,7 +463,7 @@ function openDiscovery(id,automatic=false){
    if(!nextPlace)return;
    // Renderiza na mesma janela: não reinicia o cronômetro nem altera o resultado.
    renderDiscoveryCard(nextPlace);
-   currentGame.historyCursor=index+1;
+   currentGame.historyCursor=index+1;saveActiveGame();
   };
   $('modal-actions').append(
    discoveryControl('previous','Voltar à ficha anterior','Reveja a ficha anterior na ordem das descobertas.',()=>change(-1)),
@@ -424,13 +479,12 @@ function openDiscovery(id,automatic=false){
 $('discover').onclick=()=>{
  if(!game?.discoveries.length)return;
  const index=game.historyCursor%game.discoveries.length;
- if(openDiscovery(game.discoveries[index]))game.historyCursor=index+1;
+ if(openDiscovery(game.discoveries[index])){game.historyCursor=index+1;saveActiveGame();}
 };
 // Ajuda contextual por toque ou teclado, sem acionar ou redimensionar a partida.
 const controlHelp = {
  discover: 'História: percorra as fichas dos pares encontrados, na ordem da descoberta. Use Voltar e Próximo na ficha.',
- pause: 'Pausar: interrompa temporariamente a partida e o cronômetro.',
- restart: 'Reiniciar: embaralhe as cartas e recomece esta fase após confirmar.'
+ pause: 'Pausar: interrompa temporariamente a partida e o cronômetro.'
 };
 let activeControlHelp=null;
 function closeControlHelp(){
@@ -469,18 +523,17 @@ let resizeID;window.addEventListener('resize',()=>{clearTimeout(resizeID);resize
 function prepareResult(){
  if(!game?.finished)return;
  const key=phaseKey(game.phaseId),points=Math.max(0,1200-(game.moves-12)*10),best=safeStore.get(key),time=Math.round(game.elapsed);
- const isRecord=!best||points>best.points||(points===best.points&&time<best.time);
- if(isRecord)safeStore.set(key,{points,time,moves:game.moves});
+ if(!best)safeStore.set(key,{points,time,moves:game.moves});
  updateTotalPoints();
- completedPhases.add(game.phaseId);safeStore.set(progressKey,[...completedPhases]);
+ completedPhases.add(game.phaseId);safeStore.set(progressKey,[...completedPhases]);safeStore.set(activeGameKey,null);
  $('result-phase').textContent='FASE '+game.phaseId+' CONCLUÍDA';
  $('result-description').textContent='Você encontrou os 12 pares da fase '+currentPhase.title+'.';
  $('result').querySelector('.result-image').style.backgroundImage='url('+places[0].img+')';
  $('result-time').textContent=fmt(time);$('result-moves').textContent=game.moves;$('result-score').textContent=points;
  const following=phases[phases.indexOf(currentPhase)+1];
- $('record').textContent=(isRecord?'Novo recorde! ':'')+'Acervo desta fase liberado. '+(following?'Fase '+following.id+' desbloqueada.'+(ready(following)?'':' Conteúdo em preparação.'):'Todas as fases foram concluídas!');
+ $('continue-game').hidden=!following||!ready(following);
+ $('record').textContent='Acervo desta fase liberado. '+(following?'Fase '+following.id+' desbloqueada.'+(ready(following)?'':' Conteúdo em preparação.'):'Todas as fases foram concluídas!');
 }
-$('again').onclick=()=>startGame();
 function modalButton(label,fn,primary=true){const b=document.createElement('button');b.className='button '+(primary?'primary':'secondary');b.textContent=label;b.onclick=fn;return b}
 function openModal(title){
  closeControlHelp();closeDiscoveryHelp();closeMainMenu();
@@ -499,7 +552,6 @@ dialog.addEventListener('close',()=>{
  if(resume&&view==='play')startClock();
 });
 $('pause').onclick=()=>{openModal('Partida pausada');const p=document.createElement('p');p.textContent='Seu tempo está pausado. Retome quando estiver pronto.';$('modal-content').append(p);$('modal-actions').append(modalButton('Retomar',()=>dialog.close()))};
-$('restart').onclick=()=>{openModal('Reiniciar partida?');const p=document.createElement('p');p.textContent='As cartas serão embaralhadas e o progresso desta partida será perdido.';$('modal-content').append(p);$('modal-actions').append(modalButton('Cancelar',()=>dialog.close(),false),modalButton('Reiniciar',()=>{modalPause=false;if(game){game.autoDiscovery=null;game.autoReady=false}dialog.close();startGame()}))};
 function buildDiscoverySettings(){
  const group=document.createElement('fieldset');group.className='discovery-settings';
  const legend=document.createElement('legend');legend.textContent='Fichas históricas';group.append(legend);
@@ -529,7 +581,7 @@ const aboutContent=[
  ['Trilha sonora','Ecos do Passado (Lugares históricos) e Pulso do Jaraguá (Lugares contemporâneos) são trilhas originais. Produção e direção artística: Magpe Stack. Geração musical assistida por inteligência artificial — OpenAI, 2026. Nenhuma faixa incorpora gravações de referência. Cada fase possui um efeito de virada adaptado ao clima da trilha. Um efeito original sinaliza o acerto de um par. Use o ícone de som para silenciar ou reativar todos os sons.'],
  ['Sobre as ilustrações','Imagens de referência foram fornecidas ao longo do projeto. O Alambique dos Irmãos Vivan é uma reconstrução artística hipotética: a disposição das construções, dos cultivos e dos equipamentos não está documentada. Os textos têm finalidade educativa.'],
  ['Referências históricas','A pesquisa baseou-se em publicações municipais, registros patrimoniais, estudos históricos, relatos de memória local e fontes institucionais.',[['Jaraguá SP Post','https://jaraguasp.blogspot.com/'],['Conpresp: antiga pedreira (R7)','https://noticias.r7.com/sao-paulo/conpresp-aprova-tombamento-de-muro-de-antiga-pedreira-do-jaragua-17052019/'],['Decreto nº 20.967/1985','https://legislacao.prefeitura.sp.gov.br/decreto-20967-de-4-de-junho-de-1985'],['Memórias locais: 125 anos','https://jaraguasp.blogspot.com/2016/10/bairro-jaragua-completa-125-anos.html']]],
- ['Como jogar','Escolha uma fase e vire duas cartas. Se forem iguais, elas permanecem reveladas. A ficha histórica abre automaticamente na primeira descoberta. Você também pode clicar em um par encontrado ou em História. Em Configurações, escolha quando as fichas devem abrir. A leitura pausa o cronômetro. Encontre os 12 pares para concluir a fase e liberar seu acervo e a próxima fase. Cada par vale 100 pontos; cada tentativa sem par desconta 10, até zero. O progresso fica salvo neste navegador.']
+ ['Como jogar','Em Iniciar, toque no joystick para jogar a fase disponível. Cada fase só pode ser jogada uma vez; a partida é salva automaticamente. Vire duas cartas. Se forem iguais, elas permanecem reveladas. A ficha histórica abre automaticamente na primeira descoberta. Você também pode clicar em um par encontrado ou em História. Em Configurações, escolha quando as fichas devem abrir. A leitura pausa o cronômetro. Encontre os 12 pares para concluir a fase e liberar seu acervo e a próxima fase. Cada par vale 100 pontos; cada tentativa sem par desconta 10, até zero. O progresso fica salvo neste navegador.']
 ];
 function renderAbout(){
  const [title,desc,links]=aboutContent[aboutPage];$('modal-title').textContent=title;const body=$('modal-content');body.replaceChildren();const p=document.createElement('p');p.textContent=desc;body.append(p);
@@ -540,6 +592,6 @@ $('about').onclick=()=>{openModal('Sobre');aboutPage=0;renderAbout()};
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{openMessage('Tela cheia','Seu navegador não permite tela cheia neste momento. O jogo continua ajustado à área disponível.')}};
 if(!document.fullscreenEnabled)$('fullscreen').hidden=true;
 document.addEventListener('visibilitychange',()=>{if(view==='play'&&game&&!game.finished){if(document.hidden)stopClock();else if(!dialog.open)startClock()}syncMusic()});
-window.addEventListener('pagehide',()=>{phaseMusic.pause();stopFlipSounds();stopMatchSound()});
+window.addEventListener('pagehide',()=>{saveActiveGame();phaseMusic.pause();stopFlipSounds();stopMatchSound()});
 places.forEach(p=>{const img=new Image();img.src=p.img});
-renderCatalog();selectNav();updateTotalPoints();
+restoreActiveGame();renderStart();selectNav();updateTotalPoints();

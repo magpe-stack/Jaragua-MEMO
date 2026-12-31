@@ -1,4 +1,4 @@
-# Jaraguá MEMO — v0.1.15
+# Jaraguá MEMO — v0.1.16
 
 Jogo educativo da memória sobre a história e o patrimônio do distrito do Jaraguá, um dos 96 distritos da cidade de São Paulo. Esta versão contém a **Fase 1 — Lugares históricos** e a **Fase 2 — Lugares contemporâneos**, cada uma com 12 ilustrações, 12 fichas educativas e 24 cartas embaralhadas.
 
@@ -15,24 +15,32 @@ Nenhuma dependência, servidor local, banco de dados ou etapa de compilação é
 
 O jogo possui um manifesto web, ícones para instalação e um service worker que prepara todos os recursos das duas fases, incluindo os MP3 das trilhas sonoras, para uso offline. Na primeira visita ao endereço HTTPS, deixe a página carregar por completo com internet. O menu **Sistema > Instalar** utiliza o recurso de instalação do navegador, quando disponível; caso contrário, exibe instruções. A instalação e o cache offline dependem do navegador e de HTTPS. Abrir o arquivo localmente permite jogar, mas não instalar o PWA nem registrar seu service worker.
 
-**Sistema > Verificar** informa a versão atual e consulta a versão publicada, sem recorrer ao cache offline. Quando houver uma nova versão, o aplicativo prepara os recursos e oferece o botão Atualizar. Se houver uma partida inacabada, confirme antes de reiniciar o aplicativo. Os recordes e as fases concluídas permanecem no armazenamento local. Sem conexão, a janela informa que não pôde verificar.
+**Sistema > Verificar** informa a versão atual e consulta a versão publicada, sem recorrer ao cache offline. Quando houver uma nova versão, o aplicativo prepara os recursos e oferece o botão Atualizar. A partida em andamento é salva antes da atualização. As pontuações e as fases concluídas permanecem no armazenamento local. Sem conexão, a janela informa que não pôde verificar.
 
 A versão do aplicativo e do cache é definida em `version.js`; incremente `JARAGUA_VERSION` a cada nova publicação. Para migrar de uma versão anterior à 0.1.3, feche todas as janelas e abas do jogo e abra-o novamente depois que o novo service worker tiver sido baixado.
 
 ## Regras e interface
 
 - Interface responsiva: tabuleiro quadrado adaptado à largura e altura disponíveis, sem barras de rolagem.
-- O jogo abre no catálogo de fases; selecionar uma fase inicia a partida diretamente, sem apresentação obrigatória.
+- O jogo abre em **Iniciar**, painel de instruções, progresso e recursos do menu. O joystick e o menu Jogar abrem ou retomam a fase atual. A página **Acervo** é independente e reúne as fichas das fases concluídas.
 - Ao encontrar um par, as cartas permanecem reveladas e seu nome é anunciado a leitores de tela (também exibido no desktop). Na primeira descoberta de cada lugar, a ficha histórica abre automaticamente após um breve intervalo; o botão **Voltar ao jogo** retorna à partida (ou **Ver resultado** na última descoberta após concluir a fase). O intervalo de revelação automática e o tempo de leitura não contam no cronômetro.
 - **Configurações > Fichas históricas** permite trocar o comportamento: Sempre apresentar, Apenas na primeira descoberta (padrão) ou Somente ao clicar. A preferência e as fichas já apresentadas são armazenadas no navegador, separadas por fase. Clique em qualquer par revelado para consultar sua ficha diretamente. Cada toque no ícone de livro (**História**) percorre as fichas dos pares encontrados na partida atual, em ordem de descoberta, e reinicia o ciclo após a última, sem alterar pontuação ou tentativas. A partir do segundo par, os botões **Voltar** e **Próximo** da própria ficha permitem percorrer ciclicamente as descobertas da partida, sem fechar a janela ou retomar o cronômetro. Os comandos da ficha são ícones com rótulos acessíveis e ajuda por interrogação acima à direita. A engrenagem abre as preferências de apresentação das fichas em uma janela auxiliar, mantendo a ficha atual e a pausa da partida.
-- Na última descoberta automática da fase, o resultado só aparece depois de fechar a ficha; a conclusão e o recorde são gravados antes disso. As versões anteriores não registravam quais fichas foram apresentadas, por isso a primeira descoberta após migrar para a v0.1.4 poderá abrir automaticamente mesmo em uma fase já concluída.
-- Durante a partida, cada par correto vale 100 pontos e cada tentativa incorreta desconta 10 pontos, até o mínimo de zero. O total no painel de dados da partida (também exibido junto ao progresso no catálogo e às estatísticas do resultado) soma os melhores resultados salvos das fases concluídas, incluindo recordes de versões anteriores. Rejogar uma fase só aumenta o total se o recorde de pontos melhorar, evitando contabilizar repetidamente a mesma fase.
-- Cronômetro, tentativas, pares e resultado. Os controles História (livro), Pausar e Reiniciar são representados por ícones, cada um acompanhado de um ícone de interrogação discreto e separado que abre uma explicação curta. História fica indisponível até encontrar o primeiro par. Na tela de partida, o rodapé geral foi removido; o aviso sobre IA permanece em Sobre, nas fichas históricas e no acervo. No celular e no desktop, a navegação fica dentro do menu hambúrguer no topo direito; o tabuleiro começa sempre 12 px abaixo do painel de dados, com a sobra de altura distribuída abaixo das cartas e uma margem inferior mínima de 12 px, além da área segura do dispositivo.
-- Os menus **Jogar** e **Acervo** apresentam as quatro primeiras fases planejadas.
+- Na última descoberta automática da fase, o resultado só aparece depois de fechar a ficha; a conclusão e o recorde são gravados antes disso. As fases já concluídas não podem ser iniciadas novamente.
+- Durante a partida, cada par correto vale 100 pontos e cada tentativa incorreta desconta 10 pontos, até o mínimo de zero. O total no painel de dados da partida (também exibido junto ao progresso no catálogo e às estatísticas do resultado) soma as pontuações definitivas das fases concluídas, incluindo recordes de versões anteriores. Cada fase pode ser jogada uma única vez.
+- Cronômetro, tentativas, pares e resultado. Os controles História (livro) e Pausar são representados por ícones, cada um acompanhado de um ícone de interrogação discreto e separado que abre uma explicação curta. História fica indisponível até encontrar o primeiro par. Na tela de partida, o rodapé geral foi removido; o aviso sobre IA permanece em Sobre, nas fichas históricas e no acervo. No celular e no desktop, a navegação fica dentro do menu hambúrguer no topo direito; o tabuleiro começa sempre 12 px abaixo do painel de dados, com a sobra de altura distribuída abaixo das cartas e uma margem inferior mínima de 12 px, além da área segura do dispositivo.
+- O menu **Jogar** inicia ou retoma a fase atual; **Acervo** apresenta as quatro primeiras fases planejadas.
 - A primeira fase está disponível desde o início, mas o acervo completo de cada fase só é liberado depois de encontrar seus 12 pares. Ao concluir a fase, a próxima partida é desbloqueada, e o acervo da fase concluída pode ser aberto diretamente no resultado ou pelo menu **Acervo**. Conteúdo ainda não produzido aparece como **Em preparação**, sem acesso a fichas ou partidas inexistentes.
-- O progresso, os recordes e os desbloqueios são guardados no navegador (não há sincronização entre dispositivos). O recorde da versão 0.1.0 continua válido.
+- A partida atual (tabuleiro, cartas descobertas, tentativas e tempo), as pontuações e os desbloqueios são guardados no navegador. Não há sincronização entre dispositivos nem garantia de integridade contra exclusão ou alteração do armazenamento local. O recorde da versão 0.1.0 continua válido.
 - Fases previstas: Lugares históricos, Lugares contemporâneos, Personagens históricos e Viajantes. Nesta versão, as duas primeiras fases estão completas. A segunda fica disponível após a conclusão da primeira; as fases 3 e 4 permanecem em preparação.
 - As 24 imagens fornecidas foram convertidas para WebP de 900 × 900 pixels para reduzir o tamanho do jogo.
+
+## Atualização v0.1.16
+
+- Nova página Iniciar com instruções, progresso e joystick.
+- Página Acervo independente; botão Acervo no resultado abre o catálogo de fases.
+- Cada fase pode ser jogada apenas uma vez: remoção de Jogar novamente e Reiniciar.
+- Salvamento automático da partida para retorno após fechar o aplicativo ou atualizar.
+- Pontuações antigas e fases concluídas permanecem preservadas.
 
 ## Atualização v0.1.15
 
@@ -60,7 +68,7 @@ A versão do aplicativo e do cache é definida em `version.js`; incremente `JARA
 
 **Pulso do Jaraguá** — trilha sonora original da Fase 2, com pulsação de relógio e piano, gerada com assistência de inteligência artificial para o jogo (OpenAI, 2026). Não utiliza trechos do áudio de referência.
 
-A música de cada fase começa ao iniciar a partida, repete enquanto o jogador está na partida e pausa com o cronômetro, durante as fichas e quando a página fica em segundo plano. O ícone de som no topo permite silenciar e reativar as músicas e os efeitos; a preferência é guardada no navegador. Não há reprodução automática ao abrir o catálogo. O cronômetro e o jogo funcionam mesmo se o navegador impedir o áudio.
+A música de cada fase começa ao iniciar a partida, repete enquanto o jogador está na partida e pausa com o cronômetro, durante as fichas e quando a página fica em segundo plano. O ícone de som no topo permite silenciar e reativar as músicas e os efeitos; a preferência é guardada no navegador. Não há reprodução automática ao abrir Iniciar ou Acervo. O cronômetro e o jogo funcionam mesmo se o navegador impedir o áudio.
 
 ### Efeitos sonoros
 

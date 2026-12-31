@@ -29,15 +29,15 @@ function harness(seed={}){
  vm.runInContext(src,context);
  const evalJS=code=>vm.runInContext(code,context);
  function tick(ms){now+=ms;for(const [k,v] of [...timers])if(v.t<=now){timers.delete(k);v.f()}}
- function phase(i=0){nodes['phase-grid'].children[i].click()}
+ function phase(i=0){evalJS('openPhase(phases['+i+'],"play")')}
  const match=id=>{const pair=evalJS('game.deck').map((v,i)=>v===id?i:-1).filter(i=>i>=0);pair.forEach(i=>nodes.board.children[i].click());return pair}
  return {nodes,evalJS,tick,phase,match,mem};
 }
-test('starts directly from phase catalog; archive is locked before completing and no presentation screen remains',()=>{
- const h=harness(),{nodes:n}=h;assert.equal(h.evalJS('view'),'catalog');assert.equal(n.catalog.hidden,false);assert.equal(n.study.hidden,true);assert.equal(n['phase-grid'].children[0].disabled,false);assert.equal(n['phase-grid'].children[1].disabled,true);
- n.collection.click();assert.equal(n['phase-grid'].children[0].disabled,true);n['phase-grid'].children[0].click();assert.equal(h.evalJS('view'),'catalog');n['catalog-back'].click();h.phase();
- assert.equal(h.evalJS('view'),'play');assert.equal(n.board.children.length,24);assert.equal(n.study.hidden,true);assert.equal(n.discover.disabled,true);
- assert.doesNotMatch(html,/id="review"/);
+test('starts on independent Iniciar dashboard with joystick; archive is separate and initially locked',()=>{
+ const h=harness(),n=h.nodes;assert.equal(h.evalJS('view'),'start');assert.equal(n.start.hidden,false);assert.equal(n.catalog.hidden,true);assert.equal(n['start-play'].disabled,false);
+ n.collection.click();assert.equal(h.evalJS('view'),'catalog');assert.equal(n['phase-grid'].children[0].disabled,true);assert.equal(n['phase-grid'].children[1].disabled,true);
+ n['catalog-back'].click();assert.equal(h.evalJS('view'),'start');n['start-play'].click();
+ assert.equal(h.evalJS('view'),'play');assert.equal(n.board.children.length,24);assert.equal(n.discover.disabled,true);assert.equal(n.restart,undefined);
 });
 test('matched pairs reveal optional educational information, pause time and never change game counters',()=>{
  const h=harness({'jaragua-memo-discovery-mode-v1':'manual'}),{nodes:n}=h;h.phase();h.tick(4000);const pair=h.match(0);assert.equal(h.evalJS('game.pairs'),1);assert.equal(h.evalJS('game.moves'),1);assert.equal(n.discover.disabled,false);assert.match(n['game-message'].textContent,/Pico do Jaraguá/);
@@ -50,24 +50,24 @@ test('misses still count; revealing a history does not remove open cards or rese
  const h=harness({'jaragua-memo-discovery-mode-v1':'manual'}),{nodes:n}=h;h.phase();const deck=Array.from(h.evalJS('game.deck'));const a=deck.indexOf(0),b=deck.indexOf(1);n.board.children[a].click();n.board.children[b].click();assert.equal(h.evalJS('game.moves'),1);h.tick(850);assert.equal(h.evalJS('game.open.length'),0);assert.equal(h.evalJS('game.pairs'),0);
  h.match(2);n.board.children[a].click();n.discover.click();assert.equal(n.modal.open,true);n['close-modal'].click();assert.equal(h.evalJS('game.open.length'),1);assert.equal(h.evalJS('game.open[0]'),a);assert.equal(h.evalJS('game.moves'),2);
 });
-test('complete all pairs, records persist before result animation; result unlocks full archive and replay is direct',()=>{
- const h=harness({'jaragua-memo-discovery-mode-v1':'manual'}),{nodes:n}=h;h.phase();for(let i=0;i<12;i++){h.tick(200);h.match(i)}
+test('completion persists before result, opens Acervo catalog, and cannot be replayed',()=>{
+ const h=harness({'jaragua-memo-discovery-mode-v1':'manual'}),n=h.nodes;h.phase();for(let i=0;i<12;i++){h.tick(200);h.match(i)}
  assert.equal(h.evalJS('game.finished'),true);assert.equal(h.evalJS('archiveUnlocked(phases[0])'),true);assert.equal(h.evalJS('unlocked(phases[1])'),true);assert.equal(h.evalJS('archiveUnlocked(phases[1])'),false);
  assert.deepEqual(JSON.parse(h.mem.get('jaragua-memo-progress-v1')),[1]);assert.equal(JSON.parse(h.mem.get('jaragua-memo-fase1-record-v1')).points,1200);h.tick(420);assert.equal(h.evalJS('view'),'result');
- n['view-acervo'].click();assert.equal(h.evalJS('view'),'study');assert.match(n['study-title'].textContent,/Acervo/);assert.equal(n.prev.textContent,'Voltar');assert.equal(n['study-cards'].children.length,3);n.prev.click();assert.equal(h.evalJS('view'),'result');
- n.again.click();assert.equal(h.evalJS('view'),'play');assert.equal(h.evalJS('game.pairs'),0);assert.equal(n.discover.disabled,true);assert.equal(h.evalJS('archiveUnlocked(phases[0])'),true);
+ assert.equal(n.again,undefined);n['view-acervo'].click();assert.equal(h.evalJS('view'),'catalog');n['phase-grid'].children[0].click();assert.equal(h.evalJS('view'),'study');assert.equal(n['study-cards'].children.length,3);n.prev.click();assert.equal(h.evalJS('view'),'catalog');
+ h.phase();assert.equal(h.evalJS('view'),'catalog');n['catalog-back'].click();n['start-play'].click();assert.equal(h.evalJS('game.phaseId'),2);assert.equal(h.evalJS('game.pairs'),0);
 });
 test('archive of a completed phase can be consulted during another game without changing deck or progress',()=>{
  const h=harness({'jaragua-memo-progress-v1':[1],'jaragua-memo-discovery-mode-v1':'manual'});const {nodes:n}=h;h.evalJS('phases[1].cards = historicalPlaces.map(p=>({...p}))');n['play-menu'].click();h.phase(1);
  assert.equal(h.evalJS('currentPhase.id'),2);h.match(3);const deck=JSON.stringify(h.evalJS('game.deck'));
- n.collection.click();assert.equal(n['phase-grid'].children[0].disabled,false);assert.equal(n['phase-grid'].children[1].disabled,true);h.phase(0);
+ n.collection.click();assert.equal(n['phase-grid'].children[0].disabled,false);assert.equal(n['phase-grid'].children[1].disabled,true);n['phase-grid'].children[0].click();
  assert.equal(h.evalJS('view'),'study');assert.equal(h.evalJS('archivePhase.id'),1);assert.equal(h.evalJS('currentPhase.id'),2);assert.equal(JSON.stringify(h.evalJS('game.deck')),deck);assert.equal(h.evalJS('game.pairs'),1);
- n.prev.click();assert.equal(h.evalJS('view'),'catalog');n['catalog-back'].click();assert.equal(h.evalJS('view'),'play');assert.equal(h.evalJS('game.pairs'),1);assert.equal(JSON.stringify(h.evalJS('game.deck')),deck);
+ n.prev.click();assert.equal(h.evalJS('view'),'catalog');n['catalog-back'].click();assert.equal(h.evalJS('view'),'start');n['start-play'].click();assert.equal(h.evalJS('view'),'play');assert.equal(h.evalJS('game.pairs'),1);assert.equal(JSON.stringify(h.evalJS('game.deck')),deck);
 });
 test('legacy records still unlock completed archives; service worker version includes all existing illustrations',()=>{
  const h=harness({'jaragua-memo-fase1-record-v1':{points:1000,time:12345,moves:15}});assert.equal(h.evalJS('archiveUnlocked(phases[0])'),true);
  h.nodes.collection.click();assert.equal(h.nodes['phase-grid'].children[0].disabled,false);assert.equal(h.nodes['phase-grid'].children[1].disabled,true);
- const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.15'/);assert.match(sw,/length: 12/);
+ const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.16'/);assert.match(sw,/length: 12/);
  for(let i=1;i<=12;i++)assert.ok(fs.existsSync(path.join(root,'assets',String(i).padStart(2,'0')+'.webp')));
 });
 
@@ -101,7 +101,7 @@ test('always and manual modes are selected via settings and saved',()=>{
  select('always');h.phase();h.match(0);h.tick(520);assert.equal(n.modal.open,true);n['close-modal'].click();
  select('manual');h.match(1);h.tick(600);assert.equal(n.modal.open,false);n.discover.click();assert.equal(n.modal.open,true);n['close-modal'].click();n.discover.click();n['close-modal'].click();
  assert.deepEqual(JSON.parse(h.mem.get(SEEN)),['1:0','1:1']);
- select('first');h.evalJS('startGame()');h.match(1);h.tick(600);assert.equal(n.modal.open,false);
+ select('first');h.evalJS('startGame()');assert.equal(h.evalJS('game.pairs'),2);h.tick(600);assert.equal(n.modal.open,false);
 });
 test('the final automatic discovery precedes the result and record is safely persisted',()=>{
  const h=harness(),n=h.nodes;h.phase();for(let i=0;i<12;i++){h.tick(200);h.match(i);assert.equal(n.modal.open,false);h.tick(520);assert.equal(n.modal.open,true);if(i<11)cardActions(n).at(-1).click()}
@@ -115,9 +115,12 @@ test('pending discovery defers when another modal is open; closing it does not r
  n['close-modal'].click();assert.match(n['modal-title'].textContent,/Pico do Jaraguá/);assert.equal(n.modal.open,true);
  h.tick(600);assert.equal(h.evalJS('game.started'),null);cardActions(n).at(-1).click();assert.notEqual(h.evalJS('game.started'),null);
 });
-test('restart during pending reveal cancels the abandoned discovery, not the new game',()=>{
- const h=harness(),n=h.nodes;h.phase();h.match(0);n.restart.click();n['modal-actions'].children[1].click();
- h.tick(600);assert.equal(n.modal.open,false);assert.equal(h.evalJS('game.pairs'),0);assert.equal(h.mem.has(SEEN),false);assert.notEqual(h.evalJS('game.started'),null);
+test('pending reveal survives navigation and refresh without resetting the board',()=>{
+ const h=harness(),n=h.nodes;h.phase();h.match(0);
+ const deck=JSON.stringify(h.evalJS('game.deck'));
+ const resumed=harness(Object.fromEntries([...h.mem].map(([k,v])=>[k,JSON.parse(v)])));
+ resumed.nodes['start-play'].click();assert.equal(resumed.nodes.modal.open,true);assert.equal(resumed.evalJS('game.pairs'),1);assert.equal(JSON.stringify(resumed.evalJS('game.deck')),deck);
+ cardActions(resumed.nodes).at(-1).click();assert.notEqual(resumed.evalJS('game.started'),null);
 });
 test('discovery history is phase-scoped, including cards sharing the same local ID',()=>{
  const h=harness({[SEEN]:['1:0'],'jaragua-memo-progress-v1':[1]});h.evalJS('phases[1].cards = historicalPlaces.map(p=>({...p}))');h.nodes['play-menu'].click();h.phase(1);h.match(0);h.tick(520);
@@ -136,7 +139,7 @@ test('icon help toggles independently of action and preserves the game',()=>{
  n['help-discover'].click();assert.equal(n['control-tip'].hidden,false);assert.match(n['control-tip'].textContent,/ordem da descoberta/);assert.equal(n['help-discover'].attributes['aria-expanded'],'true');
  n['help-pause'].click();assert.match(n['control-tip'].textContent,/cronômetro/);assert.equal(n['help-discover'].attributes['aria-expanded'],'false');assert.equal(n.modal.open,false);assert.notEqual(h.evalJS('game.started'),null);
  n['help-pause'].click();assert.equal(n['control-tip'].hidden,true);
- n['help-restart'].click();assert.equal(n['control-tip'].hidden,false);n.restart.click();assert.equal(n['control-tip'].hidden,true);assert.equal(n.modal.open,true);assert.equal(h.evalJS('game.moves'),0);
+ assert.equal(n['help-restart'],undefined);n.pause.click();assert.equal(n['control-tip'].hidden,true);assert.equal(n.modal.open,true);assert.equal(h.evalJS('game.moves'),0);
 });
 test('responsive board fits available area and keeps all 24 square cards',()=>{
  const h=harness(),n=h.nodes;h.phase();
@@ -146,25 +149,21 @@ test('responsive board fits available area and keeps all 24 square cards',()=>{
   assert.equal(rows*cols,24);assert.ok(card>0);assert.ok(cols*card+(cols-1)*gap<=w);assert.ok(rows*card+(rows-1)*gap<=height);
  }
 });
-test('History rotates in discovery order, incorporates new pairs and resets on restart',()=>{
+test('History rotates in discovery order, incorporates new pairs and persists during navigation',()=>{
  const h=harness({[MODE]:'manual'}),n=h.nodes;h.phase();
  h.match(7);h.match(2);h.match(4);
  function history(id){n.discover.click();assert.equal(n.modal.open,true);assert.equal(n['modal-title'].textContent,h.evalJS('places['+id+'].name'));n['close-modal'].click()}
  history(7);history(2);history(4);history(7);history(2);
  h.match(8);history(4);history(8);history(7);
  assert.equal(h.evalJS('game.moves'),4);assert.equal(h.evalJS('game.pairs'),4);assert.equal(n.score.textContent,'400');
- n.restart.click();n['modal-actions'].children[1].click();assert.equal(n.discover.disabled,true);assert.equal(h.evalJS('game.discoveries.length'),0);
- h.match(6);history(6);
+ n['start-menu'].click();n['start-play'].click();assert.equal(n.discover.disabled,false);assert.equal(h.evalJS('game.discoveries.length'),4);
+ h.match(6);assert.equal(h.evalJS('game.discoveries.length'),5);
 });
-test('total score sums phase records, carries legacy scores, and does not duplicate replay',()=>{
+test('legacy scores remain final and completed phases cannot be replayed',()=>{
  const h=harness({[MODE]:'manual','jaragua-memo-fase1-record-v1':{points:1000,time:1000,moves:32},'jaragua-memo-fase2-record-v1':{points:800,time:3000,moves:52}}),n=h.nodes;
- assert.equal(h.evalJS('totalPoints()'),1800);assert.equal(n['total-score'].textContent,(1800).toLocaleString('pt-BR'));
- h.phase();h.match(0);assert.equal(h.evalJS('totalPoints()'),1800);
- for(let i=1;i<12;i++)h.match(i);
- assert.equal(h.evalJS('totalPoints()'),2000);assert.equal(n['total-score'].textContent,(2000).toLocaleString('pt-BR'));
- h.tick(420);n.again.click();
- for(let i=0;i<12;i++)h.match(i);
- assert.equal(h.evalJS('totalPoints()'),2000);
+ assert.equal(h.evalJS('totalPoints()'),1800);assert.equal(n['start-total-score'].textContent,(1800).toLocaleString('pt-BR'));
+ h.phase();h.phase(1);assert.equal(h.evalJS('game'),null);assert.equal(n['start-play'].disabled,true);
+ assert.equal(h.evalJS('totalPoints()'),1800);
 });
 test('hamburger opens and closes, navigation actions dismiss it without affecting record',()=>{
  const h=harness(),n=h.nodes;
@@ -217,8 +216,8 @@ test('total is grouped with the four match statistics and synchronized with prog
  const panel=html.match(/<div class="stats"[\s\S]*?<div class="game-controls"/)[0];
  assert.deepEqual([...panel.matchAll(/<strong id="([^"]+)"/g)].map(m=>m[1]),['pairs','time','moves','score','total-score']);
  for(const id of ['total-score','catalog-total-score','result-total-score'])assert.equal(n[id].textContent,'880');
- h.phase();for(let i=0;i<12;i++)h.match(i);h.tick(420);
- for(const id of ['total-score','catalog-total-score','result-total-score'])assert.equal(n[id].textContent,(1200).toLocaleString('pt-BR'));
+ h.phase(1);for(let i=0;i<12;i++)h.match(i);h.tick(420);
+ for(const id of ['total-score','catalog-total-score','result-total-score','start-total-score'])assert.equal(n[id].textContent,(2080).toLocaleString('pt-BR'));
  assert.equal(n['result-score'].textContent,'1200');
  assert.equal(h.evalJS('view'),'result');
 });
@@ -253,7 +252,7 @@ test('desktop hamburger uses global rules and is not closed merely on a desktop 
  assert.match(global,/\.masthead nav,\.app:has\(#play:not\(\[hidden\]\)\) \.masthead nav\{display:none/);
  assert.doesNotMatch(src,/innerWidth>900\)closeMainMenu/);
 });
-test('phase one soundtrack follows clock, mute preference, navigation and restart without disrupting game',()=>{
+test('phase one soundtrack follows clock, mute preference, navigation without disrupting game',()=>{
  const h=harness({[MODE]:'manual'}),n=h.nodes,audio=n['phase-music'];
  assert.equal(audio.paused,true);assert.equal(n['music-toggle'].attributes['aria-pressed'],'true');
  h.phase();assert.equal(audio.paused,false);audio.currentTime=18;
@@ -261,8 +260,7 @@ test('phase one soundtrack follows clock, mute preference, navigation and restar
  h.match(0);n.discover.click();assert.equal(audio.paused,true);cardActions(n).at(-1).click();assert.equal(audio.paused,false);
  n['music-toggle'].click();assert.equal(audio.paused,true);assert.equal(JSON.parse(h.mem.get('jaragua-memo-music-v1')),false);assert.notEqual(h.evalJS('game.started'),null);
  n['music-toggle'].click();assert.equal(audio.paused,false);assert.equal(JSON.parse(h.mem.get('jaragua-memo-music-v1')),true);
- n['play-menu'].click();assert.equal(audio.paused,true);n['catalog-back'].click();assert.equal(audio.paused,false);assert.equal(audio.currentTime,18);
- n.restart.click();n['modal-actions'].children[1].click();assert.equal(audio.currentTime,0);assert.equal(audio.paused,false);
+ n['start-menu'].click();assert.equal(audio.paused,true);n['start-play'].click();assert.equal(audio.paused,false);assert.equal(audio.currentTime,18);
  for(let i=0;i<12;i++)h.match(i);assert.equal(audio.paused,true);
  const muted=harness({[MODE]:'manual','jaragua-memo-music-v1':false});muted.phase();assert.equal(muted.nodes['phase-music'].paused,true);
 });
@@ -287,7 +285,7 @@ test('revised phase one and complete phase two content are present',()=>{
  assert.match(cards[11].description,/julho de 2014/);
  assert.equal(h.evalJS('unlocked(phases[1])'),true);
  assert.equal(h.evalJS('ready(phases[1])'),true);
- assert.equal(h.nodes['phase-grid'].children[1].disabled,false);
+ assert.equal(h.nodes['start-play'].disabled,false);
  assert.match(cards[5].name,/Biblioteca Pública Érico Veríssimo/);
  assert.match(history[8].description,/quartzito/);
  h.phase(1);assert.equal(h.evalJS('view'),'play');
@@ -303,21 +301,21 @@ test('phase two has independent artwork, persistent progress, combined record an
  assert.deepEqual(JSON.parse(h.mem.get('jaragua-memo-progress-v1')),[1,2]);
  assert.equal(h.evalJS('archiveUnlocked(phases[1])'),true);
  assert.equal(h.evalJS('ready(phases[2])'),false);
- n['play-menu'].click();h.phase();assert.equal(n['phase-music'].src,'assets/audio/ecos-do-passado.mp3');
+ n['play-menu'].click();h.phase();assert.equal(h.evalJS('view'),'start');assert.equal(n['start-play'].disabled,true);
  const restored=harness(Object.fromEntries([...h.mem].map(([k,v])=>[k,JSON.parse(v)])));
  assert.equal(restored.evalJS('totalPoints()'),2400);assert.equal(restored.evalJS('archiveUnlocked(phases[1])'),true);
 });
 
 test('phase-specific flip sounds play once per valid flip and respect global mute',()=>{
- const h=harness({[MODE]:'manual','jaragua-memo-progress-v1':[1]}),n=h.nodes;
+ const h=harness({[MODE]:'manual'}),n=h.nodes;
  h.phase();const a=h.evalJS('game.deck.indexOf(0)'),b=h.evalJS('game.deck.lastIndexOf(0)');
  n.board.children[a].click();assert.equal(n['flip-fase1'].playCount,1);assert.equal(n['flip-fase2'].playCount,undefined);
  n.board.children[a].click();assert.equal(n['flip-fase1'].playCount,1);
  n.board.children[b].click();assert.equal(n['flip-fase1'].playCount,1);assert.equal(n['match-sound'].playCount,1);
  n.board.children[b].click();assert.equal(n['flip-fase1'].playCount,1);assert.equal(n['match-sound'].playCount,1);assert.equal(n['flip-fase1'].paused,true);n['close-modal'].click();
  n['music-toggle'].click();h.match(1);assert.equal(n['flip-fase1'].playCount,1);assert.equal(n['phase-music'].paused,true);
- n['music-toggle'].click();n['play-menu'].click();h.phase(1);n['modal-actions'].children[1].click();h.match(0);
- assert.equal(n['flip-fase2'].playCount,1);assert.equal(n['match-sound'].playCount,2);assert.equal(n['flip-fase1'].playCount,1);assert.equal(n['flip-fase1'].paused,true);
+ n['music-toggle'].click();for(let i=2;i<12;i++)h.match(i);h.tick(420);const previousFlip=n['flip-fase1'].playCount,previousMatch=n['match-sound'].playCount;n['continue-game'].click();h.match(0);
+ assert.equal(n['flip-fase2'].playCount,1);assert.equal(n['match-sound'].playCount,previousMatch+1);assert.equal(n['flip-fase1'].playCount,previousFlip);assert.equal(n['flip-fase1'].paused,true);
  n['music-toggle'].click();assert.equal(n['flip-fase2'].paused,true);assert.equal(n['match-sound'].paused,true);
  for(const name of ['flip-fase1','flip-fase2']) assert.ok(fs.existsSync(path.join(root,'assets/audio',name+'.mp3')));
 });
@@ -331,4 +329,18 @@ test('match cue plays only on real success, not a mistake or history card, and s
  cardActions(n).at(-1).click();n.discover.click();assert.equal(n['match-sound'].playCount,1);n['close-modal'].click();
  n['music-toggle'].click();h.match(3);assert.equal(n['match-sound'].playCount,1);assert.equal(n['match-sound'].paused,true);
  assert.ok(fs.existsSync(path.join(root,'assets/audio/par-encontrado.mp3')));
+});
+
+test('saved unfinished game restores exact deck, first open card, matches, time and attempts',()=>{
+ const h=harness({[MODE]:'manual'}),n=h.nodes;h.phase();h.tick(2200);h.match(4);
+ const a=h.evalJS('game.deck.indexOf(0)'),b=h.evalJS('game.deck.indexOf(1)');
+ n.board.children[a].click();n.board.children[b].click();h.tick(850);
+ n.board.children[a].click();h.tick(1000);n['start-menu'].click();
+ const deck=JSON.stringify(h.evalJS('game.deck')),elapsed=h.evalJS('game.elapsed');
+ const restored=harness(Object.fromEntries([...h.mem].map(([k,v])=>[k,JSON.parse(v)])));
+ assert.equal(restored.evalJS('view'),'start');assert.match(restored.nodes['start-status'].textContent,/em andamento/);
+ restored.nodes['start-play'].click();
+ assert.equal(JSON.stringify(restored.evalJS('game.deck')),deck);assert.equal(restored.evalJS('game.pairs'),1);assert.equal(restored.evalJS('game.moves'),2);assert.equal(restored.evalJS('game.elapsed'),Math.round(elapsed));assert.equal(restored.evalJS('game.open[0]'),a);
+ restored.evalJS('startGame()');assert.equal(JSON.stringify(restored.evalJS('game.deck')),deck);
+ restored.phase(1);assert.equal(restored.evalJS('game.phaseId'),1);
 });

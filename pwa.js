@@ -131,7 +131,7 @@
   let updating = false;
   async function applyUpdate(registration, target, message, button) {
     if (updating) return;
-    if (game && !game.finished && !window.confirm('A partida em andamento será perdida ao atualizar. Deseja continuar?')) return;
+    if (typeof saveActiveGame==='function') saveActiveGame();
     updating = true;
     const controls = [...dialog.querySelectorAll('button')];
     const previous = controls.map(control => control.disabled);
