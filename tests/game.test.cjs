@@ -26,7 +26,7 @@ function harness(seed={},navigatorMock={}){
  const resultImage=new Node();resultImage.className='result-image';nodes.result.append(resultImage);
  const mem=new Map(Object.entries(seed).map(([k,v])=>[k,JSON.stringify(v)]));let now=1000,id=0;const timers=new Map();
  const context=vm.createContext({navigator:navigatorMock,document:{getElementById:k=>nodes[k],createElement:tag=>new Node(tag),addEventListener(){},hidden:false,fullscreenEnabled:true},window:{addEventListener(){}},localStorage:{getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v)},innerWidth:1280,innerHeight:800,performance:{now:()=>now},Image:class{},ResizeObserver:class{observe(){}},requestAnimationFrame:f=>f(),setInterval(){},setTimeout:(f,ms)=>{timers.set(++id,{f,t:now+ms});return id},clearTimeout:n=>timers.delete(n)});
- vm.runInContext(src,context);
+ vm.runInContext(read('version.js')+'\n'+src,context);
  const evalJS=code=>vm.runInContext(code,context);
  function tick(ms){now+=ms;for(const [k,v] of [...timers])if(v.t<=now){timers.delete(k);v.f()}}
  function phase(i=0){evalJS('openPhase(phases['+i+'],"play")')}
@@ -67,7 +67,7 @@ test('archive of a completed phase can be consulted during another game without 
 test('legacy records still unlock completed archives; service worker version includes all existing illustrations',()=>{
  const h=harness({'jaragua-memo-fase1-record-v1':{points:1000,time:12345,moves:15}});assert.equal(h.evalJS('archiveUnlocked(phases[0])'),true);
  h.nodes.collection.click();assert.equal(h.nodes['phase-grid'].children[0].disabled,false);assert.equal(h.nodes['phase-grid'].children[1].disabled,true);
- const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.17'/);assert.match(sw,/length: 12/);
+ const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.18'/);assert.match(sw,/length: 12/);
  for(let i=1;i<=12;i++)assert.ok(fs.existsSync(path.join(root,'assets',String(i).padStart(2,'0')+'.webp')));
 });
 
@@ -369,4 +369,26 @@ test('result has logo, score and share CTA with accurate result and native shari
  assert.match(html,/id="result-logo" src="icons\/icon-192.png"/);assert.match(html,/class="result-cta" href="https:\/\/magpe-stack.github.io\/Jaragua-MEMO\/"/);
  const nav=html.match(/<nav[\s\S]*?<\/nav>/)[0];assert.doesNotMatch(nav,/id="fullscreen"/);
  const joystick=html.match(/id="start-play"[\s\S]*?<path d="([^"]+)"/)[1];assert.ok(src.includes(joystick));
+});
+
+test('technical About sheet uses live version, logo, editorial credit, website and official links',()=>{
+ const h=harness(),n=h.nodes;n.about.click();
+ assert.equal(n.modal.open,true);assert.equal(n['modal-title'].textContent,'Sobre o Jaraguá MEMO');
+ const body=n['modal-content'],sheet=body.querySelector('.technical-sheet');
+ assert.ok(sheet);assert.match(sheet.textContent,/v0.1.18/);assert.match(sheet.textContent,/jornalista Marinaldo Gomes Pedrosa/);assert.match(sheet.textContent,/Magpe Stack/);assert.match(sheet.textContent,/Privacidade/);assert.match(sheet.textContent,/Licença e direitos/);
+ assert.ok(sheet.descendants.some(node=>node.tagName==='img'&&node.src==='icons/icon-192.png'));
+ const links=sheet.descendants.filter(node=>node.tagName==='a');
+ assert.ok(links.some(a=>a.textContent==='Website Jaraguá Post'&&a.href==='https://jaraguapost.substack.com/'));
+ assert.ok(links.some(a=>a.href==='https://github.com/magpe-stack/Jaragua-MEMO'));
+ assert.ok(links.some(a=>a.href==='LICENSE.txt'));
+ assert.ok(!links.some(a=>a.href==='https://jaraguasp.blogspot.com/'));
+ const tabs=sheet.descendants.filter(el=>el.classList.contains('tech-tab')),panels=sheet.descendants.filter(el=>el.classList.contains('tech-panel'));
+ assert.equal(tabs.length,4);assert.equal(panels.length,4);assert.equal(tabs[0].attributes['aria-pressed'],'true');
+ tabs[3].click();assert.equal(tabs[3].attributes['aria-pressed'],'true');assert.equal(tabs[0].attributes['aria-pressed'],'false');assert.equal(panels[3].classList.contains('active'),true);assert.equal(panels[0].classList.contains('active'),false);
+ n['close-modal'].click();assert.equal(n.modal.open,false);n.about.click();assert.equal(n['modal-content'].querySelector('.tech-tab').attributes['aria-pressed'],'true');
+});
+test('opening About pauses gameplay and closes without altering match progress',()=>{
+ const h=harness({[MODE]:'manual'}),n=h.nodes;h.phase();h.match(0);h.tick(2000);n.about.click();
+ assert.equal(h.evalJS('game.started'),null);const elapsed=h.evalJS('game.elapsed');h.tick(3000);
+ assert.equal(h.evalJS('game.elapsed'),elapsed);n['close-modal'].click();assert.notEqual(h.evalJS('game.started'),null);assert.equal(h.evalJS('game.pairs'),1);
 });

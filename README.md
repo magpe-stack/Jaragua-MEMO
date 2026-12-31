@@ -1,4 +1,4 @@
-# Jaraguá MEMO — v0.1.17
+# Jaraguá MEMO — v0.1.18
 
 Jogo educativo da memória sobre a história e o patrimônio do distrito do Jaraguá, um dos 96 distritos da cidade de São Paulo. Esta versão contém a **Fase 1 — Lugares históricos** e a **Fase 2 — Lugares contemporâneos**, cada uma com 12 ilustrações, 12 fichas educativas e 24 cartas embaralhadas.
 
@@ -33,6 +33,13 @@ A versão do aplicativo e do cache é definida em `version.js`; incremente `JARA
 - A partida atual (tabuleiro, cartas descobertas, tentativas e tempo), as pontuações e os desbloqueios são guardados no navegador. Não há sincronização entre dispositivos nem garantia de integridade contra exclusão ou alteração do armazenamento local. O recorde da versão 0.1.0 continua válido.
 - Fases previstas: Lugares históricos, Lugares contemporâneos, Personagens históricos e Viajantes. Nesta versão, as duas primeiras fases estão completas. A segunda fica disponível após a conclusão da primeira; as fases 3 e 4 permanecem em preparação.
 - As 24 imagens fornecidas foram convertidas para WebP de 900 × 900 pixels para reduzir o tamanho do jogo.
+
+## Atualização v0.1.18
+
+- Nova ficha técnica no menu Sobre, com logo, versão automática, desenvolvimento, créditos editoriais, links oficiais, referências, trilhas, licença, tecnologia e privacidade.
+- Website Jaraguá Post: https://jaraguapost.substack.com/.
+- Editor-chefe: jornalista Marinaldo Gomes Pedrosa.
+- Ficha em grade em telas amplas e em abas compactas nas telas menores, sem rolagem.
 
 ## Atualização v0.1.17
 
@@ -93,7 +100,7 @@ A carta do Alambique dos Irmãos Vivan é uma reconstrução artística hipotét
 
 ## Referências
 
-- [Jaraguá SP Post](https://jaraguasp.blogspot.com/)
+- [Website Jaraguá Post](https://jaraguapost.substack.com/)
 - [Memória local, incluindo comentário sobre o alambique](https://jaraguasp.blogspot.com/2016/10/bairro-jaragua-completa-125-anos.html)
 - [Decreto nº 20.967 de 4 de junho de 1985 (denominação da praça)](https://legislacao.prefeitura.sp.gov.br/decreto-20967-de-4-de-junho-de-1985)
 - [Tombamento da antiga pedreira](https://noticias.r7.com/sao-paulo/conpresp-aprova-tombamento-de-muro-de-antiga-pedreira-do-jaragua-17052019/)
@@ -104,13 +111,16 @@ A carta do Alambique dos Irmãos Vivan é uma reconstrução artística hipotét
 
 ## Licença e créditos
 
-**Copyright © 2026 Magpe Stack. Todos os direitos reservados.** Consulte [LICENSE.txt](LICENSE.txt) para as condições de uso. O projeto não adota uma licença de código aberto.
+**Copyright © 2026 Magpe Stack. Todos os direitos reservados.**
+
+Idealização e desenvolvimento: Magpe Stack. Desenvolvimento assistido por ChatGPT, da OpenAI. Editor-chefe: jornalista Marinaldo Gomes Pedrosa. Consulte [LICENSE.txt](LICENSE.txt) para as condições de uso. O projeto não adota uma licença de código aberto.
 
 ## Links oficiais
 
 - [Aplicativo](https://magpe-stack.github.io/Jaragua-MEMO/)
 - [Repositório](https://github.com/magpe-stack/Jaragua-MEMO)
 - [Documentação](https://github.com/magpe-stack/Jaragua-MEMO/blob/main/README.md)
+- [Website Jaraguá Post](https://jaraguapost.substack.com/)
 
 ## Estrutura
 

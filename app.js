@@ -72,7 +72,7 @@ function updateTotalPoints(){
 }
 function unlocked(phase){const position=phases.indexOf(phase);return position>=0&&phases.slice(0,position).every(p=>completedPhases.has(p.id))}
 function ready(phase){return Array.isArray(phase.cards)&&phase.cards.length===12&&phase.cards.every((p,i)=>p.id===i&&p.name&&p.description&&p.img)}
-let currentPhase=phases[0],places=currentPhase.cards,view='start',archivePhase=null,archiveReturn='catalog',studyIndex=0,perPage=0,game=null,modalPause=false,aboutPage=0,catalogMode='archive',catalogReturn=null;
+let currentPhase=phases[0],places=currentPhase.cards,view='start',archivePhase=null,archiveReturn='catalog',studyIndex=0,perPage=0,game=null,modalPause=false,catalogMode='archive',catalogReturn=null;
 const dialog=$('modal');
 let finalDiscoveryGame=null, modalInUse=false;
 // Trilhas originais das fases. A preferência sobrevive a atualizações e reinícios.
@@ -647,20 +647,73 @@ $('settings').onclick=()=>{
  $('modal-content').append(buildDiscoverySettings());
  $('modal-actions').append(modalButton('Fechar',()=>dialog.close()));
 };
-const aboutContent=[
- ['Sobre o jogo','Jaraguá MEMO é um jogo educativo da memória sobre a história e o patrimônio do distrito do Jaraguá, um dos 96 distritos da cidade de São Paulo. As duas primeiras fases apresentam doze lugares históricos e doze contemporâneos. As imagens são representações artísticas aproximadas feitas por IA, não fotografias nem reproduções documentais exatas. Podem apresentar diferenças de arquitetura, vegetação e outros detalhes.'],
- ['Licença e créditos','Jaraguá MEMO. Copyright © 2026 Magpe Stack. Todos os direitos reservados. Uso gratuito para jogar e instalar. Não é permitida a redistribuição, modificação, criação de versões derivadas ou comercialização sem autorização, respeitadas as exceções legais e os direitos de terceiros.',[['Licença proprietária','LICENSE.txt']]],
- ['Trilha sonora','Ecos do Passado (Lugares históricos) e Pulso do Jaraguá (Lugares contemporâneos) são trilhas originais. Produção e direção artística: Magpe Stack. Geração musical assistida por inteligência artificial — OpenAI, 2026. Nenhuma faixa incorpora gravações de referência. Cada fase possui um efeito de virada adaptado ao clima da trilha. Um efeito original sinaliza o acerto de um par. Use o ícone de som para silenciar ou reativar todos os sons.'],
- ['Sobre as ilustrações','Imagens de referência foram fornecidas ao longo do projeto. O Alambique dos Irmãos Vivan é uma reconstrução artística hipotética: a disposição das construções, dos cultivos e dos equipamentos não está documentada. Os textos têm finalidade educativa.'],
- ['Referências históricas','A pesquisa baseou-se em publicações municipais, registros patrimoniais, estudos históricos, relatos de memória local e fontes institucionais.',[['Jaraguá SP Post','https://jaraguasp.blogspot.com/'],['Conpresp: antiga pedreira (R7)','https://noticias.r7.com/sao-paulo/conpresp-aprova-tombamento-de-muro-de-antiga-pedreira-do-jaragua-17052019/'],['Decreto nº 20.967/1985','https://legislacao.prefeitura.sp.gov.br/decreto-20967-de-4-de-junho-de-1985'],['Memórias locais: 125 anos','https://jaraguasp.blogspot.com/2016/10/bairro-jaragua-completa-125-anos.html']]],
- ['Como jogar','Em Iniciar, toque no joystick para jogar a fase disponível. Cada fase só pode ser jogada uma vez; a partida é salva automaticamente. Vire duas cartas. Se forem iguais, elas permanecem reveladas. A ficha histórica abre automaticamente na primeira descoberta. Você também pode clicar em um par encontrado ou em História. Em Configurações, escolha quando as fichas devem abrir. A leitura pausa o cronômetro. Encontre os 12 pares para concluir a fase e liberar seu acervo e a próxima fase. Cada par vale 100 pontos; cada tentativa sem par desconta 10, até zero. O progresso fica salvo neste navegador.']
+// Ficha técnica: uma única composição em telas amplas e abas em telas compactas.
+const ABOUT_WEBSITE='https://jaraguapost.substack.com/';
+const technicalReady=phases.filter(ready),technicalPlaces=technicalReady.reduce((total,phase)=>total+phase.cards.length,0);
+const technicalSections=[
+ {tab:'Projeto',blocks:[
+  {title:'Desenvolvimento',lines:[['Idealização e desenvolvimento','Magpe Stack'],['Desenvolvimento assistido','ChatGPT, da OpenAI']]},
+  {title:'Créditos editoriais',lines:[['Editor-chefe','jornalista Marinaldo Gomes Pedrosa']],links:[['Website Jaraguá Post',ABOUT_WEBSITE]]},
+  {title:'Links oficiais',links:[['Aplicativo oficial',GAME_URL],['Código-fonte','https://github.com/magpe-stack/Jaragua-MEMO'],['README','https://github.com/magpe-stack/Jaragua-MEMO/blob/main/README.md']]}
+ ]},
+ {tab:'Conteúdo',blocks:[
+  {title:'Proposta educativa',text:'Jogo da memória sobre a história, a cultura e o patrimônio do distrito do Jaraguá, um dos 96 distritos de São Paulo. '+technicalReady.length+' fases disponíveis, com '+technicalPlaces+' lugares, fichas educativas e '+technicalPlaces*2+' cartas ao todo.'},
+  {title:'Ilustrações',text:'Representações artísticas aproximadas geradas com IA; não são fotografias ou documentos históricos autênticos. O Alambique dos Irmãos Vivan é uma reconstrução hipotética.'},
+  {title:'Pesquisa e referências',text:'Publicações institucionais, registros patrimoniais e memória local.',links:[['Conpresp • antiga pedreira','https://noticias.r7.com/sao-paulo/conpresp-aprova-tombamento-de-muro-de-antiga-pedreira-do-jaragua-17052019/'],['Decreto nº 20.967/1985','https://legislacao.prefeitura.sp.gov.br/decreto-20967-de-4-de-junho-de-1985'],['Memórias locais • 125 anos','https://jaraguasp.blogspot.com/2016/10/bairro-jaragua-completa-125-anos.html']]}
+ ]},
+ {tab:'Áudio',blocks:[
+  {title:'Trilha sonora original',lines:[['Fase 1','Ecos do Passado'],['Fase 2','Pulso do Jaraguá']],text:'Produção e direção artística: Magpe Stack. Geração musical assistida por IA — OpenAI, 2026.'},
+  {title:'Efeitos sonoros',text:'Viradas adaptadas dos arquivos fornecidos ao projeto e efeito original Par encontrado. Licenças dos áudios de referência devem ser respeitadas; as trilhas não incorporam as gravações de referência.'},
+  {title:'Licença e direitos',text:'Uso gratuito para jogar e instalar. Licença proprietária; não é uma licença de código aberto. Todos os direitos reservados, respeitados os direitos de terceiros e as exceções legais.',links:[['Licença de uso','LICENSE.txt']]}
+ ]},
+ {tab:'Sistema',blocks:[
+  {title:'Tecnologia',lines:[['Plataforma','PWA responsivo (HTML, CSS e JavaScript)'],['Disponibilidade','Instalação e funcionamento offline após cache inicial'],['Idioma','Português do Brasil']]},
+  {title:'Privacidade',text:'A partida, as pontuações e preferências ficam no armazenamento local deste navegador. Sem cadastro ou banco de dados próprio. Verificações de atualização e links externos, inclusive compartilhamento, podem realizar conexões pela internet.'},
+  {title:'Como jogar',text:'Use o joystick em Iniciar. Encontre 12 pares por fase, consulte as fichas e avance. Cada par vale 100 pontos; cada erro desconta 10. Uma única partida por fase, com salvamento automático.'}
+ ]}
 ];
-function renderAbout(){
- const [title,desc,links]=aboutContent[aboutPage];$('modal-title').textContent=title;const body=$('modal-content');body.replaceChildren();const p=document.createElement('p');p.textContent=desc;body.append(p);
- if(links)for(const [label,url] of links){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;body.append(a)}
- const nav=document.createElement('div');nav.className='about-pages';const prev=modalButton('Anterior',()=>{aboutPage--;renderAbout()},false);prev.disabled=aboutPage===0;const count=document.createElement('span');count.textContent=(aboutPage+1)+' / '+aboutContent.length;const next=modalButton(aboutPage===aboutContent.length-1?'Fechar':'Próximo',()=>{if(aboutPage===aboutContent.length-1)dialog.close();else{aboutPage++;renderAbout()}});nav.append(prev,count,next);body.append(nav);
+function technicalElement(tag,className,text){
+ const node=document.createElement(tag);
+ if(className)node.className=className;
+ if(text!==undefined)node.textContent=text;
+ return node;
 }
-$('about').onclick=()=>{openModal('Sobre');aboutPage=0;renderAbout()};
+function technicalLink(label,url){
+ const a=technicalElement('a','',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;
+}
+function renderAbout(){
+ const body=$('modal-content');body.replaceChildren();
+ const sheet=technicalElement('div','technical-sheet');
+ const identity=technicalElement('div','tech-identity');
+ const logo=technicalElement('img','tech-logo');logo.src='icons/icon-192.png';logo.alt='Logo do Jaraguá MEMO';
+ const identityCopy=technicalElement('div','tech-identity-copy');
+ const brand=technicalElement('div','tech-brand');brand.append(technicalElement('strong','','Jaraguá MEMO'),technicalElement('span','tech-version','v'+JARAGUA_VERSION));
+ identityCopy.append(brand,technicalElement('p','tech-subtitle','Jogo educativo da memória • História e patrimônio do Jaraguá'));
+ identity.append(logo,identityCopy);
+ const tabs=technicalElement('div','tech-tabs');tabs.setAttribute('aria-label','Seções da ficha técnica');
+ const pages=technicalElement('div','tech-pages');
+ const buttons=[],panels=[];
+ function select(index){
+  buttons.forEach((button,i)=>{button.setAttribute('aria-pressed',String(index===i));button.classList.toggle('active',index===i)});
+  panels.forEach((panel,i)=>panel.classList.toggle('active',index===i));
+ }
+ technicalSections.forEach((section,index)=>{
+  const tab=technicalElement('button','tech-tab',section.tab);tab.type='button';tab.onclick=()=>select(index);tab.setAttribute('aria-controls','tech-panel-'+index);tabs.append(tab);buttons.push(tab);
+  const panel=technicalElement('section','tech-panel');panel.id='tech-panel-'+index;panel.setAttribute('aria-label',section.tab);panels.push(panel);
+  section.blocks.forEach(block=>{
+   const box=technicalElement('div','tech-block');box.append(technicalElement('h3','',block.title));
+   if(block.lines)block.lines.forEach(([label,value])=>{const p=technicalElement('p','tech-line');p.append(technicalElement('strong','',label+': '),technicalElement('span','',value));box.append(p)});
+   if(block.text)box.append(technicalElement('p','',block.text));
+   if(block.links){const links=technicalElement('div','tech-links');block.links.forEach(([label,url])=>links.append(technicalLink(label,url)));box.append(links)}
+   panel.append(box);
+  });
+  pages.append(panel);
+ });
+ select(0);
+ const copyright=technicalElement('div','tech-copyright');copyright.append(technicalElement('strong','','© 2026 — Magpe Stack'),technicalElement('span','','Um distrito, muitas histórias.'));
+ sheet.append(identity,tabs,pages,copyright);body.append(sheet);
+}
+$('about').onclick=()=>{openModal('Sobre o Jaraguá MEMO');renderAbout()};
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{openMessage('Tela cheia','Seu navegador não permite tela cheia neste momento. O jogo continua ajustado à área disponível.')}};
 function updateFullscreen(){
  const active=!!document.fullscreenElement,button=$('fullscreen');

@@ -410,3 +410,71 @@ main:has(#play:not([hidden])){padding-bottom:calc(12px + env(safe-area-inset-bot
  .result-share-actions .button,.result-actions .button{padding:7px 10px;font-size:12px}
  .share-inner{gap:6px;padding:10px}.share-options{gap:5px}.share-options .button{min-height:29px;padding:5px;font-size:12px}
 }
+
+/* v0.1.18 — ficha técnica editorial, com a identidade de Jaraguá MEMO */
+#modal:has(.technical-sheet){width:min(94vw,1000px);border:1px solid #ccd9ca}
+#modal:has(.technical-sheet) .modal-inner{padding:clamp(14px,2.4vw,26px);gap:10px}
+#modal:has(.technical-sheet) .modal-head{gap:12px}
+#modal:has(.technical-sheet) .modal-head h2{font-size:clamp(20px,2.4vw,27px);font-weight:500;color:var(--forest)}
+#modal:has(.technical-sheet) .modal-head .close{width:40px;height:40px;border:1px solid var(--line);flex:none}
+#modal:has(.technical-sheet) #modal-content{display:block}
+.technical-sheet{display:flex;flex-direction:column;gap:12px;min-width:0}
+.tech-identity{display:flex;align-items:center;gap:14px;padding:13px 18px;background:var(--forest);color:white;border-radius:12px;border:1px solid #3d6350}
+.tech-logo{width:64px;height:64px;flex:none;object-fit:contain;border-radius:12px}
+.tech-identity-copy{min-width:0}
+.tech-brand{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.tech-brand strong{font-family:Georgia,serif;font-size:clamp(23px,3vw,32px);font-weight:500;line-height:1.1}
+.tech-version{font-size:12px;font-weight:700;color:#f2dfaa;border:1px solid #c7b37e65;border-radius:7px;padding:4px 7px;font-variant-numeric:tabular-nums}
+#modal-content .tech-subtitle{font-size:13px;color:#d9e6da;margin-top:5px;line-height:1.3}
+.tech-tabs{display:none}
+.tech-pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tech-panel{min-width:0;border:1px solid var(--line);background:var(--paper);border-radius:11px;padding:11px 14px;display:grid;align-content:start;gap:9px}
+.tech-block+.tech-block{border-top:1px solid #dbe3d7;padding-top:8px}
+.tech-block h3{font-size:12px;text-transform:uppercase;font-weight:800;letter-spacing:.7px;color:var(--green);margin:0 0 5px}
+#modal-content .tech-block p{font-size:13px;line-height:1.37;color:var(--ink);margin:0}
+#modal-content .tech-block p+p{margin-top:3px}
+.tech-line strong{font-weight:650}
+.tech-links{display:flex;flex-wrap:wrap;gap:5px 11px;margin-top:5px;align-items:center}
+#modal-content .tech-links a{font-size:12px;font-weight:650;line-height:1.4;text-underline-offset:3px}
+.tech-copyright{display:flex;flex-direction:column;gap:3px;align-items:center;text-align:center;border-top:1px solid var(--line);padding-top:9px;color:var(--green);font-size:12px}
+.tech-copyright strong{font-size:14px;color:var(--forest)}
+/* Telas compactas: as quatro seções são acessíveis por abas, sem rolar a ficha. */
+@media(max-width:760px),(max-height:770px){
+ #modal:has(.technical-sheet){width:min(94vw,650px)}
+ .tech-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .tech-tab{border:1px solid var(--line);color:var(--green);border-radius:7px;background:var(--paper);font-size:12px;font-weight:700;min-height:34px;padding:5px 2px}
+ .tech-tab.active{background:var(--green);border-color:var(--green);color:white}
+ .tech-pages{display:block}
+ .tech-panel:not(.active){display:none}
+ .tech-panel{padding:12px;gap:10px}
+}
+@media(max-width:410px){
+ #modal:has(.technical-sheet) .modal-inner{padding:12px;gap:8px}
+ .technical-sheet{gap:8px}.tech-identity{padding:10px;gap:8px}.tech-logo{width:48px;height:48px}
+ .tech-brand{gap:5px}.tech-brand strong{font-size:22px}.tech-version{font-size:10px;padding:3px 5px}
+ #modal-content .tech-subtitle{font-size:11px}
+ .tech-panel{padding:9px;gap:8px}.tech-block h3{font-size:11px;margin-bottom:4px}.tech-block+.tech-block{padding-top:7px}
+ #modal-content .tech-block p,#modal-content .tech-links a{font-size:12px}
+ .tech-copyright{font-size:11px;padding-top:6px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #modal:has(.technical-sheet){width:min(94vw,850px)}
+ #modal:has(.technical-sheet) .modal-inner{padding:9px;gap:5px}
+ #modal:has(.technical-sheet) .modal-head h2{font-size:19px}
+ #modal:has(.technical-sheet) .modal-head .close{width:31px;height:31px}
+ .technical-sheet{gap:5px}.tech-identity{padding:5px 10px;gap:8px}.tech-logo{width:35px;height:35px}
+ .tech-brand strong{font-size:20px}.tech-version{font-size:10px;padding:2px 4px}
+ #modal-content .tech-subtitle{font-size:10px;margin-top:2px}
+ .tech-tabs{gap:4px}.tech-tab{min-height:27px;font-size:11px}
+ .tech-panel.active{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:7px}
+ .tech-block+.tech-block{border-top:0;border-left:1px solid var(--line);padding-top:0;padding-left:7px}
+ .tech-block h3{font-size:10px;margin-bottom:3px}
+ #modal-content .tech-block p,#modal-content .tech-links a{font-size:10px;line-height:1.23}
+ .tech-copyright{flex-direction:row;justify-content:center;gap:8px;font-size:10px;padding-top:4px}.tech-copyright strong{font-size:11px}
+}
+@media(max-height:540px) and (orientation:portrait){
+ .technical-sheet{gap:5px}.tech-identity{padding:7px}.tech-logo{width:37px;height:37px}
+ .tech-panel{padding:7px;gap:5px}.tech-block+.tech-block{padding-top:5px}.tech-tab{min-height:30px;font-size:11px}
+ #modal-content .tech-block p,#modal-content .tech-links a{font-size:11px;line-height:1.3}
+ .tech-copyright{padding-top:4px;gap:1px}.tech-copyright strong{font-size:12px}
+}
