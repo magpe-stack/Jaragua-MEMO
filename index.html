@@ -4,7 +4,7 @@
 <div class="app">
 <header class="masthead">
   <button class="brand" id="home" aria-label="Jaraguá MEMO, escolher fase"><span class="brand-mark" aria-hidden="true"><i></i></span><span><strong>Jaraguá MEMO</strong><small>Um distrito, muitas histórias.</small></span></button>
-  <button class="music-toggle icon-button" id="music-toggle" type="button" aria-label="Trilha sonora" aria-pressed="true" title="Silenciar trilha sonora"></button>
+  <button class="music-toggle icon-button" id="music-toggle" type="button" aria-label="Sons do jogo" aria-pressed="true" title="Silenciar sons"></button>
   <button class="menu-toggle icon-button" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   <nav id="navigation" aria-label="Navegação"><button class="nav-button" id="play-menu">Jogar</button><button class="nav-button" id="collection">Acervo</button><button class="nav-button" id="settings">Configurações</button><button class="nav-button" id="about">Sobre</button><div class="system-menu"><button class="nav-button" id="system" aria-expanded="false" aria-controls="system-options">Sistema</button><div class="system-options" id="system-options" hidden><button id="verify" type="button">Verificar</button><button id="install" type="button">Instalar</button></div></div><button class="icon-button" id="fullscreen" aria-label="Tela cheia" title="Tela cheia">⛶</button></nav>
 </header>
@@ -30,5 +30,7 @@
 </div>
 <dialog id="modal" aria-labelledby="modal-title"><div class="modal-inner"><div class="modal-head"><h2 id="modal-title" aria-live="polite"></h2><button class="icon-button close" id="close-modal" aria-label="Fechar">×</button></div><div id="modal-content"></div><div id="discovery-tip" class="discovery-tip" role="status" hidden></div><div id="modal-actions"></div></div></dialog>
 <dialog id="card-settings-modal" aria-labelledby="card-settings-title"><div class="modal-inner"><div class="modal-head"><h2 id="card-settings-title">Fichas históricas</h2><button id="close-card-settings" class="icon-button close" type="button" aria-label="Fechar configurações e voltar à ficha" title="Voltar à ficha">×</button></div><div id="card-settings-body"></div><div class="card-settings-actions"><button id="back-card-settings" type="button" class="button primary">Voltar à ficha</button></div></div></dialog>
+<audio id="flip-fase1" src="assets/audio/flip-fase1.mp3" preload="auto" hidden></audio>
+<audio id="flip-fase2" src="assets/audio/flip-fase2.mp3" preload="auto" hidden></audio>
 <audio id="phase-music" src="assets/audio/ecos-do-passado.mp3" preload="none" loop hidden></audio>
 </body></html>

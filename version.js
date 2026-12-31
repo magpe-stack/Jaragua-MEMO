@@ -1,2 +1,2 @@
 'use strict';
-const JARAGUA_VERSION = '0.1.13';
+const JARAGUA_VERSION = '0.1.14';

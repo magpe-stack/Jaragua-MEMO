@@ -1,4 +1,4 @@
-# Jaraguá MEMO — v0.1.13
+# Jaraguá MEMO — v0.1.14
 
 Jogo educativo da memória sobre a história e o patrimônio do distrito do Jaraguá, um dos 96 distritos da cidade de São Paulo. Esta versão contém a **Fase 1 — Lugares históricos** e a **Fase 2 — Lugares contemporâneos**, cada uma com 12 ilustrações, 12 fichas educativas e 24 cartas embaralhadas.
 
@@ -34,6 +34,13 @@ A versão do aplicativo e do cache é definida em `version.js`; incremente `JARA
 - Fases previstas: Lugares históricos, Lugares contemporâneos, Personagens históricos e Viajantes. Nesta versão, as duas primeiras fases estão completas. A segunda fica disponível após a conclusão da primeira; as fases 3 e 4 permanecem em preparação.
 - As 24 imagens fornecidas foram convertidas para WebP de 900 × 900 pixels para reduzir o tamanho do jogo.
 
+## Atualização v0.1.14
+
+- Efeitos de virada diferentes para as fases 1 e 2, adaptados dos arquivos de áudio enviados pelo idealizador.
+- Ajustes de altura, equalização, duração e volume para complementar as respectivas trilhas.
+- Reprodução do efeito apenas quando uma carta é efetivamente virada pelo jogador.
+- O controle de som silencia também os efeitos, e ambos funcionam offline.
+
 ## Atualização v0.1.13
 
 - Fase 2 completa: 12 lugares contemporâneos, com imagens e fichas educativas.
@@ -47,7 +54,14 @@ A versão do aplicativo e do cache é definida em `version.js`; incremente `JARA
 
 **Pulso do Jaraguá** — trilha sonora original da Fase 2, com pulsação de relógio e piano, gerada com assistência de inteligência artificial para o jogo (OpenAI, 2026). Não utiliza trechos do áudio de referência.
 
-A música de cada fase começa ao iniciar a partida, repete enquanto o jogador está na partida e pausa com o cronômetro, durante as fichas e quando a página fica em segundo plano. O ícone de som no topo permite silenciar e reativar; a preferência é guardada no navegador. Não há reprodução automática ao abrir o catálogo. O cronômetro e o jogo funcionam mesmo se o navegador impedir o áudio.
+A música de cada fase começa ao iniciar a partida, repete enquanto o jogador está na partida e pausa com o cronômetro, durante as fichas e quando a página fica em segundo plano. O ícone de som no topo permite silenciar e reativar as músicas e os efeitos; a preferência é guardada no navegador. Não há reprodução automática ao abrir o catálogo. O cronômetro e o jogo funcionam mesmo se o navegador impedir o áudio.
+
+### Efeitos sonoros
+
+- Fase 1: adaptação do arquivo fornecido `floraphonic-bloop-2-186531.mp3`, com tonalidade mais grave, suavização e eco curto.
+- Fase 2: adaptação do arquivo fornecido `chisper-message-pop-638350.mp3`, com tonalidade mais aguda, ataque curto e equalização mais brilhante.
+
+Os arquivos de origem são materiais apresentados pelo idealizador. A adaptação não implica transferência de direitos sobre o material original; a licença dos arquivos de referência deve ser confirmada antes da redistribuição pública.
 
 ## Transparência das ilustrações
 
