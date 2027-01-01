@@ -30,11 +30,209 @@ const contemporaryPlaces=[
 ["CIC Oeste", "Inaugurado em dezembro de 1998, o Centro de Integração da Cidadania Oeste — José Soares da Silva reúne serviços públicos, orientação jurídica, emissão de documentos, qualificação profissional e ações sociais. Em 2018, recebeu o primeiro Centro Intersetorial de Assistência à Mulher do estado de São Paulo."],
 ["CECCO Jaraguá", "Cadastrado no Ministério da Saúde em julho de 2014, o Centro de Convivência e Cooperativa Jaraguá está instalado no Parque Pinheirinho D’Água. Integra a rede municipal de saúde mental, promovendo inclusão social, autonomia e convivência comunitária por meio de oficinas culturais, artísticas, esportivas e terapêuticas."]
 ].map(([name,description],id)=>({id,name,description,img:'assets/fase2/'+String(id+1).padStart(2,'0')+'.webp',kind:'Ilustração aproximada por IA'}));
+// Fase 3: retratos e fichas consolidados.
+const historicalPeople=[
+ {
+  "id": 0,
+  "name": "Oscar Blois",
+  "years": "1919–1992",
+  "description": "Artista plástico e miniaturista, viveu mais de 40 anos no Jaraguá. Sua habilidade artesanal foi registrada no documentário O Incrível Senhor Blois (1984), premiado no Festival de Brasília. Uma escola estadual do distrito leva seu nome.",
+  "img": "assets/fase3/01.webp",
+  "kind": "Retrato aproximado por IA"
+ },
+ {
+  "id": 1,
+  "name": "Dona Gertrudes Galvão de Oliveira e Lacerda",
+  "years": "",
+  "description": "Proprietária da Fazenda Jaraguá em 1830, administrou o patrimônio familiar após enviuvar em 1827. Em 1839, recebeu o missionário Daniel Parish Kidder, que descreveu sua hospitalidade. Sua família marcou a história da ocupação rural do atual distrito.",
+  "img": "assets/fase3/02.webp",
+  "kind": "Retrato aproximado por IA"
+ },
+ {
+  "id": 2,
+  "name": "Afonso Sardinha",
+  "years": "séculos XVI–XVII",
+  "description": "Colonizador português ligado à exploração aurífera do Jaraguá a partir do final do século XVI. Seu nome identifica o casarão histórico do Parque Estadual. A mineração colonial, também associada a seu filho homônimo, ocorreu mediante exploração e escravização de indígenas.",
+  "img": "assets/fase3/03.webp",
+  "kind": "Retrato hipotético por IA"
+ },
+ {
+  "id": 3,
+  "name": "Henrique Manzo",
+  "years": "1896–1982",
+  "description": "Pintor, desenhista, restaurador, professor e cenógrafo, retratava as paisagens do Jaraguá desde meados do século XX. Fundou a Galeria Narciza em 1963, onde manteve sua residência e ateliê. Suas obras constituem importantes registros artísticos das transformações históricas e paisagísticas do distrito.",
+  "img": "assets/fase3/04.webp",
+  "kind": "Retrato aproximado por IA"
+ },
+ {
+  "id": 4,
+  "name": "Cacica Jandira",
+  "years": "1934–2012",
+  "description": "Jandira Augusta Venício, Kerexu, participou da retomada guarani Mbya no Jaraguá entre o final dos anos 1950 e a década de 1960. Cofundadora da aldeia Tekoa Ytu, tornou-se liderança indígena e lutou pela demarcação territorial, educação, saúde e preservação cultural.",
+  "img": "assets/fase3/05.webp",
+  "kind": "Retrato aproximado por IA"
+ },
+ {
+  "id": 5,
+  "name": "Pedro Guilherme Vivan",
+  "years": "1904–1977",
+  "description": "Industriário e pioneiro do Jaraguá, ligado à propriedade rural da família Vivan, onde funcionava o Alambique Irmãos Vivan, produtor de aguardente de cana-de-açúcar. Sua trajetória está associada à formação do Jardim Vivan. Em 1985, foi homenageado com uma praça que leva seu nome.",
+  "img": "assets/fase3/06.webp",
+  "kind": "Retrato hipotético por IA"
+ },
+ {
+  "id": 6,
+  "name": "Ana Eufrosina de Araújo Ribeiro",
+  "years": "",
+  "description": "Herdeira de Dona Gertrudes, integrou a sucessão dos proprietários da Fazenda Jaraguá durante o século XIX. Casada com Rafael de Araújo Ribeiro, teve 14 filhos, entre eles Lucrécia. O patrimônio familiar ajudou a definir a ocupação territorial da região.",
+  "img": "assets/fase3/07.webp",
+  "kind": "Retrato hipotético por IA"
+ },
+ {
+  "id": 7,
+  "name": "Lucrécia Leme de Araújo",
+  "years": "",
+  "description": "Neta de Dona Gertrudes, participou com o marido, Teófilo de Azambuja, da aquisição de parte da Fazenda Jaraguá em 1889. Em 1933, ela e seus filhos formalizaram a doação do terreno destinado à construção da Igreja Nossa Senhora da Conceição.",
+  "img": "assets/fase3/08.webp",
+  "kind": "Retrato hipotético por IA"
+ },
+ {
+  "id": 8,
+  "name": "José Fernandes Soares — Karai Poty",
+  "years": "c. 1940–2021",
+  "description": "Cacique, líder espiritual e curador do povo Guarani Mbya, estabeleceu-se no Jaraguá na década de 1990. Contribuiu para a formação da aldeia Tekoa Pyau e destacou-se na luta pela demarcação das terras indígenas, pela educação indígena e pela preservação das tradições culturais e religiosas de seu povo.",
+  "img": "assets/fase3/09.webp",
+  "kind": "Retrato aproximado por IA"
+ },
+ {
+  "id": 9,
+  "name": "Narciza Ferreira da Silva Manzo",
+  "years": "",
+  "description": "Companheira de Henrique Manzo desde 1922, integrou sua trajetória artística no Jaraguá a partir da década de 1960. Deu nome à Galeria Narciza. Em 1984, escreveu um livreto sobre o marido e propôs a doação da galeria à Pinacoteca do Estado.",
+  "img": "assets/fase3/10.webp",
+  "kind": "Retrato aproximado por IA"
+ },
+ {
+  "id": 10,
+  "name": "Padre Roberto Ostheimer",
+  "years": "1930–2019",
+  "description": "Sacerdote alemão dos Padres de Schoenstatt, instalou-se no Jaraguá em junho de 1966. Atuou na Paróquia Nossa Senhora da Conceição e ajudou a construir o Santuário Sião, inaugurado em 1969. Exerceu atividades pastorais e sociais, mantendo vínculos com o distrito até seus últimos anos.",
+  "img": "assets/fase3/11.webp",
+  "kind": "Retrato aproximado por IA"
+ },
+ {
+  "id": 11,
+  "name": "Germano Mathias",
+  "years": "1934–2023",
+  "description": "Cantor, compositor e percussionista conhecido como Catedrático do Samba, mudou-se para Taipas por volta de 1993. Morava na região do Jaraguá em 2008 e 2021. Sua interpretação sincopada e o uso da frigideira como instrumento marcaram a história do samba paulista.",
+  "img": "assets/fase3/12.webp",
+  "kind": "Retrato aproximado por IA"
+ }
+];
+// Fase 4: retratos e fichas consolidados.
+const travelers=[
+ {
+  "id": 0,
+  "name": "John Mawe",
+  "years": "1764–1829",
+  "description": "Mineralogista britânico que visitou as antigas minas do Jaraguá no início de 1808. Hospedou-se na fazenda do governador Franca e Horta e descreveu os métodos de extração aurífera, as condições do terreno e a mão de obra empregada, incluindo pessoas escravizadas.",
+  "img": "assets/fase4/01.webp",
+  "kind": "Retrato aproximado por IA"
+ },
+ {
+  "id": 1,
+  "name": "Johann Baptist von Spix",
+  "years": "1781–1826",
+  "description": "Zoólogo alemão que passou pelas proximidades do Jaraguá em janeiro de 1818, em expedição com Martius. O relato conjunto Viagem pelo Brasil registra a formação geológica do morro e informações sobre a antiga exploração de ouro, sem comprovar uma subida ao cume.",
+  "img": "assets/fase4/02.webp",
+  "kind": "Retrato aproximado por IA"
+ },
+ {
+  "id": 2,
+  "name": "Carl Friedrich Philipp von Martius",
+  "years": "1794–1868",
+  "description": "Botânico alemão que percorreu a região do Jaraguá em janeiro de 1818, acompanhado de Johann Baptist von Spix. Seu itinerário científico registra o morro, e suas pesquisas sobre a flora brasileira contribuíram para a monumental Flora Brasiliensis. Não há comprovação de que tenha alcançado o cume.",
+  "img": "assets/fase4/03.webp",
+  "kind": "Retrato aproximado por IA"
+ },
+ {
+  "id": 3,
+  "name": "Auguste de Saint-Hilaire",
+  "years": "1779–1853",
+  "description": "Naturalista francês que passou pelo Jaraguá em 1819, durante suas viagens pelo Brasil. Registrou o caminho em direção à capital paulista, a paisagem e características da região. Seus relatos e pesquisas botânicas constituem importantes fontes sobre a natureza e a sociedade do século XIX.",
+  "img": "assets/fase4/04.webp",
+  "kind": "Retrato aproximado por IA"
+ },
+ {
+  "id": 4,
+  "name": "José Bonifácio de Andrada e Silva",
+  "years": "1763–1838",
+  "description": "Mineralogista e futuro articulador da Independência do Brasil, visitou o Jaraguá no final de março de 1820 com seu irmão Martim Francisco. Investigou terrenos e antigas lavras auríferas durante uma expedição científica, contribuindo para o conhecimento geológico da região.",
+  "img": "assets/fase4/05.webp",
+  "kind": "Retrato aproximado por IA"
+ },
+ {
+  "id": 5,
+  "name": "Martim Francisco Ribeiro de Andrada",
+  "years": "1775–1844",
+  "description": "Naturalista, mineralogista e político brasileiro, esteve no Jaraguá no final de março de 1820, ao lado do irmão José Bonifácio. Investigou antigas minas e formações geológicas, participando da elaboração de uma memória científica sobre a viagem mineralógica pela província paulista.",
+  "img": "assets/fase4/06.webp",
+  "kind": "Retrato aproximado por IA"
+ },
+ {
+  "id": 6,
+  "name": "Friedrich Sellow",
+  "years": "1789–1831",
+  "description": "Naturalista alemão que realizou excursões científicas pelo Jaraguá em 1830. Seu itinerário registra o Pico do Jaraguá em 10 de maio daquele ano. Dedicou-se ao levantamento da biodiversidade brasileira, reunindo exemplares botânicos que enriqueceram coleções científicas de diferentes países.",
+  "img": "assets/fase4/07.webp",
+  "kind": "Retrato aproximado por IA"
+ },
+ {
+  "id": 7,
+  "name": "Jean-Baptiste Antoine Guillemin",
+  "years": "1796–1842",
+  "description": "Botânico francês que coletou plantas no Jaraguá em fevereiro de 1839. Um exemplar da samambaia Niphidium crassifolium, identificado pelo número de coleta 304, permanece preservado no herbário do Museu Nacional de História Natural de Paris, comprovando sua atividade científica na região.",
+  "img": "assets/fase4/08.webp",
+  "kind": "Retrato aproximado por IA"
+ },
+ {
+  "id": 8,
+  "name": "Daniel Parish Kidder",
+  "years": "1815–1891",
+  "description": "Missionário metodista estadunidense que visitou o Jaraguá em 1839. Hospedado na fazenda de Dona Gertrudes, realizou uma excursão ao pico e registrou informações sobre a paisagem, a hospitalidade local e as antigas minas de ouro em seu relato de viagens pelo Brasil.",
+  "img": "assets/fase4/09.webp",
+  "kind": "Retrato aproximado por IA"
+ },
+ {
+  "id": 9,
+  "name": "Auguste François Marie Glaziou",
+  "years": "1828–1906",
+  "description": "Botânico e paisagista francês que visitou o Jaraguá na segunda metade do século XIX, conforme registros científicos. Realizou pesquisas e coletas botânicas, contribuindo para o conhecimento da flora brasileira. Destacou-se também pela criação e remodelação de importantes jardins e parques públicos no Brasil imperial.",
+  "img": "assets/fase4/10.webp",
+  "kind": "Retrato aproximado por IA"
+ },
+ {
+  "id": 10,
+  "name": "Alfred Usteri",
+  "years": "1869–1948",
+  "description": "Botânico suíço e estudioso da flora paulistana, realizou coletas no Jaraguá comprovadas em 1907. Em 1911, publicou uma descrição pioneira da vegetação campestre do cume, acompanhada de uma lista de espécies, que se tornou referência para pesquisas posteriores.",
+  "img": "assets/fase4/11.webp",
+  "kind": "Retrato aproximado por IA"
+ },
+ {
+  "id": 11,
+  "name": "Alexander Curt Brade",
+  "years": "1881–1971",
+  "description": "Botânico alemão radicado no Brasil, realizou coletas científicas no Jaraguá em 1912 e 1913. Seus exemplares, incluindo orquídeas, foram incorporados a herbários e utilizados em estudos taxonômicos, contribuindo para documentar a diversidade vegetal da região antes de sua intensa urbanização.",
+  "img": "assets/fase4/12.webp",
+  "kind": "Retrato aproximado por IA"
+ }
+];
 const phases=[
  {id:1,title:'Lugares históricos',cards:historicalPlaces},
  {id:2,title:'Lugares contemporâneos',cards:contemporaryPlaces},
- {id:3,title:'Personagens históricos',cards:null},
- {id:4,title:'Viajantes',cards:null}
+ {id:3,title:'Personagens históricos',cards:historicalPeople},
+ {id:4,title:'Viajantes',cards:travelers}
 ];
 const phaseKey=id=>'jaragua-memo-fase'+id+'-record-v1';
 const progressKey='jaragua-memo-progress-v1';
@@ -79,10 +277,10 @@ let finalDiscoveryGame=null, modalInUse=false;
 const musicKey='jaragua-memo-music-v1';
 let musicEnabled=safeStore.get(musicKey)!==false;
 const phaseMusic=$('phase-music');
-const phaseFlips={1:$('flip-fase1'),2:$('flip-fase2')};
+const phaseFlips={1:$('flip-fase1'),2:$('flip-fase2'),3:$('flip-fase1'),4:$('flip-fase2')};
 const matchSound=$('match-sound');
 function stopFlipSounds(){
- for(const sound of Object.values(phaseFlips)){sound.pause();try{sound.currentTime=0}catch{}}
+ for(const sound of new Set(Object.values(phaseFlips))){sound.pause();try{sound.currentTime=0}catch{}}
 }
 function stopMatchSound(){
  matchSound.pause();try{matchSound.currentTime=0}catch{}
@@ -102,7 +300,7 @@ const savedVolume=safeStore.get(volumeKey);
 let gameVolume=typeof savedVolume==='number'&&Number.isFinite(savedVolume)?Math.max(0,Math.min(100,savedVolume)):80;
 function applyVolume(){
  const value=gameVolume/100;
- for(const sound of [phaseMusic,...Object.values(phaseFlips),matchSound]){try{sound.volume=value;sound.muted=!musicEnabled||gameVolume===0;}catch{}}
+ for(const sound of [phaseMusic,...new Set(Object.values(phaseFlips)),matchSound]){try{sound.volume=value;sound.muted=!musicEnabled||gameVolume===0;}catch{}}
  $('volume-level').value=String(gameVolume);$('volume-value').textContent=gameVolume+'%';
 }
 function closeVolume(){ $('volume-panel').hidden=true;$('volume-toggle').setAttribute('aria-expanded','false'); }
@@ -111,7 +309,7 @@ $('volume-level').addEventListener('input',()=>{gameVolume=Math.max(0,Math.min(1
 document.addEventListener('click',event=>{if(!$('volume-panel').hidden&&!event.target.closest('#audio-controls'))closeVolume()});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('volume-panel').hidden){closeVolume();$('volume-toggle').focus();event.preventDefault()}});
 applyVolume();
-const phaseTracks={1:{src:'assets/audio/ecos-do-passado.mp3',title:'Ecos do Passado'},2:{src:'assets/audio/pulso-do-jaragua.mp3',title:'Pulso do Jaraguá'}};
+const phaseTracks={1:{src:'assets/audio/ecos-do-passado.mp3',title:'Ecos do Passado'},2:{src:'assets/audio/pulso-do-jaragua.mp3',title:'Pulso do Jaraguá'},3:{src:'assets/audio/ecos-do-passado.mp3',title:'Ecos do Passado'},4:{src:'assets/audio/pulso-do-jaragua.mp3',title:'Pulso do Jaraguá'}};
 let loadedMusicPhase=1;
 function selectPhaseMusic(id){
  if(loadedMusicPhase===id)return;
@@ -281,7 +479,8 @@ const GAME_URL='https://magpe-stack.github.io/Jaragua-MEMO/';
 const SHARE_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>';
 let sharedData=null;
 function cardShareData(place){
- return {title:place.name+' — Jaraguá MEMO',text:place.name+'\n'+place.description+'\nConheça o distrito jogando Jaraguá MEMO!',url:GAME_URL};
+ const label=place.name+(place.years?' ('+place.years+')':'');
+ return {title:label+' — Jaraguá MEMO',text:label+'\n'+place.description+'\nConheça o distrito jogando Jaraguá MEMO!',url:GAME_URL};
 }
 function resultShareData(){
  return {title:'Fase '+game.phaseId+' concluída — Jaraguá MEMO',text:'Concluí a fase '+game.phaseId+' — '+currentPhase.title+' no Jaraguá MEMO!\n12/12 pares · Tempo: '+$('result-time').textContent+' · Tentativas: '+$('result-moves').textContent+' · Pontos: '+$('result-score').textContent+' · Total: '+$('result-total-score').textContent+'\nVenha jogar e descobrir o Jaraguá!',url:GAME_URL,result:true,phase:game.phaseId,phaseTitle:currentPhase.title,time:$('result-time').textContent,moves:$('result-moves').textContent,points:$('result-score').textContent,total:$('result-total-score').textContent};
@@ -351,8 +550,9 @@ function renderStudy(){
  const photo=document.createElement('div');photo.className='study-photo';const img=document.createElement('img');img.src=p.img;img.alt=p.name;photo.append(img);
  const copy=document.createElement('div');copy.className='study-copy';
  const h=document.createElement('h2');h.textContent=p.name;const heading=document.createElement('div');heading.className='study-heading';heading.append(h,makeShareButton(p));
+ if(p.years){const dates=document.createElement('p');dates.className='person-years';dates.textContent=p.years;copy.append(heading,dates)}
  const desc=document.createElement('p');desc.textContent=p.description;
- const kind=document.createElement('p');kind.className='kind';kind.textContent=p.kind;copy.append(heading,desc,kind);article.append(photo,copy);return article;
+ const kind=document.createElement('p');kind.className='kind';kind.textContent=p.kind;if(!p.years)copy.append(heading);copy.append(desc,kind);article.append(photo,copy);return article;
  }));
  $('prev').textContent=studyIndex===0?'Voltar':'Anterior';$('prev').disabled=false;
  $('next').textContent=last?'Voltar':'Próximo';
@@ -468,6 +668,7 @@ function renderDiscoveryCard(place){
  const card=document.createElement('div');card.className='discovery-card';
  const img=document.createElement('img');img.className='discovery-image';img.src=place.img;img.alt=place.name+' — '+place.kind;
  const copy=document.createElement('div');copy.className='discovery-copy';
+ if(place.years){const dates=document.createElement('p');dates.className='person-years';dates.textContent=place.years;copy.append(dates)}
  const desc=document.createElement('p');desc.textContent=place.description;
  const kind=document.createElement('p');kind.className='kind';kind.textContent=place.kind;
  copy.append(desc,kind);card.append(img,copy);$('modal-content').replaceChildren(card);
@@ -629,7 +830,7 @@ function buildDiscoverySettings(){
  const legend=document.createElement('legend');legend.textContent='Fichas históricas';group.append(legend);
  const choices=[
   ['always','Sempre apresentar','Ao encontrar qualquer par.'],
-  ['first','Apenas na primeira descoberta','Uma vez por lugar; depois, consulte ao clicar.'],
+  ['first','Apenas na primeira descoberta','Uma vez por ficha; depois, consulte ao clicar.'],
   ['manual','Somente ao clicar','Clique no par encontrado ou em História para rever as fichas em sequência.']
  ];
  for(const [value,title,detail] of choices){
@@ -657,12 +858,12 @@ const technicalSections=[
   {title:'Links oficiais',links:[['Aplicativo oficial',GAME_URL],['Código-fonte','https://github.com/magpe-stack/Jaragua-MEMO'],['README','https://github.com/magpe-stack/Jaragua-MEMO/blob/main/README.md']]}
  ]},
  {tab:'Conteúdo',blocks:[
-  {title:'Proposta educativa',text:'Jogo da memória sobre a história, a cultura e o patrimônio do distrito do Jaraguá, um dos 96 distritos de São Paulo. '+technicalReady.length+' fases disponíveis, com '+technicalPlaces+' lugares, fichas educativas e '+technicalPlaces*2+' cartas ao todo.'},
-  {title:'Ilustrações',text:'Representações artísticas aproximadas geradas com IA; não são fotografias ou documentos históricos autênticos. O Alambique dos Irmãos Vivan é uma reconstrução hipotética.'},
-  {title:'Pesquisa e referências',text:'Publicações institucionais, registros patrimoniais e memória local.',links:[['Conpresp • antiga pedreira','https://noticias.r7.com/sao-paulo/conpresp-aprova-tombamento-de-muro-de-antiga-pedreira-do-jaragua-17052019/'],['Decreto nº 20.967/1985','https://legislacao.prefeitura.sp.gov.br/decreto-20967-de-4-de-junho-de-1985'],['Memórias locais • 125 anos','https://jaraguasp.blogspot.com/2016/10/bairro-jaragua-completa-125-anos.html']]}
+  {title:'Proposta educativa',text:'Jogo da memória sobre a história, a cultura e o patrimônio do distrito do Jaraguá, um dos 96 distritos de São Paulo. '+technicalReady.length+' fases disponíveis, com '+technicalPlaces+' fichas educativas e '+technicalPlaces*2+' cartas ao todo.'},
+  {title:'Ilustrações',text:'Representações artísticas aproximadas geradas com IA; não são fotografias ou documentos históricos autênticos. Retratos baseados em referências e reconstruções hipotéticas são distinguidos nas fichas e nas fontes.'},
+  {title:'Pesquisa e referências',text:'Publicações institucionais, registros patrimoniais e memória local.',links:[['Conpresp • antiga pedreira','https://noticias.r7.com/sao-paulo/conpresp-aprova-tombamento-de-muro-de-antiga-pedreira-do-jaragua-17052019/'],['Decreto nº 20.967/1985','https://legislacao.prefeitura.sp.gov.br/decreto-20967-de-4-de-junho-de-1985'],['Memórias locais • 125 anos','https://jaraguasp.blogspot.com/2016/10/bairro-jaragua-completa-125-anos.html'],['Bibliografia das fases 3 e 4','referencias.html']]}
  ]},
  {tab:'Áudio',blocks:[
-  {title:'Trilha sonora original',lines:[['Fase 1','Ecos do Passado'],['Fase 2','Pulso do Jaraguá']],text:'Produção e direção artística: Magpe Stack. Geração musical assistida por IA — OpenAI, 2026.'},
+  {title:'Trilha sonora original',lines:[['Fases 1 e 3','Ecos do Passado'],['Fases 2 e 4','Pulso do Jaraguá']],text:'Produção e direção artística: Magpe Stack. Geração musical assistida por IA — OpenAI, 2026.'},
   {title:'Efeitos sonoros',text:'Viradas adaptadas dos arquivos fornecidos ao projeto e efeito original Par encontrado. Licenças dos áudios de referência devem ser respeitadas; as trilhas não incorporam as gravações de referência.'},
   {title:'Licença e direitos',text:'Uso gratuito para jogar e instalar. Licença proprietária; não é uma licença de código aberto. Todos os direitos reservados, respeitados os direitos de terceiros e as exceções legais.',links:[['Licença de uso','LICENSE.txt']]}
  ]},

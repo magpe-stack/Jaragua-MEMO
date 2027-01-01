@@ -67,7 +67,7 @@ test('archive of a completed phase can be consulted during another game without 
 test('legacy records still unlock completed archives; service worker version includes all existing illustrations',()=>{
  const h=harness({'jaragua-memo-fase1-record-v1':{points:1000,time:12345,moves:15}});assert.equal(h.evalJS('archiveUnlocked(phases[0])'),true);
  h.nodes.collection.click();assert.equal(h.nodes['phase-grid'].children[0].disabled,false);assert.equal(h.nodes['phase-grid'].children[1].disabled,true);
- const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.18'/);assert.match(sw,/length: 12/);
+ const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.19'/);assert.match(sw,/length: 12/);
  for(let i=1;i<=12;i++)assert.ok(fs.existsSync(path.join(root,'assets',String(i).padStart(2,'0')+'.webp')));
 });
 
@@ -162,7 +162,7 @@ test('History rotates in discovery order, incorporates new pairs and persists du
 test('legacy scores remain final and completed phases cannot be replayed',()=>{
  const h=harness({[MODE]:'manual','jaragua-memo-fase1-record-v1':{points:1000,time:1000,moves:32},'jaragua-memo-fase2-record-v1':{points:800,time:3000,moves:52}}),n=h.nodes;
  assert.equal(h.evalJS('totalPoints()'),1800);assert.equal(n['start-total-score'].textContent,(1800).toLocaleString('pt-BR'));
- h.phase();h.phase(1);assert.equal(h.evalJS('game'),null);assert.equal(n['start-play'].disabled,true);
+ h.phase();h.phase(1);assert.equal(h.evalJS('game'),null);assert.equal(n['start-play'].disabled,false);assert.equal(h.evalJS('nextPhase().id'),3);
  assert.equal(h.evalJS('totalPoints()'),1800);
 });
 test('hamburger opens and closes, navigation actions dismiss it without affecting record',()=>{
@@ -300,8 +300,8 @@ test('phase two has independent artwork, persistent progress, combined record an
  assert.equal(h.evalJS('totalPoints()'),2400);
  assert.deepEqual(JSON.parse(h.mem.get('jaragua-memo-progress-v1')),[1,2]);
  assert.equal(h.evalJS('archiveUnlocked(phases[1])'),true);
- assert.equal(h.evalJS('ready(phases[2])'),false);
- n['play-menu'].click();h.phase();assert.equal(h.evalJS('view'),'start');assert.equal(n['start-play'].disabled,true);
+ assert.equal(h.evalJS('ready(phases[2])'),true);
+ n['play-menu'].click();h.phase();assert.equal(h.evalJS('view'),'play');assert.equal(h.evalJS('game.phaseId'),3);
  const restored=harness(Object.fromEntries([...h.mem].map(([k,v])=>[k,JSON.parse(v)])));
  assert.equal(restored.evalJS('totalPoints()'),2400);assert.equal(restored.evalJS('archiveUnlocked(phases[1])'),true);
 });
@@ -375,7 +375,7 @@ test('technical About sheet uses live version, logo, editorial credit, website a
  const h=harness(),n=h.nodes;n.about.click();
  assert.equal(n.modal.open,true);assert.equal(n['modal-title'].textContent,'Sobre o Jaraguá MEMO');
  const body=n['modal-content'],sheet=body.querySelector('.technical-sheet');
- assert.ok(sheet);assert.match(sheet.textContent,/v0.1.18/);assert.match(sheet.textContent,/jornalista Marinaldo Gomes Pedrosa/);assert.match(sheet.textContent,/Magpe Stack/);assert.match(sheet.textContent,/Privacidade/);assert.match(sheet.textContent,/Licença e direitos/);
+ assert.ok(sheet);assert.match(sheet.textContent,/v0.1.19/);assert.match(sheet.textContent,/jornalista Marinaldo Gomes Pedrosa/);assert.match(sheet.textContent,/Magpe Stack/);assert.match(sheet.textContent,/Privacidade/);assert.match(sheet.textContent,/Licença e direitos/);
  assert.ok(sheet.descendants.some(node=>node.tagName==='img'&&node.src==='icons/icon-192.png'));
  const links=sheet.descendants.filter(node=>node.tagName==='a');
  assert.ok(links.some(a=>a.textContent==='Website Jaraguá Post'&&a.href==='https://jaraguapost.substack.com/'));
@@ -391,4 +391,43 @@ test('opening About pauses gameplay and closes without altering match progress',
  const h=harness({[MODE]:'manual'}),n=h.nodes;h.phase();h.match(0);h.tick(2000);n.about.click();
  assert.equal(h.evalJS('game.started'),null);const elapsed=h.evalJS('game.elapsed');h.tick(3000);
  assert.equal(h.evalJS('game.elapsed'),elapsed);n['close-modal'].click();assert.notEqual(h.evalJS('game.started'),null);assert.equal(h.evalJS('game.pairs'),1);
+});
+
+test('phases 3 and 4 contain the revised biographies, portraits and dates',()=>{
+ const h=harness();
+ for (const phase of [3,4]){
+  const cards=JSON.parse(h.evalJS('JSON.stringify(phases['+(phase-1)+'].cards)'));
+  assert.equal(cards.length,12);
+  assert.equal(new Set(cards.map(c=>c.name)).size,12);
+  assert.ok(cards.every((c,i)=>c.id===i&&c.description.split(/\s+/).length<=50&&c.img==='assets/fase'+phase+'/'+String(i+1).padStart(2,'0')+'.webp'&&fs.existsSync(path.join(root,c.img))));
+ }
+ const p3=JSON.parse(h.evalJS('JSON.stringify(phases[2].cards)')),p4=JSON.parse(h.evalJS('JSON.stringify(phases[3].cards)'));
+ assert.match(p3[3].description,/1963/);assert.match(p3[5].description,/Alambique Irmãos Vivan/);assert.match(p3[8].name,/Karai Poty/);
+ assert.equal(p3[5].kind,'Retrato hipotético por IA');assert.equal(p3[0].years,'1919–1992');
+ assert.match(p4[2].description,/Johann Baptist von Spix/);assert.match(p4[9].description,/Brasil imperial/);
+ assert.match(p4[10].description,/1907/);
+});
+test('existing records unlock phase 3, progressive phase 4, and final result unlocks all archives without replay',()=>{
+ const record={points:1000,time:1000,moves:32};
+ let h=harness({[MODE]:'manual','jaragua-memo-fase1-record-v1':record,'jaragua-memo-fase2-record-v1':record}),n=h.nodes;
+ assert.equal(h.evalJS('nextPhase().id'),3);
+ h.phase(3);assert.equal(h.evalJS('game'),null);
+ n['start-play'].click();assert.equal(h.evalJS('game.phaseId'),3);assert.equal(n.board.children.length,24);
+ assert.equal(n['phase-music'].src,'assets/audio/ecos-do-passado.mp3');
+ h.match(8);n.discover.click();assert.match(n['modal-title'].textContent,/Karai Poty/);assert.match(n['modal-content'].textContent,/1940–2021/);n['close-modal'].click();
+ assert.equal(n['flip-fase1'].playCount,1);
+ const saved=Object.fromEntries([...h.mem].map(([k,v])=>[k,JSON.parse(v)]));
+ h=harness(saved);n=h.nodes;n['start-play'].click();assert.equal(h.evalJS('game.phaseId'),3);assert.equal(h.evalJS('game.pairs'),1);
+ for(let i=0;i<12;i++)if(i!==8)h.match(i);h.tick(420);assert.equal(h.evalJS('view'),'result');
+ assert.equal(h.evalJS('archiveUnlocked(phases[2])'),true);assert.equal(h.evalJS('archiveUnlocked(phases[3])'),false);
+ assert.equal(h.evalJS('totalPoints()'),3200);assert.equal(n['continue-game'].hidden,false);
+ n['continue-game'].click();assert.equal(h.evalJS('game.phaseId'),4);assert.equal(n['phase-music'].src,'assets/audio/pulso-do-jaragua.mp3');
+ h.match(0);assert.equal(n['flip-fase2'].playCount,1);
+ for(let i=1;i<12;i++)h.match(i);h.tick(420);
+ assert.equal(h.evalJS('view'),'result');assert.equal(h.evalJS('totalPoints()'),4400);assert.equal(n['continue-game'].hidden,true);
+ assert.match(n.record.textContent,/Todas as fases foram concluídas/);
+ assert.deepEqual(JSON.parse(h.mem.get('jaragua-memo-progress-v1')).sort(),[1,2,3,4]);
+ n['view-acervo'].click();assert.ok(n['phase-grid'].children.every(b=>!b.disabled));
+ n['phase-grid'].children[3].click();assert.equal(h.evalJS('view'),'study');assert.match(n['study-cards'].textContent,/John Mawe/);assert.match(n['study-cards'].textContent,/1764–1829/);
+ n['start-menu'].click();assert.equal(n['start-play'].disabled,true);h.phase(2);h.phase(3);assert.equal(h.evalJS('view'),'start');
 });

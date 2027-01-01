@@ -6,10 +6,12 @@ const SCOPE = self.registration.scope;
 const CACHE_PREFIX = 'jaragua-memo:' + SCOPE + ':';
 const CACHE_NAME = CACHE_PREFIX + APP_VERSION;
 const ASSETS = [
-  './','index.html','style.css','app.js','pwa.js','version.js','manifest.webmanifest','LICENSE.txt',
+  './','index.html','style.css','app.js','pwa.js','version.js','manifest.webmanifest','LICENSE.txt','referencias.html','referencias-fases-3-e-4.md',
   'icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','assets/audio/ecos-do-passado.mp3','assets/audio/pulso-do-jaragua.mp3','assets/audio/flip-fase1.mp3','assets/audio/flip-fase2.mp3','assets/audio/par-encontrado.mp3',
   ...Array.from({length: 12}, (_, i) => 'assets/' + String(i + 1).padStart(2, '0') + '.webp'),
-  ...Array.from({length: 12}, (_, i) => 'assets/fase2/' + String(i + 1).padStart(2, '0') + '.webp')
+  ...Array.from({length: 12}, (_, i) => 'assets/fase2/' + String(i + 1).padStart(2, '0') + '.webp'),
+  ...Array.from({length: 12}, (_, i) => 'assets/fase3/' + String(i + 1).padStart(2, '0') + '.webp'),
+  ...Array.from({length: 12}, (_, i) => 'assets/fase4/' + String(i + 1).padStart(2, '0') + '.webp')
 ].map(path => new URL(path, SCOPE).href);
 const APP_SHELL = new URL('index.html', SCOPE).href;
 const assetSet = new Set(ASSETS);
