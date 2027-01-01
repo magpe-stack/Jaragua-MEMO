@@ -459,7 +459,7 @@ function openPhase(phase,mode){
 }
 // Bibliografia: referências independentes do desbloqueio das cartas.
 const bibGroups={'1':'Fase 1','2':'Fase 2','3':'Fase 3','4':'Fase 4',research:'Pesquisa complementar',credits:'Créditos e metodologia'};
-let bibOffset=0,bibSize=1,bibFilter='all',bibQuery='',bibHistory=[];
+let bibFilter='all',bibQuery='';
 const normalizeBib=text=>String(text).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
 function filteredBibliography(){
  const words=normalizeBib(bibQuery).trim().split(/\s+/).filter(Boolean);
@@ -486,28 +486,18 @@ function makeBibEntry(ref){
 function renderBibliography(){
  if(view!=='bibliografia')return;
  const rows=filteredBibliography(),list=$('bib-list');
- const limit=innerHeight<590||innerWidth<560?1:innerHeight<790?2:3;
- bibSize=limit;bibOffset=Math.max(0,Math.min(bibOffset,Math.max(0,rows.length-1)));
- if(!rows.length){const empty=document.createElement('p');empty.className='bib-empty';empty.textContent='Nenhuma referência corresponde à busca.';list.replaceChildren(empty);bibOffset=0}
- else{
-  const draw=()=>list.replaceChildren(...rows.slice(bibOffset,bibOffset+bibSize).map(makeBibEntry));
-  draw();
-  while(bibSize>1&&list.scrollHeight>list.clientHeight+2){bibSize--;draw()}
- }
+ if(!rows.length){const empty=document.createElement('p');empty.className='bib-empty';empty.textContent='Nenhuma referência corresponde à busca.';list.replaceChildren(empty)}
+ else list.replaceChildren(...rows.map(makeBibEntry));
+ list.scrollTop=0;
  $('bib-count').textContent=rows.length+' de '+bibliographyEntries.length+' registros';
- $('bib-page').textContent=rows.length?(bibOffset+1)+'–'+Math.min(rows.length,bibOffset+bibSize)+' de '+rows.length:'0 de 0';
- $('bib-prev').disabled=bibOffset===0;
- $('bib-next').disabled=bibOffset+bibSize>=rows.length;
 }
 function showBibliography(){
  if(pendingBeforeNavigation())return;
  if(game&&!game.finished)stopClock();
  show('bibliografia');
 }
-$('bib-filter').addEventListener('change',()=>{bibFilter=$('bib-filter').value;bibOffset=0;bibHistory=[];renderBibliography()});
-$('bib-search').addEventListener('input',()=>{bibQuery=$('bib-search').value;bibOffset=0;bibHistory=[];renderBibliography()});
-$('bib-prev').onclick=()=>{bibOffset=bibHistory.length?bibHistory.pop():Math.max(0,bibOffset-bibSize);renderBibliography()};
-$('bib-next').onclick=()=>{bibHistory.push(bibOffset);bibOffset+=bibSize;renderBibliography()};
+$('bib-filter').addEventListener('change',()=>{bibFilter=$('bib-filter').value;renderBibliography()});
+$('bib-search').addEventListener('input',()=>{bibQuery=$('bib-search').value;renderBibliography()});
 
 function selectStartHelp(menu){
  $('start-instructions').classList.toggle('show-resources',menu);
@@ -844,7 +834,7 @@ function fitBoard(){
  const board=$('board');board.style.setProperty('--cols',best.cols);board.style.setProperty('--gap',gap+'px');board.style.setProperty('--card',Math.max(1,best.size)+'px');
 }
 new ResizeObserver(()=>{if(view==='play')fitBoard()}).observe($('board-zone'));
-let resizeID;window.addEventListener('resize',()=>{clearTimeout(resizeID);resizeID=setTimeout(()=>{if(view==='study')renderStudy();if(view==='play')fitBoard();if(view==='bibliografia')renderBibliography()},80)});
+let resizeID;window.addEventListener('resize',()=>{clearTimeout(resizeID);resizeID=setTimeout(()=>{if(view==='study')renderStudy();if(view==='play')fitBoard()},80)});
 function prepareResult(){
  if(!game?.finished)return;
  const key=phaseKey(game.phaseId),points=Math.max(0,1200-(game.moves-12)*10),best=safeStore.get(key),time=Math.round(game.elapsed);
@@ -963,11 +953,10 @@ function renderAbout(){
  });
  select(0);
  const copyright=technicalElement('div','tech-copyright');copyright.append(technicalElement('strong','','© 2026 — Magpe Stack'),technicalElement('span','','Um distrito, muitas histórias.'));
- const footer=technicalElement('div','tech-footer');
- const bibliography=modalButton('Bibliografia',()=>{dialog.close();showBibliography()});
- bibliography.type='button';bibliography.classList.add('tech-bibliography');
- footer.append(copyright,bibliography);
- sheet.append(identity,tabs,pages,footer);body.append(sheet);
+ const bibliography=technicalElement('button','tech-tab tech-bibliography','Bibliografia');
+ bibliography.type='button';bibliography.onclick=()=>{dialog.close();showBibliography()};
+ tabs.append(bibliography);
+ sheet.append(identity,tabs,pages,copyright);body.append(sheet);
 }
 $('about').onclick=()=>{openModal('Sobre o Jaraguá MEMO');renderAbout()};
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{openMessage('Tela cheia','Seu navegador não permite tela cheia neste momento. O jogo continua ajustado à área disponível.')}};

@@ -1,4 +1,4 @@
-# Jaraguá MEMO — v0.1.22
+# Jaraguá MEMO — v0.1.23
 
 Jogo educativo da memória sobre a história e o patrimônio do distrito do Jaraguá, um dos 96 distritos da cidade de São Paulo. Esta versão contém as quatro fases completas: **Lugares históricos**, **Lugares contemporâneos**, **Personagens históricos** e **Viajantes**. São 48 fichas e ilustrações, 96 cartas ao todo e 24 cartas embaralhadas por fase.
 
@@ -34,7 +34,13 @@ A versão do aplicativo e do cache é definida em `version.js`; incremente `JARA
 - Fases completas: Lugares históricos, Lugares contemporâneos, Personagens históricos e Viajantes. Cada fase é desbloqueada depois da conclusão da anterior.
 - As 48 imagens fornecidas foram convertidas para WebP de 900 × 900 pixels para reduzir o tamanho do jogo.
 
-## Atualização v0.1.22
+## Atualização v0.1.23
+
+- Botão Bibliografia na linha de controles da janela Sobre, imediatamente após Sistema.
+- Todas as referências são exibidas em lista contínua com rolagem vertical própria; removidos os controles de paginação.
+- Busca, filtros, contador e download continuam disponíveis. A rolagem é exclusiva da página Bibliografia.
+
+## Atualização v0.1.22 (histórico)
 
 - Acesso à Bibliografia concentrado em **Sobre > Bibliografia**, por um botão permanente no rodapé da ficha técnica, visível em todas as abas.
 - Removido o bloco Pesquisa e referências de Sobre, sem excluir suas fontes da Bibliografia.

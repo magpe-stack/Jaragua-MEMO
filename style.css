@@ -426,8 +426,11 @@ main:has(#play:not([hidden])){padding-bottom:calc(12px + env(safe-area-inset-bot
 .tech-brand strong{font-family:Georgia,serif;font-size:clamp(23px,3vw,32px);font-weight:500;line-height:1.1}
 .tech-version{font-size:12px;font-weight:700;color:#f2dfaa;border:1px solid #c7b37e65;border-radius:7px;padding:4px 7px;font-variant-numeric:tabular-nums}
 #modal-content .tech-subtitle{font-size:13px;color:#d9e6da;margin-top:5px;line-height:1.3}
-.tech-tabs{display:none}
-.tech-pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tech-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.tech-tab{border:1px solid var(--line);color:var(--green);border-radius:7px;background:var(--paper);font-size:13px;font-weight:700;min-height:36px;padding:5px 2px}
+.tech-tab.active{background:var(--green);border-color:var(--green);color:white}
+.tech-panel:not(.active){display:none}
+.tech-pages{display:block}
 .tech-panel{min-width:0;border:1px solid var(--line);background:var(--paper);border-radius:11px;padding:11px 14px;display:grid;align-content:start;gap:9px}
 .tech-block+.tech-block{border-top:1px solid #dbe3d7;padding-top:8px}
 .tech-block h3{font-size:12px;text-transform:uppercase;font-weight:800;letter-spacing:.7px;color:var(--green);margin:0 0 5px}
@@ -441,7 +444,7 @@ main:has(#play:not([hidden])){padding-bottom:calc(12px + env(safe-area-inset-bot
 /* Telas compactas: as quatro seções são acessíveis por abas, sem rolar a ficha. */
 @media(max-width:760px),(max-height:770px){
  #modal:has(.technical-sheet){width:min(94vw,650px)}
- .tech-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .tech-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
  .tech-tab{border:1px solid var(--line);color:var(--green);border-radius:7px;background:var(--paper);font-size:12px;font-weight:700;min-height:34px;padding:5px 2px}
  .tech-tab.active{background:var(--green);border-color:var(--green);color:white}
  .tech-pages{display:block}
@@ -482,31 +485,29 @@ main:has(#play:not([hidden])){padding-bottom:calc(12px + env(safe-area-inset-bot
 /* Datas biográficas nas fichas, sem sobrepor os retratos. */
 .study-copy .person-years,.discovery-copy .person-years{font-size:12px;font-weight:700;color:var(--green);line-height:1.2;margin:0 0 6px}.discovery-copy .person-years{margin:0}.study-heading h2{overflow-wrap:break-word}.modal-head h2{overflow-wrap:break-word}
 
-/* Bibliografia: lista paginada, acessível sem desbloqueio ou rolagem. */
+/* Bibliografia: única lista contínua rolável, acessível sem desbloqueio. */
 .bibliography{gap:clamp(6px,1.4vh,14px)}
 .bib-head{align-items:center}.bib-download{flex:none;text-decoration:none;text-align:center}
 .bib-filters{display:grid;grid-template-columns:minmax(160px,1fr) minmax(160px,1.7fr);gap:10px;flex:none}
 .bib-filters label{display:grid;gap:4px;min-width:0;color:var(--green);font-size:12px;font-weight:700}
 .bib-filters input,.bib-filters select{width:100%;min-width:0;font:inherit;font-weight:500;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:14px}
 .bib-count{font-size:12px;color:var(--muted);flex:none}
-.bib-list{display:flex;flex-direction:column;gap:8px;min-height:0;flex:1;overflow:hidden}
+.bib-list{display:flex;flex-direction:column;gap:8px;min-height:0;flex:1;overflow-y:scroll;overflow-x:hidden;scrollbar-gutter:stable;overscroll-behavior:contain;padding-right:8px;scrollbar-color:#6b8576 #e7ebe2}
 .bib-entry{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 15px;display:grid;gap:5px;min-width:0;flex:none}
 .bib-meta{font-size:11px;font-weight:700;color:var(--muted)}
 .bib-reference{font-size:14px;line-height:1.42;text-align:left;overflow-wrap:anywhere}
-.bib-url{display:inline-block;max-width:100%;vertical-align:bottom;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--green);text-underline-offset:2px}
+.bib-url{overflow-wrap:anywhere;color:var(--green);text-underline-offset:2px}
 .bib-entry-note{font-size:12px;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
-.bib-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
-.bib-footer span{font-size:13px;font-weight:650;color:var(--green);font-variant-numeric:tabular-nums;text-align:center}
 .bib-note{font-size:11px;color:var(--muted);flex:none;line-height:1.3}
 .bib-empty{color:var(--muted);padding:18px 0}
 .bib-copy-status:empty{display:none}
-@media(max-width:560px){.bib-filters{grid-template-columns:1fr;gap:6px}.bib-head{align-items:flex-start}.bib-download{padding:7px 9px;font-size:11px}.bib-head p{font-size:11px}.bib-entry{padding:10px}.bib-reference{font-size:13px}.bib-note{font-size:10px}.bib-footer .button{padding:7px 10px;font-size:12px}}
-@media(max-height:550px){.bibliography{gap:5px}.bib-head h1{font-size:25px;margin:0}.bib-head p,.bib-note{display:none}.bib-filters label{gap:2px;font-size:10px}.bib-filters input,.bib-filters select{padding:5px;font-size:12px}.bib-entry{padding:7px;gap:3px}.bib-reference{font-size:12px;line-height:1.3}.bib-entry-note{font-size:10px;line-height:1.2}.bib-url{max-width:90%}.bib-footer .button{min-height:28px;padding:5px 9px;font-size:12px}}
-@media(max-height:410px) and (orientation:landscape){.bib-list .bib-entry-note{display:none}.bib-entry{padding:5px}.bib-filters{grid-template-columns:1fr 1.5fr}.bib-reference{font-size:11px}}
+@media(max-width:560px){.bib-filters{grid-template-columns:1fr;gap:6px}.bib-head{align-items:flex-start}.bib-download{padding:7px 9px;font-size:11px}.bib-head p{font-size:11px}.bib-entry{padding:10px}.bib-reference{font-size:13px}.bib-note{font-size:10px}}
+@media(max-height:550px){.bibliography{gap:5px}.bib-head h1{font-size:25px;margin:0}.bib-head p,.bib-note{display:none}.bib-filters label{gap:2px;font-size:10px}.bib-filters input,.bib-filters select{padding:5px;font-size:12px}.bib-entry{padding:7px;gap:3px}.bib-reference{font-size:12px;line-height:1.3}.bib-entry-note{font-size:10px;line-height:1.2}}
+@media(max-height:410px) and (orientation:landscape){.bib-entry{padding:5px}.bib-filters{grid-template-columns:1fr 1.5fr}.bib-reference{font-size:11px}}
 
-/* Acesso único à bibliografia, sempre visível na ficha técnica. */
-.tech-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:9px}
-.tech-footer .tech-copyright{border-top:0;padding-top:0;align-items:flex-start;text-align:left;min-width:0}
-.tech-bibliography{flex:none;white-space:nowrap;padding:9px 16px;font-size:13px;min-height:36px}
-@media(max-width:410px){.tech-footer{gap:6px;padding-top:6px}.tech-bibliography{padding:7px 10px;font-size:12px;min-height:34px}}
-@media(max-height:540px){.tech-footer{padding-top:4px;gap:6px}.tech-bibliography{min-height:30px;padding:5px 11px;font-size:12px}}
+/* Cinco controles na ficha técnica. Duas linhas apenas em telas estreitas. */
+@media(max-width:410px){
+ .tech-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .tech-tabs>.tech-tab{grid-column:span 2}
+ .tech-tabs>.tech-tab:nth-last-child(-n+2){grid-column:span 3}
+}

@@ -834,7 +834,7 @@ const bibliographyEntries = [
     "groups": [
       "credits"
     ],
-    "ref": "MAGPE STACK. Jaraguá MEMO. Jogo educativo da memória. Versão 0.1.22. 2026.",
+    "ref": "MAGPE STACK. Jaraguá MEMO. Jogo educativo da memória. Versão 0.1.23. 2027.",
     "url": "https://magpe-stack.github.io/Jaragua-MEMO/",
     "access": "",
     "notes": [
@@ -842,10 +842,10 @@ const bibliographyEntries = [
     ],
     "pending": true,
     "subjects": [],
-    "citation": "MAGPE STACK. Jaraguá MEMO. Jogo educativo da memória. Versão 0.1.22. 2026. Disponível em: https://magpe-stack.github.io/Jaragua-MEMO/.",
+    "citation": "MAGPE STACK. Jaraguá MEMO. Jogo educativo da memória. Versão 0.1.23. 2027. Disponível em: https://magpe-stack.github.io/Jaragua-MEMO/.",
     "lead": "MAGPE STACK. ",
     "title": "Jaraguá MEMO",
-    "tail": ". Jogo educativo da memória. Versão 0.1.22. 2026."
+    "tail": ". Jogo educativo da memória. Versão 0.1.23. 2027."
   },
   {
     "groups": [
