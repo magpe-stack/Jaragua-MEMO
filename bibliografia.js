@@ -93,6 +93,23 @@ const bibliographyEntries = [
   },
   {
     "groups": [
+      "5"
+    ],
+    "ref": "AMERICAN SOCIETY OF MAMMALOGISTS. Mammal Diversity Database. Sciurus brasiliensis: Brazilian squirrel.",
+    "url": "https://www.mammaldiversity.org/taxon/1006709/",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Caxinguelê"
+    ],
+    "citation": "AMERICAN SOCIETY OF MAMMALOGISTS. Mammal Diversity Database. Sciurus brasiliensis: Brazilian squirrel. Disponível em: https://www.mammaldiversity.org/taxon/1006709/. Acesso em: 1 jan. 2027.",
+    "lead": "AMERICAN SOCIETY OF MAMMALOGISTS. Mammal Diversity Database. ",
+    "title": "Sciurus brasiliensis: Brazilian squirrel",
+    "tail": "."
+  },
+  {
+    "groups": [
       "4"
     ],
     "ref": "ANPUH. Anais do encontro regional de 2018, p. 6.",
@@ -229,7 +246,7 @@ const bibliographyEntries = [
     "url": "https://pixabay.com/sound-effects/people-youpi-87023/",
     "access": "31 dez. 2026",
     "notes": [
-      "Publicado no Pixabay pela conta freesound_community. Arquivo fornecido pelo editor; efeito de acerto nas quatro fases desde a versão 0.1.21, com ajustes de silêncio, equalização e nível."
+      "Publicado no Pixabay pela conta freesound_community. Arquivo fornecido pelo editor; efeito de acerto em todas as fases desde a versão 0.1.21, com ajustes de silêncio, equalização e nível."
     ],
     "pending": false,
     "subjects": [
@@ -259,57 +276,6 @@ const bibliographyEntries = [
     "lead": "CADERNOS BRASILEIROS DE ARQUITETURA. ",
     "title": "[Projeto arquitetônico e paisagístico do Parque Estadual do Jaraguá]",
     "tail": ". 1986."
-  },
-  {
-    "groups": [
-      "research"
-    ],
-    "ref": "CÂMARA MUNICIPAL DE SÃO PAULO. [Emenda ao Projeto de Lei n. 536/2018].",
-    "url": "https://www.saopaulo.sp.leg.br/iah/fulltext/emenda/EPL0536-2018-1262A6532.pdf",
-    "access": "",
-    "notes": [],
-    "pending": true,
-    "subjects": [
-      "Pedro Guilherme Vivan"
-    ],
-    "citation": "CÂMARA MUNICIPAL DE SÃO PAULO. [Emenda ao Projeto de Lei n. 536/2018]. Disponível em: https://www.saopaulo.sp.leg.br/iah/fulltext/emenda/EPL0536-2018-1262A6532.pdf.",
-    "lead": "CÂMARA MUNICIPAL DE SÃO PAULO. ",
-    "title": "[Emenda ao Projeto de Lei n",
-    "tail": ". 536/2018]."
-  },
-  {
-    "groups": [
-      "3"
-    ],
-    "ref": "CÂMARA MUNICIPAL DE SÃO PAULO. Manhã de Sol em São Paulo, 1925.",
-    "url": "https://www.saopaulo.sp.leg.br/memoria/especial/manha-de-sol-em-sao-paulo-1925/",
-    "access": "31 dez. 2026",
-    "notes": [],
-    "pending": false,
-    "subjects": [
-      "Henrique Manzo (1896–1982)"
-    ],
-    "citation": "CÂMARA MUNICIPAL DE SÃO PAULO. Manhã de Sol em São Paulo, 1925. Disponível em: https://www.saopaulo.sp.leg.br/memoria/especial/manha-de-sol-em-sao-paulo-1925/. Acesso em: 31 dez. 2026.",
-    "lead": "CÂMARA MUNICIPAL DE SÃO PAULO. ",
-    "title": "Manhã de Sol em São Paulo, 1925",
-    "tail": "."
-  },
-  {
-    "groups": [
-      "research"
-    ],
-    "ref": "CÂMARA MUNICIPAL DE SÃO PAULO. Revista Apartes, ago. 2014, p. 26–33.",
-    "url": "https://www.saopaulo.sp.leg.br/apartes-anteriores/wp-content/uploads/sites/9/2017/03/revista_APARTES_AGO14_26a33.pdf",
-    "access": "31 dez. 2026",
-    "notes": [
-      "mineração de Manuel Preto"
-    ],
-    "pending": false,
-    "subjects": [],
-    "citation": "CÂMARA MUNICIPAL DE SÃO PAULO. Revista Apartes, ago. 2014, p. 26–33. Disponível em: https://www.saopaulo.sp.leg.br/apartes-anteriores/wp-content/uploads/sites/9/2017/03/revista_APARTES_AGO14_26a33.pdf. Acesso em: 31 dez. 2026.",
-    "lead": "CÂMARA MUNICIPAL DE SÃO PAULO. ",
-    "title": "Revista Apartes, ago",
-    "tail": ". 2014, p. 26–33."
   },
   {
     "groups": [
@@ -382,6 +348,57 @@ const bibliographyEntries = [
   },
   {
     "groups": [
+      "research"
+    ],
+    "ref": "CÂMARA MUNICIPAL DE SÃO PAULO. [Emenda ao Projeto de Lei n. 536/2018].",
+    "url": "https://www.saopaulo.sp.leg.br/iah/fulltext/emenda/EPL0536-2018-1262A6532.pdf",
+    "access": "",
+    "notes": [],
+    "pending": true,
+    "subjects": [
+      "Pedro Guilherme Vivan"
+    ],
+    "citation": "CÂMARA MUNICIPAL DE SÃO PAULO. [Emenda ao Projeto de Lei n. 536/2018]. Disponível em: https://www.saopaulo.sp.leg.br/iah/fulltext/emenda/EPL0536-2018-1262A6532.pdf.",
+    "lead": "CÂMARA MUNICIPAL DE SÃO PAULO. ",
+    "title": "[Emenda ao Projeto de Lei n",
+    "tail": ". 536/2018]."
+  },
+  {
+    "groups": [
+      "3"
+    ],
+    "ref": "CÂMARA MUNICIPAL DE SÃO PAULO. Manhã de Sol em São Paulo, 1925.",
+    "url": "https://www.saopaulo.sp.leg.br/memoria/especial/manha-de-sol-em-sao-paulo-1925/",
+    "access": "31 dez. 2026",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Henrique Manzo (1896–1982)"
+    ],
+    "citation": "CÂMARA MUNICIPAL DE SÃO PAULO. Manhã de Sol em São Paulo, 1925. Disponível em: https://www.saopaulo.sp.leg.br/memoria/especial/manha-de-sol-em-sao-paulo-1925/. Acesso em: 31 dez. 2026.",
+    "lead": "CÂMARA MUNICIPAL DE SÃO PAULO. ",
+    "title": "Manhã de Sol em São Paulo, 1925",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "research"
+    ],
+    "ref": "CÂMARA MUNICIPAL DE SÃO PAULO. Revista Apartes, ago. 2014, p. 26–33.",
+    "url": "https://www.saopaulo.sp.leg.br/apartes-anteriores/wp-content/uploads/sites/9/2017/03/revista_APARTES_AGO14_26a33.pdf",
+    "access": "31 dez. 2026",
+    "notes": [
+      "mineração de Manuel Preto"
+    ],
+    "pending": false,
+    "subjects": [],
+    "citation": "CÂMARA MUNICIPAL DE SÃO PAULO. Revista Apartes, ago. 2014, p. 26–33. Disponível em: https://www.saopaulo.sp.leg.br/apartes-anteriores/wp-content/uploads/sites/9/2017/03/revista_APARTES_AGO14_26a33.pdf. Acesso em: 31 dez. 2026.",
+    "lead": "CÂMARA MUNICIPAL DE SÃO PAULO. ",
+    "title": "Revista Apartes, ago",
+    "tail": ". 2014, p. 26–33."
+  },
+  {
+    "groups": [
       "2"
     ],
     "ref": "DADOS CRIMES SÃO PAULO. 74º DP Jaraguá (SP): crimes e endereço da delegacia.",
@@ -443,7 +460,7 @@ const bibliographyEntries = [
     "url": "https://pixabay.com/sound-effects/musical-suspense-cinematic-violin-underscore-537498/",
     "access": "31 dez. 2026",
     "notes": [
-      "Sinalizado como gerado por IA na página de origem. Arquivo fornecido pelo editor; trilha das quatro fases desde a versão 0.1.21, adaptada em nível, equalização e fades. Antes disso, serviu como referência de atmosfera."
+      "Sinalizado como gerado por IA na página de origem. Arquivo fornecido pelo editor; trilha de todas as fases desde a versão 0.1.21, adaptada em nível, equalização e fades. Antes disso, serviu como referência de atmosfera."
     ],
     "pending": false,
     "subjects": [
@@ -483,7 +500,7 @@ const bibliographyEntries = [
     "url": "https://pixabay.com/sound-effects/film-special-effects-bloop-2-186531/",
     "access": "31 dez. 2026",
     "notes": [
-      "Arquivo fornecido pelo editor: efeito de virada das quatro fases desde a versão 0.1.21. Adaptado por corte de silêncio, filtro, fade e ajuste de volume. Também serviu de referência às versões anteriores."
+      "Arquivo fornecido pelo editor: efeito de virada de todas as fases desde a versão 0.1.21. Adaptado por corte de silêncio, filtro, fade e ajuste de volume. Também serviu de referência às versões anteriores."
     ],
     "pending": false,
     "subjects": [
@@ -744,6 +761,91 @@ const bibliographyEntries = [
   },
   {
     "groups": [
+      "5"
+    ],
+    "ref": "INATURALIST. Fauna e flora do Parque Estadual do Jaraguá. [S. l.], [2019–].",
+    "url": "https://www.inaturalist.org/projects/fauna-e-flora-do-parque-estadual-do-jaragua?tab=observations&subtab=table",
+    "access": "",
+    "notes": [
+      "Projeto indicado pelo editor. A tabela de observações não pôde ser consultada diretamente em 1 jan. 2027; os registros individuais são informados pelo editor."
+    ],
+    "pending": true,
+    "subjects": [
+      "Pica-pau-de-cabeça-amarela",
+      "Martim-pescador-grande",
+      "Macaco-prego-preto",
+      "Sagui-de-tufos-brancos",
+      "Quati-de-cauda-anelada",
+      "Tucano-de-bico-verde",
+      "Preguiça-comum-sudestina",
+      "Carcará",
+      "Jacuguaçu",
+      "Caxinguelê",
+      "Cascavel-sul-americana",
+      "Tatu-galinha"
+    ],
+    "citation": "INATURALIST. Fauna e flora do Parque Estadual do Jaraguá. [S. l.], [2019–]. Disponível em: https://www.inaturalist.org/projects/fauna-e-flora-do-parque-estadual-do-jaragua?tab=observations&subtab=table.",
+    "lead": "INATURALIST. ",
+    "title": "Fauna e flora do Parque Estadual do Jaraguá",
+    "tail": ". [S. l.], [2019–]."
+  },
+  {
+    "groups": [
+      "5"
+    ],
+    "ref": "INATURALIST. Preguiça-comum-sudestina. Taxon 1275838.",
+    "url": "https://www.inaturalist.org/taxa/1275838",
+    "access": "",
+    "notes": [
+      "Página indicada pelo editor, não diretamente acessível nesta consulta; vínculo do identificador com Bradypus variegatus brasiliensis corroborado em Wikimedia Commons: https://commons.wikimedia.org/wiki/Category:Bradypus_variegatus_brasiliensis."
+    ],
+    "pending": true,
+    "subjects": [
+      "Preguiça-comum-sudestina"
+    ],
+    "citation": "INATURALIST. Preguiça-comum-sudestina. Taxon 1275838. Disponível em: https://www.inaturalist.org/taxa/1275838.",
+    "lead": "INATURALIST. ",
+    "title": "Preguiça-comum-sudestina",
+    "tail": ". Taxon 1275838."
+  },
+  {
+    "groups": [
+      "5"
+    ],
+    "ref": "INSTITUTO BUTANTAN. Cobra cascavel, a agitadora de chocalho das terras brasileiras.",
+    "url": "https://butantan.gov.br/bubutantan/cobra-cascavel-a-agitadora-de-chocalho-das-terras-brasileiras",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Cascavel-sul-americana"
+    ],
+    "citation": "INSTITUTO BUTANTAN. Cobra cascavel, a agitadora de chocalho das terras brasileiras. Disponível em: https://butantan.gov.br/bubutantan/cobra-cascavel-a-agitadora-de-chocalho-das-terras-brasileiras. Acesso em: 1 jan. 2027.",
+    "lead": "INSTITUTO BUTANTAN. ",
+    "title": "Cobra cascavel, a agitadora de chocalho das terras brasileiras",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "5"
+    ],
+    "ref": "INSTITUTO CHICO MENDES DE CONSERVAÇÃO DA BIODIVERSIDADE. Parque Nacional do Itatiaia. [Fichas educativas de mamíferos]. Ficha 15: Quati ou cuati.",
+    "url": "https://www.icmbio.gov.br/parnaitatiaia/images/stories/o-que-fazemos/2019/all_cards_1.pdf",
+    "access": "1 jan. 2027",
+    "notes": [
+      "Título editorial completo a confirmar."
+    ],
+    "pending": true,
+    "subjects": [
+      "Quati-de-cauda-anelada"
+    ],
+    "citation": "INSTITUTO CHICO MENDES DE CONSERVAÇÃO DA BIODIVERSIDADE. Parque Nacional do Itatiaia. [Fichas educativas de mamíferos]. Ficha 15: Quati ou cuati. Disponível em: https://www.icmbio.gov.br/parnaitatiaia/images/stories/o-que-fazemos/2019/all_cards_1.pdf. Acesso em: 1 jan. 2027.",
+    "lead": "INSTITUTO CHICO MENDES DE CONSERVAÇÃO DA BIODIVERSIDADE. Parque Nacional do Itatiaia. ",
+    "title": "[Fichas educativas de mamíferos]",
+    "tail": ". Ficha 15: Quati ou cuati."
+  },
+  {
+    "groups": [
       "4"
     ],
     "ref": "INTERNATIONAL PLANT NAMES INDEX. Cyclopogon torusus. Brade 6207, Jaraguá, 11 ago. 1912.",
@@ -866,6 +968,38 @@ const bibliographyEntries = [
   },
   {
     "groups": [
+      "5",
+      "credits"
+    ],
+    "ref": "MAGPE STACK. Jaraguá MEMO: ilustrações da fase 5. São Paulo, 2027. 12 imagens digitais.",
+    "url": "",
+    "access": "",
+    "notes": [
+      "Representações aproximadas geradas com IA a partir de referências fornecidas pelo editor; composições próprias, fundo claro e desfocado. Não são registros fotográficos do iNaturalist. Autoria, datas e licenças das fotografias individuais de referência a confirmar."
+    ],
+    "pending": true,
+    "subjects": [
+      "Fauna",
+      "Pica-pau-de-cabeça-amarela",
+      "Martim-pescador-grande",
+      "Macaco-prego-preto",
+      "Sagui-de-tufos-brancos",
+      "Quati-de-cauda-anelada",
+      "Tucano-de-bico-verde",
+      "Preguiça-comum-sudestina",
+      "Carcará",
+      "Jacuguaçu",
+      "Caxinguelê",
+      "Cascavel-sul-americana",
+      "Tatu-galinha"
+    ],
+    "lead": "MAGPE STACK. ",
+    "title": "Jaraguá MEMO: ilustrações da fase 5",
+    "tail": ". São Paulo, 2027. 12 imagens digitais.",
+    "citation": "MAGPE STACK. Jaraguá MEMO: ilustrações da fase 5. São Paulo, 2027. 12 imagens digitais."
+  },
+  {
+    "groups": [
       "credits"
     ],
     "ref": "MAGPE STACK. Jaraguá MEMO: ilustrações das fases 1 a 4. São Paulo, 2026. 48 imagens digitais.",
@@ -935,6 +1069,23 @@ const bibliographyEntries = [
     "lead": "MAWE, John. ",
     "title": "Travels in the interior of Brazil",
     "tail": ". 1812."
+  },
+  {
+    "groups": [
+      "5"
+    ],
+    "ref": "MOGI DAS CRUZES. Prefeitura. Prefeitura orienta população a não alimentar macacos e animais silvestres nos parques.",
+    "url": "https://www.mogidascruzes.sp.gov.br/noticia/prefeitura-orienta-populacao-a-nao-alimentar-macacos-e-animais-silvestres-nos-parques",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Sagui-de-tufos-brancos"
+    ],
+    "citation": "MOGI DAS CRUZES. Prefeitura. Prefeitura orienta população a não alimentar macacos e animais silvestres nos parques. Disponível em: https://www.mogidascruzes.sp.gov.br/noticia/prefeitura-orienta-populacao-a-nao-alimentar-macacos-e-animais-silvestres-nos-parques. Acesso em: 1 jan. 2027.",
+    "lead": "MOGI DAS CRUZES. Prefeitura. ",
+    "title": "Prefeitura orienta população a não alimentar macacos e animais silvestres nos parques",
+    "tail": "."
   },
   {
     "groups": [
@@ -1128,6 +1279,21 @@ const bibliographyEntries = [
     "lead": "PEDROSA, Marinaldo Gomes. ",
     "title": "Jaraguá Post",
     "tail": ". Website."
+  },
+  {
+    "groups": [
+      "5"
+    ],
+    "ref": "PEDROSA, Marinaldo Gomes. Lançado o projeto Fauna e Flora do Parque Estadual Jaraguá. Participe! iNaturalist, 6 out. 2019.",
+    "url": "https://www.inaturalist.org/posts/27976-lancado-o-projeto-fauna-e-flora-do-parque-estadual-jaragua-participe",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [],
+    "citation": "PEDROSA, Marinaldo Gomes. Lançado o projeto Fauna e Flora do Parque Estadual Jaraguá. Participe! iNaturalist, 6 out. 2019. Disponível em: https://www.inaturalist.org/posts/27976-lancado-o-projeto-fauna-e-flora-do-parque-estadual-jaragua-participe. Acesso em: 1 jan. 2027.",
+    "lead": "PEDROSA, Marinaldo Gomes. Lançado o projeto Fauna e Flora do Parque Estadual Jaraguá. Participe! ",
+    "title": "iNaturalist",
+    "tail": ", 6 out. 2019."
   },
   {
     "groups": [
@@ -1451,6 +1617,23 @@ const bibliographyEntries = [
   },
   {
     "groups": [
+      "5"
+    ],
+    "ref": "SANTOS, Bárbara Gambaré dos; CAVENAGHI, Airton José. O processo de concretização do imaginário e a visitação no Parque Estadual do Jaraguá (SP). Revista Brasileira de Ecoturismo, São Paulo, v. 7, n. 1, p. 119–137, fev./abr. 2014.",
+    "url": "https://periodicos.unifesp.br/index.php/ecoturismo/article/download/6343/4045",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Cascavel-sul-americana"
+    ],
+    "citation": "SANTOS, Bárbara Gambaré dos; CAVENAGHI, Airton José. O processo de concretização do imaginário e a visitação no Parque Estadual do Jaraguá (SP). Revista Brasileira de Ecoturismo, São Paulo, v. 7, n. 1, p. 119–137, fev./abr. 2014. Disponível em: https://periodicos.unifesp.br/index.php/ecoturismo/article/download/6343/4045. Acesso em: 1 jan. 2027.",
+    "lead": "SANTOS, Bárbara Gambaré dos; CAVENAGHI, Airton José. O processo de concretização do imaginário e a visitação no Parque Estadual do Jaraguá (SP). ",
+    "title": "Revista Brasileira de Ecoturismo",
+    "tail": ", São Paulo, v. 7, n. 1, p. 119–137, fev./abr. 2014."
+  },
+  {
+    "groups": [
       "1"
     ],
     "ref": "SANTUÁRIO SIÃO JARAGUÁ. Santuário: história.",
@@ -1462,6 +1645,130 @@ const bibliographyEntries = [
     "citation": "SANTUÁRIO SIÃO JARAGUÁ. Santuário: história. Disponível em: https://santuariosiaojaragua.websiteseguro.com/santuario. Acesso em: 31 dez. 2026.",
     "lead": "SANTUÁRIO SIÃO JARAGUÁ. ",
     "title": "Santuário: história",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "2"
+    ],
+    "ref": "SECRETARIA DA JUSTIÇA E CIDADANIA. Governo de São Paulo inaugura Espaço Prevenir no Jaraguá.",
+    "url": "https://www.justica.sp.gov.br/sec_justica/imprensa/noticias/governodesaopauloinauguraespacoprevenirnojaragua",
+    "access": "",
+    "notes": [],
+    "pending": true,
+    "subjects": [],
+    "citation": "SECRETARIA DA JUSTIÇA E CIDADANIA. Governo de São Paulo inaugura Espaço Prevenir no Jaraguá. Disponível em: https://www.justica.sp.gov.br/sec_justica/imprensa/noticias/governodesaopauloinauguraespacoprevenirnojaragua.",
+    "lead": "SECRETARIA DA JUSTIÇA E CIDADANIA. ",
+    "title": "Governo de São Paulo inaugura Espaço Prevenir no Jaraguá",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "4"
+    ],
+    "ref": "SENADO FEDERAL. História dos fundadores do Império do Brasil. v. 1, p. 158.",
+    "url": "https://www2.senado.leg.br/bdsf/bitstream/handle/id/609577/Historia_fundadores_imperio_Brasil_v.1.pdf",
+    "access": "31 dez. 2026",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "José Bonifácio de Andrada e Silva (1763–1838)",
+      "Martim Francisco Ribeiro de Andrada (1775–1844)"
+    ],
+    "citation": "SENADO FEDERAL. História dos fundadores do Império do Brasil. v. 1, p. 158. Disponível em: https://www2.senado.leg.br/bdsf/bitstream/handle/id/609577/Historia_fundadores_imperio_Brasil_v.1.pdf. Acesso em: 31 dez. 2026.",
+    "lead": "SENADO FEDERAL. ",
+    "title": "História dos fundadores do Império do Brasil",
+    "tail": ". v. 1, p. 158."
+  },
+  {
+    "groups": [
+      "3"
+    ],
+    "ref": "SILVA, Carlos Alex (autor a conferir). Germano Mathias — O Catedrático do Samba.",
+    "url": "https://www.linkedin.com/pulse/germano-mathias-o-catedr%C3%A1tico-do-samba-carlos-alex-silva",
+    "access": "31 dez. 2026",
+    "notes": [
+      "referência visual, autoria da fotografia a conferir"
+    ],
+    "pending": true,
+    "subjects": [],
+    "citation": "SILVA, Carlos Alex (autor a conferir). Germano Mathias — O Catedrático do Samba. Disponível em: https://www.linkedin.com/pulse/germano-mathias-o-catedr%C3%A1tico-do-samba-carlos-alex-silva. Acesso em: 31 dez. 2026.",
+    "lead": "SILVA, Carlos Alex (autor a conferir). ",
+    "title": "Germano Mathias — O Catedrático do Samba",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "4"
+    ],
+    "ref": "SILVA, Rosilene Rodrigues. Tese, UFPR, registro Brade & Tamandaré 6406, Jaraguá, 5 jun. 1913.",
+    "url": "https://acervodigital.ufpr.br/xmlui/bitstream/handle/1884/87543/D%20-%20D%20-%20ROSILENE%20RODRIGUES%20SILVA.pdf?isAllowed=y&sequence=1",
+    "access": "31 dez. 2026",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Alexander Curt Brade (1881–1971)"
+    ],
+    "citation": "SILVA, Rosilene Rodrigues. Tese, UFPR, registro Brade & Tamandaré 6406, Jaraguá, 5 jun. 1913. Disponível em: https://acervodigital.ufpr.br/xmlui/bitstream/handle/1884/87543/D%20-%20D%20-%20ROSILENE%20RODRIGUES%20SILVA.pdf?isAllowed=y&sequence=1. Acesso em: 31 dez. 2026.",
+    "lead": "SILVA, Rosilene Rodrigues. ",
+    "title": "Tese, UFPR, registro Brade & Tamandaré 6406, Jaraguá, 5 jun",
+    "tail": ". 1913."
+  },
+  {
+    "groups": [
+      "4"
+    ],
+    "ref": "SPIX, Johann Baptist von; MARTIUS, Carl Friedrich Philipp von. Travels in Brazil, in the years 1817–1820. v. 2.",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Travels_in_Brazil%2C_in_the_years_1817-1820_vol2.pdf",
+    "access": "31 dez. 2026",
+    "notes": [
+      "Registro relacionado: SPIX; MARTIUS. Travels in Brazil, in the years 1817–1820. v. 2"
+    ],
+    "pending": false,
+    "subjects": [
+      "Johann Baptist von Spix (1781–1826)",
+      "Carl Friedrich Philipp von Martius (1794–1868)"
+    ],
+    "citation": "SPIX, Johann Baptist von; MARTIUS, Carl Friedrich Philipp von. Travels in Brazil, in the years 1817–1820. v. 2. Disponível em: https://upload.wikimedia.org/wikipedia/commons/9/99/Travels_in_Brazil%2C_in_the_years_1817-1820_vol2.pdf. Acesso em: 31 dez. 2026.",
+    "lead": "SPIX, Johann Baptist von; MARTIUS, Carl Friedrich Philipp von. ",
+    "title": "Travels in Brazil, in the years 1817–1820",
+    "tail": ". v. 2."
+  },
+  {
+    "groups": [
+      "4"
+    ],
+    "ref": "STREAPCO, João Paulo França. Não há ponto final no morro das ambições! O bairro do Jaguaré como estudo de caso do processo de urbanização do município de São Paulo (1850–1935). 2022. Tese (Doutorado) – Universidade de São Paulo, São Paulo, 2022.",
+    "url": "https://teses.usp.br/teses/disponiveis/8/8137/tde-06102022-122141/publico/2022_JoaoPauloFrancaStreapco_VCorrig.pdf",
+    "access": "31 dez. 2026",
+    "notes": [
+      "Página 45 consultada no levantamento"
+    ],
+    "pending": false,
+    "subjects": [
+      "John Mawe (1764–1829)"
+    ],
+    "citation": "STREAPCO, João Paulo França. Não há ponto final no morro das ambições! O bairro do Jaguaré como estudo de caso do processo de urbanização do município de São Paulo (1850–1935). 2022. Tese (Doutorado) – Universidade de São Paulo, São Paulo, 2022. Disponível em: https://teses.usp.br/teses/disponiveis/8/8137/tde-06102022-122141/publico/2022_JoaoPauloFrancaStreapco_VCorrig.pdf. Acesso em: 31 dez. 2026.",
+    "lead": "STREAPCO, João Paulo França. ",
+    "title": "Não há ponto final no morro das ambições! O bairro do Jaguaré como estudo de caso do processo de urbanização do município de São Paulo (1850–1935)",
+    "tail": ". 2022. Tese (Doutorado) – Universidade de São Paulo, São Paulo, 2022."
+  },
+  {
+    "groups": [
+      "credits"
+    ],
+    "ref": "studiokolomna-clock-ticking-60-second-countdown-118231.mp3. [Arquivo sonoro fornecido pelo editor].",
+    "url": "",
+    "access": "",
+    "notes": [
+      "Referência de pulsação da fase 2. Autor, origem e licença não confirmados; gravações de referência não incorporadas às trilhas originais",
+      "Crédito histórico: material ou referência de versões anteriores; não incorporado à versão 0.1.21."
+    ],
+    "pending": true,
+    "subjects": [],
+    "citation": "studiokolomna-clock-ticking-60-second-countdown-118231.mp3. [Arquivo sonoro fornecido pelo editor].",
+    "lead": "studiokolomna-clock-ticking-60-second-countdown-118231.mp3. ",
+    "title": "[Arquivo sonoro fornecido pelo editor]",
     "tail": "."
   },
   {
@@ -1483,15 +1790,49 @@ const bibliographyEntries = [
   },
   {
     "groups": [
-      "1"
+      "5"
+    ],
+    "ref": "SÃO PAULO (Estado). Fundação Florestal. Guia dos primatas [das unidades de conservação estaduais]. São Paulo, 2020.",
+    "url": "https://smastr12.blob.core.windows.net/fundacaoflorestal/sites/243/2020/10/guia-dos-primatas-ff-setembro-2020.pdf",
+    "access": "1 jan. 2027",
+    "notes": [
+      "Título editorial completo a confirmar."
+    ],
+    "pending": true,
+    "subjects": [
+      "Macaco-prego-preto",
+      "Sagui-de-tufos-brancos"
+    ],
+    "citation": "SÃO PAULO (Estado). Fundação Florestal. Guia dos primatas [das unidades de conservação estaduais]. São Paulo, 2020. Disponível em: https://smastr12.blob.core.windows.net/fundacaoflorestal/sites/243/2020/10/guia-dos-primatas-ff-setembro-2020.pdf. Acesso em: 1 jan. 2027.",
+    "lead": "SÃO PAULO (Estado). Fundação Florestal. ",
+    "title": "Guia dos primatas",
+    "tail": " [das unidades de conservação estaduais]. São Paulo, 2020."
+  },
+  {
+    "groups": [
+      "1",
+      "5"
     ],
     "ref": "SÃO PAULO (Estado). Fundação Florestal. Plano de manejo do Parque Estadual do Jaraguá. Volume principal.",
     "url": "https://smastr16.blob.core.windows.net/fundacaoflorestal/2012/01/PE_%20JARAGUA/Volume_Principal_completo.pdf",
     "access": "31 dez. 2026",
-    "notes": [],
+    "notes": [
+      "Seção 4.2; populações originais de quatis e macacos-prego desapareceram; novas populações provêm de solturas. Identificação dos macacos em nível de espécie não confirmada."
+    ],
     "pending": false,
     "subjects": [
-      "Pico, Parque Estadual e Casarão"
+      "Pico, Parque Estadual e Casarão",
+      "Pica-pau-de-cabeça-amarela",
+      "Martim-pescador-grande",
+      "Macaco-prego-preto",
+      "Sagui-de-tufos-brancos",
+      "Quati-de-cauda-anelada",
+      "Tucano-de-bico-verde",
+      "Preguiça-comum-sudestina",
+      "Carcará",
+      "Jacuguaçu",
+      "Caxinguelê",
+      "Tatu-galinha"
     ],
     "citation": "SÃO PAULO (Estado). Fundação Florestal. Plano de manejo do Parque Estadual do Jaraguá. Volume principal. Disponível em: https://smastr16.blob.core.windows.net/fundacaoflorestal/2012/01/PE_%20JARAGUA/Volume_Principal_completo.pdf. Acesso em: 31 dez. 2026.",
     "lead": "SÃO PAULO (Estado). ",
@@ -1567,6 +1908,23 @@ const bibliographyEntries = [
     "lead": "SÃO PAULO (Estado). ",
     "title": "Secretaria da Segurança Pública",
     "tail": ". [Dados estatísticos de ocorrências por distrito policial]."
+  },
+  {
+    "groups": [
+      "5"
+    ],
+    "ref": "SÃO PAULO (Estado). Secretaria de Meio Ambiente, Infraestrutura e Logística. Pró-Primatas Paulistas.",
+    "url": "https://semil.sp.gov.br/sma/proprimatas/",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Sagui-de-tufos-brancos"
+    ],
+    "citation": "SÃO PAULO (Estado). Secretaria de Meio Ambiente, Infraestrutura e Logística. Pró-Primatas Paulistas. Disponível em: https://semil.sp.gov.br/sma/proprimatas/. Acesso em: 1 jan. 2027.",
+    "lead": "SÃO PAULO (Estado). Secretaria de Meio Ambiente, Infraestrutura e Logística. ",
+    "title": "Pró-Primatas Paulistas",
+    "tail": "."
   },
   {
     "groups": [
@@ -1749,6 +2107,125 @@ const bibliographyEntries = [
   },
   {
     "groups": [
+      "5"
+    ],
+    "ref": "SÃO PAULO (Município). Secretaria Municipal do Verde e do Meio Ambiente. Caracará.",
+    "url": "https://prefeitura.sp.gov.br/web/meio_ambiente/w/servicos/fauna/especies_da_cidade/13235",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Carcará"
+    ],
+    "citation": "SÃO PAULO (Município). Secretaria Municipal do Verde e do Meio Ambiente. Caracará. Disponível em: https://prefeitura.sp.gov.br/web/meio_ambiente/w/servicos/fauna/especies_da_cidade/13235. Acesso em: 1 jan. 2027.",
+    "lead": "SÃO PAULO (Município). Secretaria Municipal do Verde e do Meio Ambiente. ",
+    "title": "Caracará",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "5"
+    ],
+    "ref": "SÃO PAULO (Município). Secretaria Municipal do Verde e do Meio Ambiente. Caxinguelê.",
+    "url": "https://prefeitura.sp.gov.br/web/meio_ambiente/w/servicos/fauna/especies_da_cidade/8908",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Caxinguelê"
+    ],
+    "citation": "SÃO PAULO (Município). Secretaria Municipal do Verde e do Meio Ambiente. Caxinguelê. Disponível em: https://prefeitura.sp.gov.br/web/meio_ambiente/w/servicos/fauna/especies_da_cidade/8908. Acesso em: 1 jan. 2027.",
+    "lead": "SÃO PAULO (Município). Secretaria Municipal do Verde e do Meio Ambiente. ",
+    "title": "Caxinguelê",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "5"
+    ],
+    "ref": "SÃO PAULO (Município). Secretaria Municipal do Verde e do Meio Ambiente. Jacuguaçú (jacuaçu). 15 dez. 2009.",
+    "url": "https://prefeitura.sp.gov.br/web/meio_ambiente/w/servicos/fauna/especies_da_cidade/13263",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Jacuguaçu"
+    ],
+    "citation": "SÃO PAULO (Município). Secretaria Municipal do Verde e do Meio Ambiente. Jacuguaçú (jacuaçu). 15 dez. 2009. Disponível em: https://prefeitura.sp.gov.br/web/meio_ambiente/w/servicos/fauna/especies_da_cidade/13263. Acesso em: 1 jan. 2027.",
+    "lead": "SÃO PAULO (Município). Secretaria Municipal do Verde e do Meio Ambiente. ",
+    "title": "Jacuguaçú (jacuaçu)",
+    "tail": ". 15 dez. 2009."
+  },
+  {
+    "groups": [
+      "5"
+    ],
+    "ref": "SÃO PAULO (Município). Secretaria Municipal do Verde e do Meio Ambiente. Tatu-galinha.",
+    "url": "https://coleta.prefeitura.sp.gov.br/web/meio_ambiente/w/servicos/fauna/especies_da_cidade/8622",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Tatu-galinha"
+    ],
+    "citation": "SÃO PAULO (Município). Secretaria Municipal do Verde e do Meio Ambiente. Tatu-galinha. Disponível em: https://coleta.prefeitura.sp.gov.br/web/meio_ambiente/w/servicos/fauna/especies_da_cidade/8622. Acesso em: 1 jan. 2027.",
+    "lead": "SÃO PAULO (Município). Secretaria Municipal do Verde e do Meio Ambiente. ",
+    "title": "Tatu-galinha",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "5"
+    ],
+    "ref": "SÃO PAULO (Município). Secretaria Municipal do Verde e do Meio Ambiente. Tucano-de-bico-verde.",
+    "url": "https://www2.prefeitura.sp.gov.br/web/meio_ambiente/w/servicos/fauna/especies_da_cidade/11287",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Tucano-de-bico-verde"
+    ],
+    "citation": "SÃO PAULO (Município). Secretaria Municipal do Verde e do Meio Ambiente. Tucano-de-bico-verde. Disponível em: https://www2.prefeitura.sp.gov.br/web/meio_ambiente/w/servicos/fauna/especies_da_cidade/11287. Acesso em: 1 jan. 2027.",
+    "lead": "SÃO PAULO (Município). Secretaria Municipal do Verde e do Meio Ambiente. ",
+    "title": "Tucano-de-bico-verde",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "5"
+    ],
+    "ref": "SÃO PAULO (Município). Secretaria Municipal do Verde e do Meio Ambiente. Você conhece a preguiça-de-três-dedos?",
+    "url": "https://prefeitura.sp.gov.br/web/meio_ambiente/w/noticias/232171",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Preguiça-comum-sudestina"
+    ],
+    "citation": "SÃO PAULO (Município). Secretaria Municipal do Verde e do Meio Ambiente. Você conhece a preguiça-de-três-dedos? Disponível em: https://prefeitura.sp.gov.br/web/meio_ambiente/w/noticias/232171. Acesso em: 1 jan. 2027.",
+    "lead": "SÃO PAULO (Município). Secretaria Municipal do Verde e do Meio Ambiente. ",
+    "title": "Você conhece a preguiça-de-três-dedos?",
+    "tail": ""
+  },
+  {
+    "groups": [
+      "5"
+    ],
+    "ref": "SÃO PAULO (Município). Secretaria Municipal do Verde e do Meio Ambiente. Você conhece o Parque Pinheirinho d’Água? São Paulo, [2019].",
+    "url": "https://prefeitura.sp.gov.br/web/meio_ambiente/w/noticias/269428",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Caxinguelê"
+    ],
+    "citation": "SÃO PAULO (Município). Secretaria Municipal do Verde e do Meio Ambiente. Você conhece o Parque Pinheirinho d’Água? São Paulo, [2019]. Disponível em: https://prefeitura.sp.gov.br/web/meio_ambiente/w/noticias/269428. Acesso em: 1 jan. 2027.",
+    "lead": "SÃO PAULO (Município). Secretaria Municipal do Verde e do Meio Ambiente. ",
+    "title": "Você conhece o Parque Pinheirinho d’Água?",
+    "tail": " São Paulo, [2019]."
+  },
+  {
+    "groups": [
       "research"
     ],
     "ref": "SÃO PAULO BAIRROS. Jardim Vivan.",
@@ -1783,130 +2260,6 @@ const bibliographyEntries = [
     "citation": "SÃO PAULO BAIRROS. Praça Pedro Guilherme Vivan. Disponível em: https://saopaulobairros.com.br/ruas/praca-pedro-guilherme-vivan. Acesso em: 31 dez. 2026.",
     "lead": "SÃO PAULO BAIRROS. ",
     "title": "Praça Pedro Guilherme Vivan",
-    "tail": "."
-  },
-  {
-    "groups": [
-      "2"
-    ],
-    "ref": "SECRETARIA DA JUSTIÇA E CIDADANIA. Governo de São Paulo inaugura Espaço Prevenir no Jaraguá.",
-    "url": "https://www.justica.sp.gov.br/sec_justica/imprensa/noticias/governodesaopauloinauguraespacoprevenirnojaragua",
-    "access": "",
-    "notes": [],
-    "pending": true,
-    "subjects": [],
-    "citation": "SECRETARIA DA JUSTIÇA E CIDADANIA. Governo de São Paulo inaugura Espaço Prevenir no Jaraguá. Disponível em: https://www.justica.sp.gov.br/sec_justica/imprensa/noticias/governodesaopauloinauguraespacoprevenirnojaragua.",
-    "lead": "SECRETARIA DA JUSTIÇA E CIDADANIA. ",
-    "title": "Governo de São Paulo inaugura Espaço Prevenir no Jaraguá",
-    "tail": "."
-  },
-  {
-    "groups": [
-      "4"
-    ],
-    "ref": "SENADO FEDERAL. História dos fundadores do Império do Brasil. v. 1, p. 158.",
-    "url": "https://www2.senado.leg.br/bdsf/bitstream/handle/id/609577/Historia_fundadores_imperio_Brasil_v.1.pdf",
-    "access": "31 dez. 2026",
-    "notes": [],
-    "pending": false,
-    "subjects": [
-      "José Bonifácio de Andrada e Silva (1763–1838)",
-      "Martim Francisco Ribeiro de Andrada (1775–1844)"
-    ],
-    "citation": "SENADO FEDERAL. História dos fundadores do Império do Brasil. v. 1, p. 158. Disponível em: https://www2.senado.leg.br/bdsf/bitstream/handle/id/609577/Historia_fundadores_imperio_Brasil_v.1.pdf. Acesso em: 31 dez. 2026.",
-    "lead": "SENADO FEDERAL. ",
-    "title": "História dos fundadores do Império do Brasil",
-    "tail": ". v. 1, p. 158."
-  },
-  {
-    "groups": [
-      "3"
-    ],
-    "ref": "SILVA, Carlos Alex (autor a conferir). Germano Mathias — O Catedrático do Samba.",
-    "url": "https://www.linkedin.com/pulse/germano-mathias-o-catedr%C3%A1tico-do-samba-carlos-alex-silva",
-    "access": "31 dez. 2026",
-    "notes": [
-      "referência visual, autoria da fotografia a conferir"
-    ],
-    "pending": true,
-    "subjects": [],
-    "citation": "SILVA, Carlos Alex (autor a conferir). Germano Mathias — O Catedrático do Samba. Disponível em: https://www.linkedin.com/pulse/germano-mathias-o-catedr%C3%A1tico-do-samba-carlos-alex-silva. Acesso em: 31 dez. 2026.",
-    "lead": "SILVA, Carlos Alex (autor a conferir). ",
-    "title": "Germano Mathias — O Catedrático do Samba",
-    "tail": "."
-  },
-  {
-    "groups": [
-      "4"
-    ],
-    "ref": "SILVA, Rosilene Rodrigues. Tese, UFPR, registro Brade & Tamandaré 6406, Jaraguá, 5 jun. 1913.",
-    "url": "https://acervodigital.ufpr.br/xmlui/bitstream/handle/1884/87543/D%20-%20D%20-%20ROSILENE%20RODRIGUES%20SILVA.pdf?isAllowed=y&sequence=1",
-    "access": "31 dez. 2026",
-    "notes": [],
-    "pending": false,
-    "subjects": [
-      "Alexander Curt Brade (1881–1971)"
-    ],
-    "citation": "SILVA, Rosilene Rodrigues. Tese, UFPR, registro Brade & Tamandaré 6406, Jaraguá, 5 jun. 1913. Disponível em: https://acervodigital.ufpr.br/xmlui/bitstream/handle/1884/87543/D%20-%20D%20-%20ROSILENE%20RODRIGUES%20SILVA.pdf?isAllowed=y&sequence=1. Acesso em: 31 dez. 2026.",
-    "lead": "SILVA, Rosilene Rodrigues. ",
-    "title": "Tese, UFPR, registro Brade & Tamandaré 6406, Jaraguá, 5 jun",
-    "tail": ". 1913."
-  },
-  {
-    "groups": [
-      "4"
-    ],
-    "ref": "SPIX, Johann Baptist von; MARTIUS, Carl Friedrich Philipp von. Travels in Brazil, in the years 1817–1820. v. 2.",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Travels_in_Brazil%2C_in_the_years_1817-1820_vol2.pdf",
-    "access": "31 dez. 2026",
-    "notes": [
-      "Registro relacionado: SPIX; MARTIUS. Travels in Brazil, in the years 1817–1820. v. 2"
-    ],
-    "pending": false,
-    "subjects": [
-      "Johann Baptist von Spix (1781–1826)",
-      "Carl Friedrich Philipp von Martius (1794–1868)"
-    ],
-    "citation": "SPIX, Johann Baptist von; MARTIUS, Carl Friedrich Philipp von. Travels in Brazil, in the years 1817–1820. v. 2. Disponível em: https://upload.wikimedia.org/wikipedia/commons/9/99/Travels_in_Brazil%2C_in_the_years_1817-1820_vol2.pdf. Acesso em: 31 dez. 2026.",
-    "lead": "SPIX, Johann Baptist von; MARTIUS, Carl Friedrich Philipp von. ",
-    "title": "Travels in Brazil, in the years 1817–1820",
-    "tail": ". v. 2."
-  },
-  {
-    "groups": [
-      "4"
-    ],
-    "ref": "STREAPCO, João Paulo França. Não há ponto final no morro das ambições! O bairro do Jaguaré como estudo de caso do processo de urbanização do município de São Paulo (1850–1935). 2022. Tese (Doutorado) – Universidade de São Paulo, São Paulo, 2022.",
-    "url": "https://teses.usp.br/teses/disponiveis/8/8137/tde-06102022-122141/publico/2022_JoaoPauloFrancaStreapco_VCorrig.pdf",
-    "access": "31 dez. 2026",
-    "notes": [
-      "Página 45 consultada no levantamento"
-    ],
-    "pending": false,
-    "subjects": [
-      "John Mawe (1764–1829)"
-    ],
-    "citation": "STREAPCO, João Paulo França. Não há ponto final no morro das ambições! O bairro do Jaguaré como estudo de caso do processo de urbanização do município de São Paulo (1850–1935). 2022. Tese (Doutorado) – Universidade de São Paulo, São Paulo, 2022. Disponível em: https://teses.usp.br/teses/disponiveis/8/8137/tde-06102022-122141/publico/2022_JoaoPauloFrancaStreapco_VCorrig.pdf. Acesso em: 31 dez. 2026.",
-    "lead": "STREAPCO, João Paulo França. ",
-    "title": "Não há ponto final no morro das ambições! O bairro do Jaguaré como estudo de caso do processo de urbanização do município de São Paulo (1850–1935)",
-    "tail": ". 2022. Tese (Doutorado) – Universidade de São Paulo, São Paulo, 2022."
-  },
-  {
-    "groups": [
-      "credits"
-    ],
-    "ref": "studiokolomna-clock-ticking-60-second-countdown-118231.mp3. [Arquivo sonoro fornecido pelo editor].",
-    "url": "",
-    "access": "",
-    "notes": [
-      "Referência de pulsação da fase 2. Autor, origem e licença não confirmados; gravações de referência não incorporadas às trilhas originais",
-      "Crédito histórico: material ou referência de versões anteriores; não incorporado à versão 0.1.21."
-    ],
-    "pending": true,
-    "subjects": [],
-    "citation": "studiokolomna-clock-ticking-60-second-countdown-118231.mp3. [Arquivo sonoro fornecido pelo editor].",
-    "lead": "studiokolomna-clock-ticking-60-second-countdown-118231.mp3. ",
-    "title": "[Arquivo sonoro fornecido pelo editor]",
     "tail": "."
   },
   {
@@ -1977,6 +2330,23 @@ const bibliographyEntries = [
   },
   {
     "groups": [
+      "5"
+    ],
+    "ref": "UNIVERSIDADE ESTADUAL DO PARANÁ. Pica-pau-de-cabeça-amarela (Celeus flavescens). Coleção de Biodiversidade.",
+    "url": "https://biodiversidade.unespar.edu.br/colecoes/zoologica/aves/pica-pau-de-cabeca-amarela-celeus-flavescens",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Pica-pau-de-cabeça-amarela"
+    ],
+    "citation": "UNIVERSIDADE ESTADUAL DO PARANÁ. Pica-pau-de-cabeça-amarela (Celeus flavescens). Coleção de Biodiversidade. Disponível em: https://biodiversidade.unespar.edu.br/colecoes/zoologica/aves/pica-pau-de-cabeca-amarela-celeus-flavescens. Acesso em: 1 jan. 2027.",
+    "lead": "UNIVERSIDADE ESTADUAL DO PARANÁ. ",
+    "title": "Pica-pau-de-cabeça-amarela (Celeus flavescens)",
+    "tail": ". Coleção de Biodiversidade."
+  },
+  {
+    "groups": [
       "credits"
     ],
     "ref": "UNIVERSIDADE FEDERAL DE JATAÍ. Elaboração de referências – ABNT NBR 6023:2025. Sistema de Bibliotecas.",
@@ -1991,6 +2361,23 @@ const bibliographyEntries = [
     "lead": "UNIVERSIDADE FEDERAL DE JATAÍ. ",
     "title": "Elaboração de referências – ABNT NBR 6023:2025",
     "tail": ". Sistema de Bibliotecas."
+  },
+  {
+    "groups": [
+      "5"
+    ],
+    "ref": "UNIVERSIDADE FEDERAL DO CEARÁ. Secretaria de Meio Ambiente. Martim-pescador-grande. 11 nov. 2020.",
+    "url": "https://sma.ufc.br/pt/martim-pescador-grande/",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Martim-pescador-grande"
+    ],
+    "citation": "UNIVERSIDADE FEDERAL DO CEARÁ. Secretaria de Meio Ambiente. Martim-pescador-grande. 11 nov. 2020. Disponível em: https://sma.ufc.br/pt/martim-pescador-grande/. Acesso em: 1 jan. 2027.",
+    "lead": "UNIVERSIDADE FEDERAL DO CEARÁ. Secretaria de Meio Ambiente. ",
+    "title": "Martim-pescador-grande",
+    "tail": ". 11 nov. 2020."
   },
   {
     "groups": [
@@ -2046,5 +2433,22 @@ const bibliographyEntries = [
     "lead": "VILARINHO, Sueli. ",
     "title": "Muito obrigado pela sua dedicação, Padre Roberto Ostheimer",
     "tail": ". Schoenstatt.org, 28 mar. 2019."
+  },
+  {
+    "groups": [
+      "5"
+    ],
+    "ref": "WILSON, Don E.; REEDER, DeeAnn M. (ed.). Mammal species of the world: a taxonomic and geographic reference. 3. ed. Baltimore: Johns Hopkins University Press, 2005. Verbete Bradypus variegatus.",
+    "url": "https://www.departments.bucknell.edu/biology/resources/msw3/browse.asp?id=11800008&s=y",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Preguiça-comum-sudestina"
+    ],
+    "citation": "WILSON, Don E.; REEDER, DeeAnn M. (ed.). Mammal species of the world: a taxonomic and geographic reference. 3. ed. Baltimore: Johns Hopkins University Press, 2005. Verbete Bradypus variegatus. Disponível em: https://www.departments.bucknell.edu/biology/resources/msw3/browse.asp?id=11800008&s=y. Acesso em: 1 jan. 2027.",
+    "lead": "WILSON, Don E.; REEDER, DeeAnn M. (ed.). ",
+    "title": "Mammal species of the world: a taxonomic and geographic reference",
+    "tail": ". 3. ed. Baltimore: Johns Hopkins University Press, 2005. Verbete Bradypus variegatus."
   }
 ];

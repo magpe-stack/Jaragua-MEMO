@@ -1,6 +1,6 @@
 # Jaraguá MEMO — Bibliografia
 Referências reunidas desde o início do projeto, organizadas de acordo com os elementos disponíveis e orientações da ABNT NBR 6023:2025. Registros incompletos são sinalizados; não foram inventadas datas de acesso, créditos ou dados editoriais.
-115 registros únicos.
+136 registros únicos.
 
 ## Fase 1 — Lugares históricos
 
@@ -286,6 +286,65 @@ Metadados ou consulta a confirmar.
 
 VARELA, Alex Gonçalves; LOPES, Maria Margaret. **A viagem mineralógica pela Capitania de São Paulo realizada pelos naturalistas José Bonifácio de Andrada e Silva, e Martim Francisco Ribeiro de Andrada (1820)**. Cadernos de História, v. 7, n. 2, dez. 2012. Disponível em: https://periodicos.ufop.br/cadernosdehistoria/pt_BR/article/download/5484/4056/. Acesso em: 31 dez. 2026.
 
+## Fase 5 — Fauna
+
+AMERICAN SOCIETY OF MAMMALOGISTS. Mammal Diversity Database. **Sciurus brasiliensis: Brazilian squirrel**. Disponível em: https://www.mammaldiversity.org/taxon/1006709/. Acesso em: 1 jan. 2027.
+
+INATURALIST. **Fauna e flora do Parque Estadual do Jaraguá**. [S. l.], [2019–]. Disponível em: https://www.inaturalist.org/projects/fauna-e-flora-do-parque-estadual-do-jaragua?tab=observations&subtab=table.
+Nota: Projeto indicado pelo editor. A tabela de observações não pôde ser consultada diretamente em 1 jan. 2027; os registros individuais são informados pelo editor.
+Metadados ou consulta a confirmar.
+
+INATURALIST. **Preguiça-comum-sudestina**. Taxon 1275838. Disponível em: https://www.inaturalist.org/taxa/1275838.
+Nota: Página indicada pelo editor, não diretamente acessível nesta consulta; vínculo do identificador com Bradypus variegatus brasiliensis corroborado em Wikimedia Commons: https://commons.wikimedia.org/wiki/Category:Bradypus_variegatus_brasiliensis.
+Metadados ou consulta a confirmar.
+
+INSTITUTO BUTANTAN. **Cobra cascavel, a agitadora de chocalho das terras brasileiras**. Disponível em: https://butantan.gov.br/bubutantan/cobra-cascavel-a-agitadora-de-chocalho-das-terras-brasileiras. Acesso em: 1 jan. 2027.
+
+INSTITUTO CHICO MENDES DE CONSERVAÇÃO DA BIODIVERSIDADE. Parque Nacional do Itatiaia. **[Fichas educativas de mamíferos]**. Ficha 15: Quati ou cuati. Disponível em: https://www.icmbio.gov.br/parnaitatiaia/images/stories/o-que-fazemos/2019/all_cards_1.pdf. Acesso em: 1 jan. 2027.
+Nota: Título editorial completo a confirmar.
+Metadados ou consulta a confirmar.
+
+MAGPE STACK. **Jaraguá MEMO: ilustrações da fase 5**. São Paulo, 2027. 12 imagens digitais.
+Nota: Representações aproximadas geradas com IA a partir de referências fornecidas pelo editor; composições próprias, fundo claro e desfocado. Não são registros fotográficos do iNaturalist. Autoria, datas e licenças das fotografias individuais de referência a confirmar.
+Metadados ou consulta a confirmar.
+
+MOGI DAS CRUZES. Prefeitura. **Prefeitura orienta população a não alimentar macacos e animais silvestres nos parques**. Disponível em: https://www.mogidascruzes.sp.gov.br/noticia/prefeitura-orienta-populacao-a-nao-alimentar-macacos-e-animais-silvestres-nos-parques. Acesso em: 1 jan. 2027.
+
+PEDROSA, Marinaldo Gomes. Lançado o projeto Fauna e Flora do Parque Estadual Jaraguá. Participe! **iNaturalist**, 6 out. 2019. Disponível em: https://www.inaturalist.org/posts/27976-lancado-o-projeto-fauna-e-flora-do-parque-estadual-jaragua-participe. Acesso em: 1 jan. 2027.
+
+SANTOS, Bárbara Gambaré dos; CAVENAGHI, Airton José. O processo de concretização do imaginário e a visitação no Parque Estadual do Jaraguá (SP). **Revista Brasileira de Ecoturismo**, São Paulo, v. 7, n. 1, p. 119–137, fev./abr. 2014. Disponível em: https://periodicos.unifesp.br/index.php/ecoturismo/article/download/6343/4045. Acesso em: 1 jan. 2027.
+
+SÃO PAULO (Estado). Fundação Florestal. **Guia dos primatas** [das unidades de conservação estaduais]. São Paulo, 2020. Disponível em: https://smastr12.blob.core.windows.net/fundacaoflorestal/sites/243/2020/10/guia-dos-primatas-ff-setembro-2020.pdf. Acesso em: 1 jan. 2027.
+Nota: Título editorial completo a confirmar.
+Metadados ou consulta a confirmar.
+
+SÃO PAULO (Estado). **Fundação Florestal**. Plano de manejo do Parque Estadual do Jaraguá. Volume principal. Disponível em: https://smastr16.blob.core.windows.net/fundacaoflorestal/2012/01/PE_%20JARAGUA/Volume_Principal_completo.pdf. Acesso em: 31 dez. 2026.
+Nota: Seção 4.2; populações originais de quatis e macacos-prego desapareceram; novas populações provêm de solturas. Identificação dos macacos em nível de espécie não confirmada.
+
+SÃO PAULO (Estado). Secretaria de Meio Ambiente, Infraestrutura e Logística. **Pró-Primatas Paulistas**. Disponível em: https://semil.sp.gov.br/sma/proprimatas/. Acesso em: 1 jan. 2027.
+
+SÃO PAULO (Município). Secretaria Municipal do Verde e do Meio Ambiente. **Caracará**. Disponível em: https://prefeitura.sp.gov.br/web/meio_ambiente/w/servicos/fauna/especies_da_cidade/13235. Acesso em: 1 jan. 2027.
+
+SÃO PAULO (Município). Secretaria Municipal do Verde e do Meio Ambiente. **Caxinguelê**. Disponível em: https://prefeitura.sp.gov.br/web/meio_ambiente/w/servicos/fauna/especies_da_cidade/8908. Acesso em: 1 jan. 2027.
+
+SÃO PAULO (Município). Secretaria Municipal do Verde e do Meio Ambiente. **Jacuguaçú (jacuaçu)**. 15 dez. 2009. Disponível em: https://prefeitura.sp.gov.br/web/meio_ambiente/w/servicos/fauna/especies_da_cidade/13263. Acesso em: 1 jan. 2027.
+
+SÃO PAULO (Município). Secretaria Municipal do Verde e do Meio Ambiente. **Tatu-galinha**. Disponível em: https://coleta.prefeitura.sp.gov.br/web/meio_ambiente/w/servicos/fauna/especies_da_cidade/8622. Acesso em: 1 jan. 2027.
+
+SÃO PAULO (Município). Secretaria Municipal do Verde e do Meio Ambiente. **Tucano-de-bico-verde**. Disponível em: https://www2.prefeitura.sp.gov.br/web/meio_ambiente/w/servicos/fauna/especies_da_cidade/11287. Acesso em: 1 jan. 2027.
+
+SÃO PAULO (Município). Secretaria Municipal do Verde e do Meio Ambiente. **Você conhece a preguiça-de-três-dedos?** Disponível em: https://prefeitura.sp.gov.br/web/meio_ambiente/w/noticias/232171. Acesso em: 1 jan. 2027.
+
+SÃO PAULO (Município). Secretaria Municipal do Verde e do Meio Ambiente. **Você conhece o Parque Pinheirinho d’Água?** São Paulo, [2019]. Disponível em: https://prefeitura.sp.gov.br/web/meio_ambiente/w/noticias/269428. Acesso em: 1 jan. 2027.
+
+UNIVERSIDADE ESTADUAL DO PARANÁ. **Pica-pau-de-cabeça-amarela (Celeus flavescens)**. Coleção de Biodiversidade. Disponível em: https://biodiversidade.unespar.edu.br/colecoes/zoologica/aves/pica-pau-de-cabeca-amarela-celeus-flavescens. Acesso em: 1 jan. 2027.
+
+UNIVERSIDADE FEDERAL DO CEARÁ. Secretaria de Meio Ambiente. **Martim-pescador-grande**. 11 nov. 2020. Disponível em: https://sma.ufc.br/pt/martim-pescador-grande/. Acesso em: 1 jan. 2027.
+
+WILSON, Don E.; REEDER, DeeAnn M. (ed.). **Mammal species of the world: a taxonomic and geographic reference**. 3. ed. Baltimore: Johns Hopkins University Press, 2005. Verbete Bradypus variegatus. Disponível em: https://www.departments.bucknell.edu/biology/resources/msw3/browse.asp?id=11800008&s=y. Acesso em: 1 jan. 2027.
+
+[Fichas educativas, referências e notas editoriais da fase 5](referencias-fase-5.md).
+
 ## Pesquisas complementares
 
 [Documento sobre Pedro Guilherme Vivan]. **Scribd**. Disponível em: https://pt.scribd.com/document/839326461/1739208101-2qpf0Eka.
@@ -330,17 +389,17 @@ Nota: Oscar Blois, Henrique e Narciza Manzo, Cacica Jandira, Karai Poty, Padre R
 Metadados ou consulta a confirmar.
 
 BREIZHIZOU29 (Freesound). **youpi**. Pixabay, 16 ago. 2022. 1 arquivo sonoro (MP3). Disponível em: https://pixabay.com/sound-effects/people-youpi-87023/. Acesso em: 31 dez. 2026.
-Nota: Publicado no Pixabay pela conta freesound_community. Arquivo fornecido pelo editor; efeito de acerto nas quatro fases desde a versão 0.1.21, com ajustes de silêncio, equalização e nível.
+Nota: Publicado no Pixabay pela conta freesound_community. Arquivo fornecido pelo editor; efeito de acerto em todas as fases desde a versão 0.1.21, com ajustes de silêncio, equalização e nível.
 
 chisper-message-pop-638350.mp3. **[Arquivo sonoro fornecido pelo editor]**.
 Nota: Efeito de virada das fases 2 e 4. Autor, origem e licença não confirmados; gravações de referência não incorporadas às trilhas originais; Crédito histórico: material ou referência de versões anteriores; não incorporado à versão 0.1.21.
 Metadados ou consulta a confirmar.
 
 FARRAN_EZ. **Suspense Cinematic Violin Underscore**. Pixabay, 5 jun. 2026. 1 arquivo sonoro (MP3). Disponível em: https://pixabay.com/sound-effects/musical-suspense-cinematic-violin-underscore-537498/. Acesso em: 31 dez. 2026.
-Nota: Sinalizado como gerado por IA na página de origem. Arquivo fornecido pelo editor; trilha das quatro fases desde a versão 0.1.21, adaptada em nível, equalização e fades. Antes disso, serviu como referência de atmosfera.
+Nota: Sinalizado como gerado por IA na página de origem. Arquivo fornecido pelo editor; trilha de todas as fases desde a versão 0.1.21, adaptada em nível, equalização e fades. Antes disso, serviu como referência de atmosfera.
 
 FLORAPHONIC. **Bloop 2**. Pixabay, 17 jan. 2024. 1 arquivo sonoro (MP3). Disponível em: https://pixabay.com/sound-effects/film-special-effects-bloop-2-186531/. Acesso em: 31 dez. 2026.
-Nota: Arquivo fornecido pelo editor: efeito de virada das quatro fases desde a versão 0.1.21. Adaptado por corte de silêncio, filtro, fade e ajuste de volume. Também serviu de referência às versões anteriores.
+Nota: Arquivo fornecido pelo editor: efeito de virada de todas as fases desde a versão 0.1.21. Adaptado por corte de silêncio, filtro, fade e ajuste de volume. Também serviu de referência às versões anteriores.
 
 GOOGLE. **Google Maps: Street View**. [Capturas da Estrada das Taipas, Rua Paulo Arentino e outros locais do Jaraguá]. 2022–2024.
 Nota: Capturas fornecidas pelo editor; não incorporadas diretamente ao jogo. Datas e URLs individuais não plenamente registradas.

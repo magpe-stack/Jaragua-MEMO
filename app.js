@@ -228,11 +228,111 @@ const travelers=[
   "kind": "Retrato aproximado por IA"
  }
 ];
+// Fase 5: fauna observada nas imediações do Parque Estadual do Jaraguá.
+const fauna=[
+ {
+  "id": 0,
+  "name": "Pica-pau-de-cabeça-amarela",
+  "scientific": "Celeus flavescens",
+  "description": "Registrado nas áreas florestadas do Parque Estadual do Jaraguá, também é conhecido como pica-pau-velho. Destaca-se pela cabeça amarela e alimenta-se principalmente de formigas, cupins e larvas. Escava troncos para construir ninhos e procurar alimentos, contribuindo para o equilíbrio ecológico da floresta.",
+  "img": "assets/fase5/01.webp",
+  "kind": "Ilustração aproximada por IA"
+ },
+ {
+  "id": 1,
+  "name": "Martim-pescador-grande",
+  "scientific": "Megaceryle torquata",
+  "description": "Registrado nos açudes e brejos do Parque Estadual do Jaraguá, é o maior representante de sua família no Brasil. Possui bico comprido e plumagem azul-acinzentada. Costuma permanecer próximo à água, de onde observa e captura peixes por meio de mergulhos rápidos.",
+  "img": "assets/fase5/02.webp",
+  "kind": "Ilustração aproximada por IA"
+ },
+ {
+  "id": 2,
+  "name": "Macaco-prego-preto",
+  "scientific": "Sapajus nigritus",
+  "description": "Originalmente presente no Parque Estadual do Jaraguá, sua população local desapareceu por razões desconhecidas. Posteriormente, macacos-prego provenientes de outros locais foram introduzidos no parque. Estudos apontam possíveis cruzamentos entre diferentes espécies. Atualmente, os macacos-prego estão entre os primatas mais facilmente observados pelos visitantes.",
+  "img": "assets/fase5/03.webp",
+  "kind": "Ilustração aproximada por IA"
+ },
+ {
+  "id": 3,
+  "name": "Sagui-de-tufos-brancos",
+  "scientific": "Callithrix jacchus",
+  "description": "Originário do Nordeste brasileiro, foi introduzido no Parque Estadual do Jaraguá, onde é frequentemente observado. Alimenta-se de frutos, insetos e exsudatos vegetais. Apesar de sua popularidade entre visitantes, constitui uma espécie exótica na região, podendo competir com primatas nativos e provocar desequilíbrios ambientais.",
+  "img": "assets/fase5/04.webp",
+  "kind": "Ilustração aproximada por IA"
+ },
+ {
+  "id": 4,
+  "name": "Quati-de-cauda-anelada",
+  "scientific": "Nasua nasua",
+  "description": "Originalmente presente no Parque Estadual do Jaraguá, sua população local desapareceu por razões desconhecidas. Posteriormente, exemplares provenientes de outros locais foram introduzidos no parque. Caracteriza-se pelo focinho alongado e pela cauda anelada. Alimenta-se de frutos, insetos e pequenos animais, deslocando-se pelo solo e pelas árvores.",
+  "img": "assets/fase5/05.webp",
+  "kind": "Ilustração aproximada por IA"
+ },
+ {
+  "id": 5,
+  "name": "Tucano-de-bico-verde",
+  "scientific": "Ramphastos dicolorus",
+  "description": "Ave característica da Mata Atlântica, registrada nas áreas florestadas do Parque Estadual do Jaraguá. Possui bico esverdeado, peito amarelo-alaranjado e plumagem predominantemente escura. Alimenta-se de frutos e desempenha importante papel na dispersão de sementes, contribuindo para a regeneração das matas.",
+  "img": "assets/fase5/06.webp",
+  "kind": "Ilustração aproximada por IA"
+ },
+ {
+  "id": 6,
+  "name": "Preguiça-comum-sudestina",
+  "scientific": "Bradypus variegatus brasiliensis",
+  "description": "Representante das preguiças encontradas nas áreas florestadas do Parque Estadual do Jaraguá. Possui hábitos arborícolas, movimentos lentos e alimentação baseada principalmente em folhas e brotos. Passa grande parte da vida nas copas das árvores, dependendo da conservação da vegetação para sua sobrevivência.",
+  "img": "assets/fase5/07.webp",
+  "kind": "Ilustração aproximada por IA"
+ },
+ {
+  "id": 7,
+  "name": "Carcará",
+  "scientific": "Caracara plancus",
+  "description": "Ave de rapina registrada no Parque Estadual do Jaraguá, especialmente associada a ambientes abertos. Possui grande capacidade de adaptação e alimentação diversificada, incluindo insetos, pequenos vertebrados e carcaças. Contribui para o equilíbrio ambiental e para a remoção de matéria orgânica em decomposição.",
+  "img": "assets/fase5/08.webp",
+  "kind": "Ilustração aproximada por IA"
+ },
+ {
+  "id": 8,
+  "name": "Jacuguaçu",
+  "scientific": "Penelope obscura",
+  "description": "Ave de grande porte registrada nas matas do Parque Estadual do Jaraguá. Caracteriza-se pela plumagem escura e pela região avermelhada da garganta. Alimenta-se de frutos, sementes, folhas e pequenos invertebrados. É um importante representante da avifauna florestal e contribui para a dispersão de sementes.",
+  "img": "assets/fase5/09.webp",
+  "kind": "Ilustração aproximada por IA"
+ },
+ {
+  "id": 9,
+  "name": "Caxinguelê",
+  "scientific": "Sciurus brasiliensis",
+  "description": "Também conhecido como serelepe, é um pequeno esquilo registrado no Parque Estadual do Jaraguá e no Parque Pinheirinho d’Água, no distrito. Ágil entre os galhos, possui cauda volumosa e alimenta-se principalmente de frutos e sementes. Integra a biodiversidade dos remanescentes florestais da região.",
+  "img": "assets/fase5/10.webp",
+  "kind": "Ilustração aproximada por IA"
+ },
+ {
+  "id": 10,
+  "name": "Cascavel-sul-americana",
+  "scientific": "Crotalus durissus",
+  "description": "Serpente peçonhenta mencionada em publicações sobre a fauna do Parque Estadual do Jaraguá. Reconhecida pelo chocalho na extremidade da cauda, prefere ambientes abertos e alimenta-se principalmente de pequenos roedores, contribuindo para o controle natural de suas populações.",
+  "img": "assets/fase5/11.webp",
+  "kind": "Ilustração aproximada por IA"
+ },
+ {
+  "id": 11,
+  "name": "Tatu-galinha",
+  "scientific": "Dasypus novemcinctus",
+  "description": "Mamífero cuja presença nas áreas florestadas do Parque Estadual do Jaraguá foi identificada durante levantamentos do plano de manejo. Possui carapaça protetora e hábito de escavar tocas. Alimenta-se de pequenos invertebrados, frutos e outros organismos, contribuindo para a movimentação e aeração do solo.",
+  "img": "assets/fase5/12.webp",
+  "kind": "Ilustração aproximada por IA"
+ }
+];
 const phases=[
  {id:1,title:'Lugares históricos',cards:historicalPlaces},
  {id:2,title:'Lugares contemporâneos',cards:contemporaryPlaces},
  {id:3,title:'Personagens históricos',cards:historicalPeople},
- {id:4,title:'Viajantes',cards:travelers}
+ {id:4,title:'Viajantes',cards:travelers},
+ {id:5,title:'Fauna',cards:fauna}
 ];
 const phaseKey=id=>'jaragua-memo-fase'+id+'-record-v1';
 const progressKey='jaragua-memo-progress-v1';
@@ -273,7 +373,7 @@ function ready(phase){return Array.isArray(phase.cards)&&phase.cards.length===12
 let currentPhase=phases[0],places=currentPhase.cards,view='start',archivePhase=null,archiveReturn='catalog',studyIndex=0,perPage=0,game=null,modalPause=false,catalogMode='archive',catalogReturn=null;
 const dialog=$('modal');
 let finalDiscoveryGame=null, modalInUse=false;
-// Áudio compartilhado pelas quatro fases. A preferência sobrevive a atualizações e reinícios.
+// Áudio compartilhado pelas cinco fases. A preferência sobrevive a atualizações e reinícios.
 const musicKey='jaragua-memo-music-v1';
 let musicEnabled=safeStore.get(musicKey)!==false;
 const phaseMusic=$('phase-music');
@@ -458,7 +558,7 @@ function openPhase(phase,mode){
  startGame();
 }
 // Bibliografia: referências independentes do desbloqueio das cartas.
-const bibGroups={'1':'Fase 1','2':'Fase 2','3':'Fase 3','4':'Fase 4',research:'Pesquisa complementar',credits:'Créditos e metodologia'};
+const bibGroups={'1':'Fase 1','2':'Fase 2','3':'Fase 3','4':'Fase 4','5':'Fase 5',research:'Pesquisa complementar',credits:'Créditos e metodologia'};
 let bibFilter='all',bibQuery='';
 const normalizeBib=text=>String(text).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
 function filteredBibliography(){
@@ -522,7 +622,7 @@ const GAME_URL='https://magpe-stack.github.io/Jaragua-MEMO/';
 const SHARE_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>';
 let sharedData=null;
 function cardShareData(place){
- const label=place.name+(place.years?' ('+place.years+')':'');
+ const label=place.name+((place.scientific||place.years)?' ('+(place.scientific||place.years)+')':'');
  return {title:label+' — Jaraguá MEMO',text:label+'\n'+place.description+'\nConheça o distrito jogando Jaraguá MEMO!',url:GAME_URL};
 }
 function resultShareData(){
@@ -585,7 +685,7 @@ function renderStudy(){
  $('study-cards').style.setProperty('--study-cols',perPage);
  $('study-phase').textContent='FASE '+archivePhase.id+' · '+archivePhase.title.toUpperCase();
  $('study-title').textContent='Acervo: '+archivePhase.title;
- $('study-subtitle').textContent='Revisite as histórias das doze cartas conquistadas.';
+ $('study-subtitle').textContent=archivePhase.id===5?'Fauna observada nas imediações do Parque Estadual do Jaraguá.':'Revisite as histórias das doze cartas conquistadas.';
  $('study-count').textContent=(studyIndex+1)+(perPage>1?'–'+Math.min(studyIndex+perPage,12):'')+' de 12';
  $('study-progress').style.width=((studyIndex+perPage)/12*100)+'%';
  $('study-cards').replaceChildren(...cards.slice(studyIndex,studyIndex+perPage).map(p=>{
@@ -593,9 +693,9 @@ function renderStudy(){
  const photo=document.createElement('div');photo.className='study-photo';const img=document.createElement('img');img.src=p.img;img.alt=p.name;photo.append(img);
  const copy=document.createElement('div');copy.className='study-copy';
  const h=document.createElement('h2');h.textContent=p.name;const heading=document.createElement('div');heading.className='study-heading';heading.append(h,makeShareButton(p));
- if(p.years){const dates=document.createElement('p');dates.className='person-years';dates.textContent=p.years;copy.append(heading,dates)}
+ if(p.years||p.scientific){const dates=document.createElement('p');dates.className=p.scientific?'person-years scientific-name':'person-years';dates.textContent=p.scientific||p.years;copy.append(heading,dates)}
  const desc=document.createElement('p');desc.textContent=p.description;
- const kind=document.createElement('p');kind.className='kind';kind.textContent=p.kind;if(!p.years)copy.append(heading);copy.append(desc,kind);article.append(photo,copy);return article;
+ const kind=document.createElement('p');kind.className='kind';kind.textContent=p.kind;if(!p.years&&!p.scientific)copy.append(heading);copy.append(desc,kind);article.append(photo,copy);return article;
  }));
  $('prev').textContent=studyIndex===0?'Voltar':'Anterior';$('prev').disabled=false;
  $('next').textContent=last?'Voltar':'Próximo';
@@ -646,7 +746,7 @@ function startGame(){
  saveActiveGame();renderGameBoard();show('play');startClock();requestAnimationFrame(fitBoard);
 }
 function renderGameBoard(){
- $('game-phase').textContent='FASE '+currentPhase.id;$('game-title').textContent=currentPhase.title;
+ $('game-phase').textContent='FASE '+currentPhase.id+(currentPhase.id===5?' · PARQUE ESTADUAL DO JARAGUÁ':'');$('game-title').textContent=currentPhase.title;
  const board=$('board');board.replaceChildren();
  game.deck.forEach((id,i)=>{
  const b=document.createElement('button');b.type='button';b.className='tile';b.setAttribute('aria-label','Carta '+(i+1)+' virada para baixo');
@@ -710,7 +810,7 @@ function renderDiscoveryCard(place){
  const card=document.createElement('div');card.className='discovery-card';
  const img=document.createElement('img');img.className='discovery-image';img.src=place.img;img.alt=place.name+' — '+place.kind;
  const copy=document.createElement('div');copy.className='discovery-copy';
- if(place.years){const dates=document.createElement('p');dates.className='person-years';dates.textContent=place.years;copy.append(dates)}
+ if(place.years||place.scientific){const dates=document.createElement('p');dates.className=place.scientific?'person-years scientific-name':'person-years';dates.textContent=place.scientific||place.years;copy.append(dates)}
  const desc=document.createElement('p');desc.textContent=place.description;
  const kind=document.createElement('p');kind.className='kind';kind.textContent=place.kind;
  copy.append(desc,kind);card.append(img,copy);$('modal-content').replaceChildren(card);
@@ -900,11 +1000,11 @@ const technicalSections=[
   {title:'Links oficiais',links:[['Aplicativo oficial',GAME_URL],['Código-fonte','https://github.com/magpe-stack/Jaragua-MEMO'],['README','https://github.com/magpe-stack/Jaragua-MEMO/blob/main/README.md']]}
  ]},
  {tab:'Conteúdo',blocks:[
-  {title:'Proposta educativa',text:'Jogo da memória sobre a história, a cultura e o patrimônio do distrito do Jaraguá, um dos 96 distritos de São Paulo. '+technicalReady.length+' fases disponíveis, com '+technicalPlaces+' fichas educativas e '+technicalPlaces*2+' cartas ao todo.'},
-  {title:'Ilustrações',text:'Representações artísticas aproximadas geradas com IA; não são fotografias ou documentos históricos autênticos. Retratos baseados em referências e reconstruções hipotéticas são distinguidos nas fichas e nas fontes.'},
+  {title:'Proposta educativa',text:'Jogo da memória sobre a história, a cultura, o patrimônio e a fauna do distrito do Jaraguá, um dos 96 distritos de São Paulo. '+technicalReady.length+' fases disponíveis, com '+technicalPlaces+' fichas educativas e '+technicalPlaces*2+' cartas ao todo.'},
+  {title:'Ilustrações',text:'Representações artísticas aproximadas geradas com IA; não são fotografias ou documentos históricos autênticos. Retratos e reconstruções hipotéticas são distinguidos nas fichas. A fauna reúne registros das imediações do Parque Estadual do Jaraguá; as imagens são ilustrações, não fotografias de campo.'},
  ]},
  {tab:'Áudio',blocks:[
-  {title:'Trilha sonora',lines:[['Fases 1 a 4','Suspense Cinematic Violin Underscore — Farran_ez']],text:'Gravação fornecida pelo editor, adaptada em volume, equalização e transições para reprodução em loop.'},
+  {title:'Trilha sonora',lines:[['Fases 1 a 5','Suspense Cinematic Violin Underscore — Farran_ez']],text:'Gravação fornecida pelo editor, adaptada em volume, equalização e transições para reprodução em loop.'},
   {title:'Efeitos sonoros',lines:[['Virada de carta','Bloop 2 — Floraphonic'],['Par encontrado','youpi — breizhizou29 (Freesound)']],text:'Gravações fornecidas pelo editor, adaptadas para o jogo. Trilha em volume inferior aos efeitos. Créditos e licença Pixabay na Bibliografia.',links:[['Licença dos áudios','https://pixabay.com/service/license-summary/']]},
   {title:'Licença e direitos',text:'Uso gratuito para jogar e instalar. Licença proprietária; não é uma licença de código aberto. Todos os direitos reservados, respeitados os direitos de terceiros e as exceções legais.',links:[['Licença de uso','LICENSE.txt']]}
  ]},
