@@ -67,7 +67,7 @@ test('archive of a completed phase can be consulted during another game without 
 test('legacy records still unlock completed archives; service worker version includes all existing illustrations',()=>{
  const h=harness({'jaragua-memo-fase1-record-v1':{points:1000,time:12345,moves:15}});assert.equal(h.evalJS('archiveUnlocked(phases[0])'),true);
  h.nodes.collection.click();assert.equal(h.nodes['phase-grid'].children[0].disabled,false);assert.equal(h.nodes['phase-grid'].children[1].disabled,true);
- const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.21'/);assert.match(sw,/length: 12/);
+ const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.22'/);assert.match(sw,/length: 12/);
  for(let i=1;i<=12;i++)assert.ok(fs.existsSync(path.join(root,'assets',String(i).padStart(2,'0')+'.webp')));
 });
 
@@ -375,13 +375,18 @@ test('technical About sheet uses live version, logo, editorial credit, website a
  const h=harness(),n=h.nodes;n.about.click();
  assert.equal(n.modal.open,true);assert.equal(n['modal-title'].textContent,'Sobre o Jaraguá MEMO');
  const body=n['modal-content'],sheet=body.querySelector('.technical-sheet');
- assert.ok(sheet);assert.match(sheet.textContent,/v0.1.21/);assert.match(sheet.textContent,/jornalista Marinaldo Gomes Pedrosa/);assert.match(sheet.textContent,/Magpe Stack/);assert.match(sheet.textContent,/Privacidade/);assert.match(sheet.textContent,/Licença e direitos/);
+ assert.ok(sheet);assert.match(sheet.textContent,/v0.1.22/);assert.match(sheet.textContent,/jornalista Marinaldo Gomes Pedrosa/);assert.match(sheet.textContent,/Magpe Stack/);assert.match(sheet.textContent,/Privacidade/);assert.match(sheet.textContent,/Licença e direitos/);
  assert.ok(sheet.descendants.some(node=>node.tagName==='img'&&node.src==='icons/icon-192.png'));
  const links=sheet.descendants.filter(node=>node.tagName==='a');
  assert.ok(links.some(a=>a.textContent==='Website Jaraguá Post'&&a.href==='https://jaraguapost.substack.com/'));
  assert.ok(links.some(a=>a.href==='https://github.com/magpe-stack/Jaragua-MEMO'));
  assert.ok(links.some(a=>a.href==='LICENSE.txt'));
  assert.ok(!links.some(a=>a.href==='https://jaraguasp.blogspot.com/'));
+ assert.doesNotMatch(sheet.textContent,/Pesquisa e referências|Conpresp • antiga pedreira|Memórias locais • 125 anos/);
+ assert.equal(n['bibliografia-menu'],undefined);
+ assert.equal(sheet.descendants.filter(el=>el.tagName==='button'&&el.textContent==='Bibliografia').length,1);
+ assert.ok(sheet.querySelector('.tech-bibliography'));
+ assert.ok(!links.some(a=>a.href==='#bibliografia'));
  const tabs=sheet.descendants.filter(el=>el.classList.contains('tech-tab')),panels=sheet.descendants.filter(el=>el.classList.contains('tech-panel'));
  assert.equal(tabs.length,4);assert.equal(panels.length,4);assert.equal(tabs[0].attributes['aria-pressed'],'true');
  tabs[3].click();assert.equal(tabs[3].attributes['aria-pressed'],'true');assert.equal(tabs[0].attributes['aria-pressed'],'false');assert.equal(panels[3].classList.contains('active'),true);assert.equal(panels[0].classList.contains('active'),false);
@@ -435,16 +440,16 @@ test('existing records unlock phase 3, progressive phase 4, and final result unl
 test('bibliography is accessible before completing any phase; source group filter, search, pagination and game resume work',()=>{
  const h=harness({[MODE]:'manual'}),n=h.nodes;
  assert.equal(n.bibliografia.hidden,true);
- n['bibliografia-menu'].click();assert.equal(h.evalJS('view'),'bibliografia');assert.equal(n.bibliografia.hidden,false);assert.equal(n.start.hidden,true);
+ n.about.click();n['modal-content'].querySelector('.tech-bibliography').click();assert.equal(h.evalJS('view'),'bibliografia');assert.equal(n.bibliografia.hidden,false);assert.equal(n.start.hidden,true);
  const count=h.evalJS('bibliographyEntries.length');assert.ok(count>=100);assert.match(n['bib-count'].textContent,new RegExp(String(count)));
  const first=n['bib-list'].textContent;n['bib-next'].click();assert.notEqual(n['bib-list'].textContent,first);n['bib-prev'].click();assert.equal(n['bib-list'].textContent,first);
  n['bib-filter'].value='4';n['bib-filter'].listeners.change[0]();assert.ok(h.evalJS('filteredBibliography().every(e=>e.groups.includes("4"))'));
  n['bib-search'].value='spix';n['bib-search'].listeners.input[0]();assert.ok(h.evalJS('filteredBibliography().length')>0);
  n['bib-search'].value='zzzz_not_found';n['bib-search'].listeners.input[0]();assert.match(n['bib-list'].textContent,/Nenhuma referência/);assert.equal(n['bib-prev'].disabled,true);assert.equal(n['bib-next'].disabled,true);
- n['play-menu'].click();h.match(0);h.tick(1000);const deck=JSON.stringify(h.evalJS('game.deck'));n['bibliografia-menu'].click();
+ n['play-menu'].click();h.match(0);h.tick(1000);const deck=JSON.stringify(h.evalJS('game.deck'));n.about.click();n['modal-content'].querySelector('.tech-bibliography').click();
  assert.equal(h.evalJS('game.started'),null);let time=h.evalJS('game.elapsed');h.tick(5000);assert.equal(h.evalJS('game.elapsed'),time);
  assert.equal(n['phase-music'].paused,true);n['play-menu'].click();assert.equal(h.evalJS('game.pairs'),1);assert.equal(JSON.stringify(h.evalJS('game.deck')),deck);assert.notEqual(h.evalJS('game.started'),null);
- n.about.click();const link=n['modal-content'].descendants.find(x=>x.tagName==='a'&&x.href==='#bibliografia');assert.ok(link);link.click();assert.equal(h.evalJS('view'),'bibliografia');
+ n.about.click();const button=n['modal-content'].querySelector('.tech-bibliography');assert.ok(button);button.click();assert.equal(h.evalJS('view'),'bibliografia');assert.equal(n.modal.open,false);
 });
 test('bibliography includes historical, institutional and creative source groups, credits and downloadable references',()=>{
  const h=harness();const data=JSON.parse(h.evalJS('JSON.stringify(bibliographyEntries)'));
@@ -452,6 +457,9 @@ test('bibliography includes historical, institutional and creative source groups
  assert.ok(data.some(e=>e.citation.includes('Karai Poty')||e.citation.includes('José Fernandes')));
  assert.ok(data.some(e=>e.citation.includes('ABNT NBR 6023:2025')));
  assert.ok(data.some(e=>e.pending));
+ assert.ok(data.length>=115);
+ assert.match(read('bibliografia.md'),new RegExp(data.length+' registros únicos'));
+ for(const url of ['conpresp-aprova-tombamento','decreto-20967-de-4-de-junho-de-1985','bairro-jaragua-completa-125-anos'])assert.ok(data.some(e=>e.url.includes(url)));
  for(const slug of ['bloop-2-186531','youpi-87023','violin-underscore-537498','license-summary'])assert.ok(data.some(e=>e.url.includes(slug)&&!e.pending));
  assert.ok(data.every(e=>e.citation.includes(e.ref)&&(!e.url||e.citation.includes('Disponível em: '))));
  assert.match(read('bibliografia.md'),/ABNT NBR 6023:2025/);

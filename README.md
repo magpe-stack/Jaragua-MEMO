@@ -1,4 +1,4 @@
-# Jaraguá MEMO — v0.1.21
+# Jaraguá MEMO — v0.1.22
 
 Jogo educativo da memória sobre a história e o patrimônio do distrito do Jaraguá, um dos 96 distritos da cidade de São Paulo. Esta versão contém as quatro fases completas: **Lugares históricos**, **Lugares contemporâneos**, **Personagens históricos** e **Viajantes**. São 48 fichas e ilustrações, 96 cartas ao todo e 24 cartas embaralhadas por fase.
 
@@ -34,7 +34,14 @@ A versão do aplicativo e do cache é definida em `version.js`; incremente `JARA
 - Fases completas: Lugares históricos, Lugares contemporâneos, Personagens históricos e Viajantes. Cada fase é desbloqueada depois da conclusão da anterior.
 - As 48 imagens fornecidas foram convertidas para WebP de 900 × 900 pixels para reduzir o tamanho do jogo.
 
-## Atualização v0.1.21
+## Atualização v0.1.22
+
+- Acesso à Bibliografia concentrado em **Sobre > Bibliografia**, por um botão permanente no rodapé da ficha técnica, visível em todas as abas.
+- Removido o bloco Pesquisa e referências de Sobre, sem excluir suas fontes da Bibliografia.
+- Removido o item Bibliografia do menu hambúrguer.
+- Mantidas as 115 referências, os filtros, a busca, a paginação e o download. Os links diretos anteriores continuam válidos.
+
+## Atualização v0.1.21 (histórico)
 
 - Áudio unificado nas quatro fases: Bloop 2 nas viradas válidas, youpi nos acertos e trilha de violino em loop, com volume inferior aos efeitos.
 - Remoção dos cinco arquivos sonoros anteriores; preservação dos créditos históricos na Bibliografia.
@@ -43,7 +50,7 @@ A versão do aplicativo e do cache é definida em `version.js`; incremente `JARA
 
 ## Atualização v0.1.20 (histórico)
 
-- Página **Bibliografia**, disponível no menu e em Sobre, sem exigir fases concluídas.
+- Página **Bibliografia**, originalmente disponível no menu e em Sobre, sem exigir fases concluídas. A partir da v0.1.22, botão exclusivamente em Sobre.
 - 113 registros reunidos desde o início do projeto, incluindo fontes das quatro fases, pesquisa complementar e créditos de imagens, áudio e desenvolvimento. Organização alfabética, busca, filtros e paginação; download da lista completa.
 - Referências estruturadas com base na ABNT NBR 6023:2025 e nos metadados recuperados. Registros incompletos estão identificados e não foram inventadas datas de acesso, autoria ou licenças.
 - Arquivo [bibliografia.md](bibliografia.md), disponível offline depois da atualização, assim como a página do aplicativo.
@@ -121,6 +128,9 @@ A carta do Alambique dos Irmãos Vivan é uma reconstrução artística hipotét
 Os retratos das fases 3 e 4 foram elaborados com IA a partir de fotografias e retratos disponíveis, descrições biográficas, contexto histórico, vestimentas de época e direção artística em paleta comum. Onde não há referência visual identificada, a fisionomia é hipotética e não deve ser interpretada como autêntica. A autoria da fotografia de origem e a identidade de alguns retratos históricos ainda precisam ser confirmadas.
 
 ## Referências
+
+**Manutenção editorial:** sempre que novas fontes forem utilizadas na pesquisa, nas ilustrações, nos áudios ou em qualquer outro aspecto do projeto, registrar os créditos e referências conforme ABNT nos arquivos `bibliografia.js` e `bibliografia.md` na mesma atualização. Preservar os registros históricos e sinalizar metadados não confirmados; manter as duas listas sincronizadas. A página é acessível em Sobre > Bibliografia.
+
 
 - [Bibliografia completa do projeto](bibliografia.md) — fontes acumuladas, organizadas por fase, pesquisa complementar e créditos.
 

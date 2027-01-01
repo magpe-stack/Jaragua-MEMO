@@ -349,7 +349,7 @@ Metadados ou consulta a confirmar.
 MAGPE STACK. **Ecos do Passado**. 2026. 1 arquivo sonoro (MP3, 72 s).
 Nota: Trilha original criada com assistência de IA (OpenAI), usada nas fases 1 e 3. Arquivo integrante do aplicativo; Crédito histórico: material ou referência de versões anteriores; não incorporado à versão 0.1.21.
 
-MAGPE STACK. **Jaraguá MEMO**. Jogo educativo da memória. Versão 0.1.21. 2026. Disponível em: https://magpe-stack.github.io/Jaragua-MEMO/.
+MAGPE STACK. **Jaraguá MEMO**. Jogo educativo da memória. Versão 0.1.22. 2026. Disponível em: https://magpe-stack.github.io/Jaragua-MEMO/.
 Nota: Idealização e desenvolvimento: Magpe Stack. Assistência: ChatGPT, OpenAI. Editor-chefe: Marinaldo Gomes Pedrosa.
 Metadados ou consulta a confirmar.
 

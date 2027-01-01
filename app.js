@@ -347,7 +347,7 @@ function selectNav(){
  $('start-menu').classList.toggle('active',view==='start');
  $('play-menu').classList.toggle('active',view==='play'||view==='result');
  $('collection').classList.toggle('active',view==='study'||view==='catalog');
- $('bibliografia-menu').classList.toggle('active',view==='bibliografia');
+ $('about').classList.toggle('active',view==='bibliografia');
 }
 let mainMenuOpen=false;
 function closeMainMenu(focus=false){
@@ -504,7 +504,6 @@ function showBibliography(){
  if(game&&!game.finished)stopClock();
  show('bibliografia');
 }
-$('bibliografia-menu').onclick=showBibliography;
 $('bib-filter').addEventListener('change',()=>{bibFilter=$('bib-filter').value;bibOffset=0;bibHistory=[];renderBibliography()});
 $('bib-search').addEventListener('input',()=>{bibQuery=$('bib-search').value;bibOffset=0;bibHistory=[];renderBibliography()});
 $('bib-prev').onclick=()=>{bibOffset=bibHistory.length?bibHistory.pop():Math.max(0,bibOffset-bibSize);renderBibliography()};
@@ -913,11 +912,10 @@ const technicalSections=[
  {tab:'Conteúdo',blocks:[
   {title:'Proposta educativa',text:'Jogo da memória sobre a história, a cultura e o patrimônio do distrito do Jaraguá, um dos 96 distritos de São Paulo. '+technicalReady.length+' fases disponíveis, com '+technicalPlaces+' fichas educativas e '+technicalPlaces*2+' cartas ao todo.'},
   {title:'Ilustrações',text:'Representações artísticas aproximadas geradas com IA; não são fotografias ou documentos históricos autênticos. Retratos baseados em referências e reconstruções hipotéticas são distinguidos nas fichas e nas fontes.'},
-  {title:'Pesquisa e referências',text:'Publicações institucionais, registros patrimoniais e memória local.',links:[['Conpresp • antiga pedreira','https://noticias.r7.com/sao-paulo/conpresp-aprova-tombamento-de-muro-de-antiga-pedreira-do-jaragua-17052019/'],['Decreto nº 20.967/1985','https://legislacao.prefeitura.sp.gov.br/decreto-20967-de-4-de-junho-de-1985'],['Memórias locais • 125 anos','https://jaraguasp.blogspot.com/2016/10/bairro-jaragua-completa-125-anos.html'],['Bibliografia','#bibliografia']]}
  ]},
  {tab:'Áudio',blocks:[
   {title:'Trilha sonora',lines:[['Fases 1 a 4','Suspense Cinematic Violin Underscore — Farran_ez']],text:'Gravação fornecida pelo editor, adaptada em volume, equalização e transições para reprodução em loop.'},
-  {title:'Efeitos sonoros',lines:[['Virada de carta','Bloop 2 — Floraphonic'],['Par encontrado','youpi — breizhizou29 (Freesound)']],text:'Gravações fornecidas pelo editor, adaptadas para o jogo. Trilha em volume inferior aos efeitos. Créditos e licença Pixabay na Bibliografia.',links:[['Bibliografia','#bibliografia'],['Licença dos áudios','https://pixabay.com/service/license-summary/']]},
+  {title:'Efeitos sonoros',lines:[['Virada de carta','Bloop 2 — Floraphonic'],['Par encontrado','youpi — breizhizou29 (Freesound)']],text:'Gravações fornecidas pelo editor, adaptadas para o jogo. Trilha em volume inferior aos efeitos. Créditos e licença Pixabay na Bibliografia.',links:[['Licença dos áudios','https://pixabay.com/service/license-summary/']]},
   {title:'Licença e direitos',text:'Uso gratuito para jogar e instalar. Licença proprietária; não é uma licença de código aberto. Todos os direitos reservados, respeitados os direitos de terceiros e as exceções legais.',links:[['Licença de uso','LICENSE.txt']]}
  ]},
  {tab:'Sistema',blocks:[
@@ -933,7 +931,7 @@ function technicalElement(tag,className,text){
  return node;
 }
 function technicalLink(label,url){
- const a=technicalElement('a','',label);a.href=url;if(url==='#bibliografia'){a.onclick=event=>{event?.preventDefault();dialog.close();showBibliography()};return a}a.target='_blank';a.rel='noopener noreferrer';return a;
+ const a=technicalElement('a','',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;
 }
 function renderAbout(){
  const body=$('modal-content');body.replaceChildren();
@@ -965,7 +963,11 @@ function renderAbout(){
  });
  select(0);
  const copyright=technicalElement('div','tech-copyright');copyright.append(technicalElement('strong','','© 2026 — Magpe Stack'),technicalElement('span','','Um distrito, muitas histórias.'));
- sheet.append(identity,tabs,pages,copyright);body.append(sheet);
+ const footer=technicalElement('div','tech-footer');
+ const bibliography=modalButton('Bibliografia',()=>{dialog.close();showBibliography()});
+ bibliography.type='button';bibliography.classList.add('tech-bibliography');
+ footer.append(copyright,bibliography);
+ sheet.append(identity,tabs,pages,footer);body.append(sheet);
 }
 $('about').onclick=()=>{openModal('Sobre o Jaraguá MEMO');renderAbout()};
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{openMessage('Tela cheia','Seu navegador não permite tela cheia neste momento. O jogo continua ajustado à área disponível.')}};
