@@ -379,15 +379,19 @@ let musicEnabled=safeStore.get(musicKey)!==false;
 const phaseMusic=$('phase-music');
 const flipSound=$('flip-sound');
 const matchSound=$('match-sound');
+const comboSounds=[2,3,4,5].map(n=>$('combo-sound-'+n));
+const celebrationSounds=[matchSound,...comboSounds];
 function stopFlipSounds(){
  flipSound.pause();try{flipSound.currentTime=0}catch{}
 }
 function stopMatchSound(){
- matchSound.pause();try{matchSound.currentTime=0}catch{}
+ for(const sound of celebrationSounds){sound.pause();try{sound.currentTime=0}catch{}}
 }
-function playMatchSound(){
- if(!musicEnabled||document.hidden)return;
- try{matchSound.currentTime=0;const pending=matchSound.play();if(pending&&typeof pending.catch==='function')pending.catch(()=>{});}catch{}
+function playMatchSound(streak){
+ stopMatchSound();
+ if(!musicEnabled||gameVolume===0||document.hidden)return;
+ const sound=streak<=1?matchSound:comboSounds[(streak-2)%comboSounds.length];
+ try{sound.currentTime=0;const pending=sound.play();if(pending&&typeof pending.catch==='function')pending.catch(()=>{});}catch{}
 }
 function playFlipSound(){
  const sound=flipSound;
@@ -399,7 +403,7 @@ const savedVolume=safeStore.get(volumeKey);
 let gameVolume=typeof savedVolume==='number'&&Number.isFinite(savedVolume)?Math.max(0,Math.min(100,savedVolume)):80;
 function applyVolume(){
  const value=gameVolume/100;
- for(const sound of [phaseMusic,flipSound,matchSound]){try{sound.volume=value;sound.muted=!musicEnabled||gameVolume===0;}catch{}}
+ for(const sound of [phaseMusic,flipSound,...celebrationSounds]){try{sound.volume=value;sound.muted=!musicEnabled||gameVolume===0;}catch{}}
  $('volume-level').value=String(gameVolume);$('volume-value').textContent=gameVolume+'%';
 }
 function closeVolume(){ $('volume-panel').hidden=true;$('volume-toggle').setAttribute('aria-expanded','false'); }
@@ -409,7 +413,7 @@ document.addEventListener('click',event=>{if(!$('volume-panel').hidden&&!event.t
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('volume-panel').hidden){closeVolume();$('volume-toggle').focus();event.preventDefault()}});
 applyVolume();
 const sharedTrack={src:'assets/audio/violino.mp3',title:'Suspense Cinematic Violin Underscore'};
-const phaseTracks={1:sharedTrack,2:sharedTrack,3:sharedTrack,4:sharedTrack};
+const phaseTracks=Object.fromEntries(phases.map(phase=>[phase.id,sharedTrack]));
 let loadedMusicPhase=0;
 function selectPhaseMusic(id){
  if(loadedMusicPhase===id)return;
@@ -722,7 +726,7 @@ setInterval(()=>{if(game&&game.started!==null)saveActiveGame()},1000);
 function saveActiveGame(){
  refreshCompleted();
  if(!game||game.finished||completedPhases.has(game.phaseId))return;
- safeStore.set(activeGameKey,{phaseId:game.phaseId,deck:game.deck,open:game.open.length===1?game.open:[],discoveries:game.discoveries,moves:game.moves,elapsed:Math.round(elapsed()),historyCursor:game.historyCursor,autoDiscovery:game.autoDiscovery});
+ safeStore.set(activeGameKey,{phaseId:game.phaseId,deck:game.deck,open:game.open.length===1?game.open:[],discoveries:game.discoveries,streak:game.streak,moves:game.moves,elapsed:Math.round(elapsed()),historyCursor:game.historyCursor,autoDiscovery:game.autoDiscovery});
 }
 function restoreActiveGame(){
  const saved=safeStore.get(activeGameKey),phase=nextPhase();
@@ -734,7 +738,8 @@ function restoreActiveGame(){
  const open=Array.isArray(saved.open)&&saved.open.length===1&&Number.isInteger(saved.open[0])&&saved.open[0]>=0&&saved.open[0]<24&&!matched.has(saved.open[0])?saved.open:[];
  const autoDiscovery=discoveries.includes(saved.autoDiscovery)&&shouldPresentDiscovery(phase.id,saved.autoDiscovery)?saved.autoDiscovery:null;
  currentPhase=phase;places=phase.cards;
- game={phaseId:phase.id,deck:saved.deck,open,matched,pairs:discoveries.length,moves:Math.max(discoveries.length,Number.isFinite(saved.moves)?Math.floor(saved.moves):0),elapsed:Math.max(0,Number.isFinite(saved.elapsed)?saved.elapsed:0),started:null,pending:null,locked:autoDiscovery!==null,finished:false,discoveries,historyCursor:Number.isInteger(saved.historyCursor)&&saved.historyCursor>=0?saved.historyCursor:0,autoDiscovery,autoReady:autoDiscovery!==null};
+ const streak=Number.isInteger(saved.streak)&&saved.streak>=0&&saved.streak<=discoveries.length?saved.streak:(saved.moves===discoveries.length?discoveries.length:0);
+ game={phaseId:phase.id,deck:saved.deck,streak,open,matched,pairs:discoveries.length,moves:Math.max(discoveries.length,Number.isFinite(saved.moves)?Math.floor(saved.moves):0),elapsed:Math.max(0,Number.isFinite(saved.elapsed)?saved.elapsed:0),started:null,pending:null,locked:autoDiscovery!==null,finished:false,discoveries,historyCursor:Number.isInteger(saved.historyCursor)&&saved.historyCursor>=0?saved.historyCursor:0,autoDiscovery,autoReady:autoDiscovery!==null};
  renderGameBoard();return true;
 }
 function startGame(){
@@ -742,7 +747,7 @@ function startGame(){
  if(game&&!game.finished){resumeGame();return}
  if(game?.pending)clearTimeout(game.pending);
  stopFlipSounds();stopMatchSound();phaseMusic.pause();selectPhaseMusic(currentPhase.id);try{phaseMusic.currentTime=0}catch{}
- game={phaseId:currentPhase.id,deck:shuffled(),open:[],matched:new Set(),pairs:0,moves:0,elapsed:0,started:null,pending:null,locked:false,finished:false,discoveries:[],historyCursor:0,autoDiscovery:null,autoReady:false};
+ game={phaseId:currentPhase.id,deck:shuffled(),streak:0,open:[],matched:new Set(),pairs:0,moves:0,elapsed:0,started:null,pending:null,locked:false,finished:false,discoveries:[],historyCursor:0,autoDiscovery:null,autoReady:false};
  saveActiveGame();renderGameBoard();show('play');startClock();requestAnimationFrame(fitBoard);
 }
 function renderGameBoard(){
@@ -772,9 +777,9 @@ function choose(i){
  if(game.open.length===1){$('game-message').textContent='Encontre outra carta igual.';saveActiveGame();return}
  game.moves++;const [a,b]=game.open;
  if(game.deck[a]===game.deck[b]){
- playMatchSound();
+ game.streak++;playMatchSound(game.streak);
  game.matched.add(a);game.matched.add(b);game.pairs++;setTile(a,'matched');setTile(b,'matched');game.open=[];
- const place=places[game.deck[a]];game.discoveries.push(place.id);$('game-message').textContent='Par encontrado: '+place.name+'.';
+ const place=places[game.deck[a]];game.discoveries.push(place.id);$('game-message').textContent=(game.streak>1?'Combo ×'+game.streak+' · ':'')+'Par encontrado: '+place.name+'.';
  $('discover').disabled=false;$('discover').setAttribute('aria-label','Consultar próxima história descoberta');
  updateStats();
  const completed=game.pairs===12;
@@ -792,7 +797,7 @@ function choose(i){
   setTimeout(()=>{if(game===finished&&view==='play')show('result')},420);
  }
  }else{
- game.locked=true;$('game-message').textContent='Não foi dessa vez. Tente outro par.';updateStats();
+ game.streak=0;stopMatchSound();game.locked=true;$('game-message').textContent='Não foi dessa vez. Tente outro par.';updateStats();
  const g=game;game.pending=setTimeout(()=>{if(game!==g)return;setTile(a,'down');setTile(b,'down');g.open=[];g.locked=false;g.pending=null;saveActiveGame()},850);
  }
  saveActiveGame();
@@ -1005,7 +1010,7 @@ const technicalSections=[
  ]},
  {tab:'Áudio',blocks:[
   {title:'Trilha sonora',lines:[['Fases 1 a 5','Suspense Cinematic Violin Underscore — Farran_ez']],text:'Gravação fornecida pelo editor, adaptada em volume, equalização e transições para reprodução em loop.'},
-  {title:'Efeitos sonoros',lines:[['Virada de carta','Bloop 2 — Floraphonic'],['Par encontrado','youpi — breizhizou29 (Freesound)']],text:'Gravações fornecidas pelo editor, adaptadas para o jogo. Trilha em volume inferior aos efeitos. Créditos e licença Pixabay na Bibliografia.',links:[['Licença dos áudios','https://pixabay.com/service/license-summary/']]},
+  {title:'Efeitos sonoros',lines:[['Virada de carta','Bloop 2 — Floraphonic'],['Primeiro acerto','youpi — breizhizou29 (Freesound)'],['Combos','Quatro exclamações alternadas']],text:'Gravações fornecidas pelo editor. Um erro reinicia a sequência; os combos não alteram os pontos. Trilha em volume inferior aos efeitos. Créditos na Bibliografia; autoria e licença das novas exclamações a confirmar.',links:[['Licença dos áudios','https://pixabay.com/service/license-summary/']]},
   {title:'Licença e direitos',text:'Uso gratuito para jogar e instalar. Licença proprietária; não é uma licença de código aberto. Todos os direitos reservados, respeitados os direitos de terceiros e as exceções legais.',links:[['Licença de uso','LICENSE.txt']]}
  ]},
  {tab:'Sistema',blocks:[

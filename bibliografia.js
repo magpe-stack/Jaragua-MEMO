@@ -110,6 +110,27 @@ const bibliographyEntries = [
   },
   {
     "groups": [
+      "credits"
+    ],
+    "ref": "An exclamation of surprise from the small crowd. [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3).",
+    "url": "",
+    "access": "",
+    "notes": [
+      "Arquivo fornecido pelo editor: an-exclamation-of-surprise-from-the-small-crowd.mp3. Título e ano conforme metadados do MP3. Autoria, página de origem e licença ainda não confirmadas; efeito de combo a partir da v0.1.25, adaptado por corte de silêncio, filtragem, ajuste de volume e fades."
+    ],
+    "pending": true,
+    "subjects": [
+      "Áudio",
+      "Combos",
+      "Efeitos sonoros"
+    ],
+    "citation": "An exclamation of surprise from the small crowd. [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3).",
+    "lead": "",
+    "title": "An exclamation of surprise from the small crowd",
+    "tail": ". [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3)."
+  },
+  {
+    "groups": [
       "4"
     ],
     "ref": "ANPUH. Anais do encontro regional de 2018, p. 6.",
@@ -451,6 +472,27 @@ const bibliographyEntries = [
     "lead": "ESCOLA DA CIDADE. ",
     "title": "Chão coletivo: memórias, saberes e técnicas construtivas dos Guarani Mbya na Terra Indígena Jaraguá",
     "tail": "."
+  },
+  {
+    "groups": [
+      "credits"
+    ],
+    "ref": "Exclamation of surprise. [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3).",
+    "url": "",
+    "access": "",
+    "notes": [
+      "Arquivo fornecido pelo editor: exclamation-of-surprise (1).mp3. Título e ano conforme metadados do MP3. Autoria, página de origem e licença ainda não confirmadas; efeito de combo a partir da v0.1.25, adaptado por corte de silêncio, filtragem, ajuste de volume e fades."
+    ],
+    "pending": true,
+    "subjects": [
+      "Áudio",
+      "Combos",
+      "Efeitos sonoros"
+    ],
+    "citation": "Exclamation of surprise. [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3).",
+    "lead": "",
+    "title": "Exclamation of surprise",
+    "tail": ". [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3)."
   },
   {
     "groups": [
@@ -877,6 +919,27 @@ const bibliographyEntries = [
     "lead": "JORNAL DO COMÉRCIO. ",
     "title": "Morre Germano Mathias, o 'catedrático do samba', aos 88 anos",
     "tail": ". 22 fev. 2023."
+  },
+  {
+    "groups": [
+      "credits"
+    ],
+    "ref": "Joyful exclamation of a small group. [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3).",
+    "url": "",
+    "access": "",
+    "notes": [
+      "Arquivo fornecido pelo editor: joyful-exclamation-of-a-small-group.mp3. Título e ano conforme metadados do MP3. Autoria, página de origem e licença ainda não confirmadas; efeito de combo a partir da v0.1.25, adaptado por corte de silêncio, filtragem, ajuste de volume e fades."
+    ],
+    "pending": true,
+    "subjects": [
+      "Áudio",
+      "Combos",
+      "Efeitos sonoros"
+    ],
+    "citation": "Joyful exclamation of a small group. [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3).",
+    "lead": "",
+    "title": "Joyful exclamation of a small group",
+    "tail": ". [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3)."
   },
   {
     "groups": [
@@ -2450,5 +2513,26 @@ const bibliographyEntries = [
     "lead": "WILSON, Don E.; REEDER, DeeAnn M. (ed.). ",
     "title": "Mammal species of the world: a taxonomic and geographic reference",
     "tail": ". 3. ed. Baltimore: Johns Hopkins University Press, 2005. Verbete Bradypus variegatus."
+  },
+  {
+    "groups": [
+      "credits"
+    ],
+    "ref": "Wind breath exclamation surprise. [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3).",
+    "url": "",
+    "access": "",
+    "notes": [
+      "Arquivo fornecido pelo editor: wind-breath-exclamation-surprise.mp3. Título e ano conforme metadados do MP3. Autoria, página de origem e licença ainda não confirmadas; efeito de combo a partir da v0.1.25, adaptado por corte de silêncio, filtragem, ajuste de volume e fades."
+    ],
+    "pending": true,
+    "subjects": [
+      "Áudio",
+      "Combos",
+      "Efeitos sonoros"
+    ],
+    "citation": "Wind breath exclamation surprise. [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3).",
+    "lead": "",
+    "title": "Wind breath exclamation surprise",
+    "tail": ". [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3)."
   }
 ];

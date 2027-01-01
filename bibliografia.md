@@ -1,6 +1,6 @@
 # Jaraguá MEMO — Bibliografia
 Referências reunidas desde o início do projeto, organizadas de acordo com os elementos disponíveis e orientações da ABNT NBR 6023:2025. Registros incompletos são sinalizados; não foram inventadas datas de acesso, créditos ou dados editoriais.
-136 registros únicos.
+140 registros únicos.
 
 ## Fase 1 — Lugares históricos
 
@@ -438,3 +438,21 @@ Metadados ou consulta a confirmar.
 
 UNIVERSIDADE FEDERAL DE JATAÍ. **Elaboração de referências – ABNT NBR 6023:2025**. Sistema de Bibliotecas. Disponível em: https://sibi.ufj.edu.br/elaboracao-de-referencias-abnt-nbr-60232025/. Acesso em: 31 dez. 2026.
 
+
+### Efeitos sonoros de combos (v0.1.25)
+
+**Wind breath exclamation surprise**. [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3).
+Nota: Arquivo fornecido pelo editor: wind-breath-exclamation-surprise.mp3. Título e ano conforme metadados do MP3. Autoria, página de origem e licença ainda não confirmadas; efeito de combo a partir da v0.1.25, adaptado por corte de silêncio, filtragem, ajuste de volume e fades.
+Metadados ou consulta a confirmar.
+
+**An exclamation of surprise from the small crowd**. [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3).
+Nota: Arquivo fornecido pelo editor: an-exclamation-of-surprise-from-the-small-crowd.mp3. Título e ano conforme metadados do MP3. Autoria, página de origem e licença ainda não confirmadas; efeito de combo a partir da v0.1.25, adaptado por corte de silêncio, filtragem, ajuste de volume e fades.
+Metadados ou consulta a confirmar.
+
+**Exclamation of surprise**. [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3).
+Nota: Arquivo fornecido pelo editor: exclamation-of-surprise (1).mp3. Título e ano conforme metadados do MP3. Autoria, página de origem e licença ainda não confirmadas; efeito de combo a partir da v0.1.25, adaptado por corte de silêncio, filtragem, ajuste de volume e fades.
+Metadados ou consulta a confirmar.
+
+**Joyful exclamation of a small group**. [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3).
+Nota: Arquivo fornecido pelo editor: joyful-exclamation-of-a-small-group.mp3. Título e ano conforme metadados do MP3. Autoria, página de origem e licença ainda não confirmadas; efeito de combo a partir da v0.1.25, adaptado por corte de silêncio, filtragem, ajuste de volume e fades.
+Metadados ou consulta a confirmar.

@@ -67,7 +67,7 @@ test('archive of a completed phase can be consulted during another game without 
 test('legacy records still unlock completed archives; service worker version includes all existing illustrations',()=>{
  const h=harness({'jaragua-memo-fase1-record-v1':{points:1000,time:12345,moves:15}});assert.equal(h.evalJS('archiveUnlocked(phases[0])'),true);
  h.nodes.collection.click();assert.equal(h.nodes['phase-grid'].children[0].disabled,false);assert.equal(h.nodes['phase-grid'].children[1].disabled,true);
- const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.24'/);assert.match(sw,/length: 12/);
+ const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.25'/);assert.match(sw,/length: 12/);
  for(let i=1;i<=12;i++)assert.ok(fs.existsSync(path.join(root,'assets',String(i).padStart(2,'0')+'.webp')));
 });
 
@@ -317,7 +317,7 @@ test('common bloop plays on each valid flip including successful second flips; g
  n['music-toggle'].click();for(let i=2;i<12;i++)h.match(i);h.tick(420);const previousFlip=n['flip-sound'].playCount,previousMatch=n['match-sound'].playCount;n['continue-game'].click();h.match(0);
  assert.equal(n['flip-sound'].playCount,previousFlip+2);assert.equal(n['match-sound'].playCount,previousMatch+1);
  n['music-toggle'].click();assert.equal(n['flip-sound'].paused,true);assert.equal(n['match-sound'].paused,true);
- assert.deepEqual(fs.readdirSync(path.join(root,'assets/audio')).sort(),['bloop.mp3','violino.mp3','youpi.mp3']);
+ assert.deepEqual(fs.readdirSync(path.join(root,'assets/audio')).sort(),['bloop.mp3','combo-2.mp3','combo-3.mp3','combo-4.mp3','combo-5.mp3','violino.mp3','youpi.mp3']);
 });
 
 test('match cue plays only on real success, not a mistake or history card, and stays audible on automatic discovery',()=>{
@@ -350,7 +350,7 @@ test('volume and mute are separate, persisted and applied to every sound, visibl
  assert.equal(n['audio-controls'].hidden,true);h.phase();assert.equal(n['audio-controls'].hidden,false);
  n['volume-toggle'].click();assert.equal(n['volume-panel'].hidden,false);
  n['volume-level'].value='47';n['volume-level'].listeners.input[0]();assert.equal(n['volume-value'].textContent,'47%');
- for(const id of ['phase-music','flip-sound','match-sound'])assert.equal(n[id].volume,.47);
+ for(const id of ['phase-music','flip-sound','match-sound','combo-sound-2','combo-sound-3','combo-sound-4','combo-sound-5'])assert.equal(n[id].volume,.47);
  n['music-toggle'].click();assert.equal(n['phase-music'].muted,true);assert.equal(JSON.parse(h.mem.get('jaragua-memo-volume-v1')),47);
  n['music-toggle'].click();assert.equal(n['phase-music'].muted,false);n['start-menu'].click();assert.equal(n['audio-controls'].hidden,true);assert.equal(n['volume-panel'].hidden,true);
 });
@@ -375,7 +375,7 @@ test('technical About sheet uses live version, logo, editorial credit, website a
  const h=harness(),n=h.nodes;n.about.click();
  assert.equal(n.modal.open,true);assert.equal(n['modal-title'].textContent,'Sobre o Jaraguá MEMO');
  const body=n['modal-content'],sheet=body.querySelector('.technical-sheet');
- assert.ok(sheet);assert.match(sheet.textContent,/v0.1.24/);assert.match(sheet.textContent,/jornalista Marinaldo Gomes Pedrosa/);assert.match(sheet.textContent,/Magpe Stack/);assert.match(sheet.textContent,/Privacidade/);assert.match(sheet.textContent,/Licença e direitos/);
+ assert.ok(sheet);assert.match(sheet.textContent,/v0.1.25/);assert.match(sheet.textContent,/jornalista Marinaldo Gomes Pedrosa/);assert.match(sheet.textContent,/Magpe Stack/);assert.match(sheet.textContent,/Privacidade/);assert.match(sheet.textContent,/Licença e direitos/);
  assert.ok(sheet.descendants.some(node=>node.tagName==='img'&&node.src==='icons/icon-192.png'));
  const links=sheet.descendants.filter(node=>node.tagName==='a');
  assert.ok(links.some(a=>a.textContent==='Website Jaraguá Post'&&a.href==='https://jaraguapost.substack.com/'));
@@ -486,4 +486,36 @@ test('phase 5 has 12 unique fauna cards, scientific names, approved corrections 
  const n=h.nodes;n.about.click();n['modal-content'].querySelector('.tech-bibliography').click();n['bib-filter'].value='5';n['bib-filter'].listeners.change[0]();
  assert.ok(h.evalJS('filteredBibliography().length')>=21);assert.ok(h.evalJS('filteredBibliography().every(e=>e.groups.includes("5"))'));
  assert.match(read('bibliografia.md'),/## Fase 5 — Fauna/);
+});
+
+test('consecutive successful matches play youpi then the four combo sounds in order and cycle; errors restart the sequence',()=>{
+ const h=harness({[MODE]:'manual'}),n=h.nodes;h.phase();
+ const ids=['match-sound','combo-sound-2','combo-sound-3','combo-sound-4','combo-sound-5'];
+ for(let i=0;i<6;i++){
+  h.match(i);assert.equal(h.evalJS('game.streak'),i+1);
+  const selected=i===0?0:1+(i-1)%4;
+  assert.equal(n[ids[selected]].paused,false);
+  for(let a=0;a<ids.length;a++)if(a!==selected)assert.equal(n[ids[a]].paused,true);
+ }
+ assert.equal(n['combo-sound-2'].playCount,2);assert.match(n['game-message'].textContent,/Combo ×6/);assert.equal(n.score.textContent,'600');
+ const a=h.evalJS('game.deck.indexOf(6)'),b=h.evalJS('game.deck.indexOf(7)');
+ n.board.children[a].click();n.board.children[b].click();assert.equal(h.evalJS('game.streak'),0);
+ assert.ok(ids.every(id=>n[id].paused));assert.equal(n.score.textContent,'590');
+ h.tick(850);h.match(6);assert.equal(h.evalJS('game.streak'),1);assert.equal(n['match-sound'].playCount,2);assert.equal(n.score.textContent,'690');
+});
+test('combo continuity survives educational modal, mute, pause and saved game; no combo score bonus',()=>{
+ let h=harness({[MODE]:'manual'}),n=h.nodes;h.phase();h.match(0);n.discover.click();n['close-modal'].click();h.match(1);
+ assert.equal(n['combo-sound-2'].playCount,1);assert.equal(JSON.parse(h.mem.get('jaragua-memo-active-v1')).streak,2);
+ n['music-toggle'].click();h.match(2);assert.equal(h.evalJS('game.streak'),3);assert.equal(n['combo-sound-3'].playCount,undefined);
+ n['music-toggle'].click();n['start-menu'].click();const saved=Object.fromEntries([...h.mem].map(([k,v])=>[k,JSON.parse(v)]));h=harness(saved);n=h.nodes;n['start-play'].click();
+ assert.equal(h.evalJS('game.streak'),3);h.match(3);assert.equal(n['combo-sound-4'].playCount,1);assert.equal(n.score.textContent,'400');
+ n['volume-level'].value='0';n['volume-level'].listeners.input[0]();h.match(4);assert.equal(n['combo-sound-5'].playCount,undefined);assert.equal(n['combo-sound-5'].muted,true);
+ assert.equal(h.evalJS('game.streak'),5);assert.equal(n.score.textContent,'500');
+});
+test('phase 5 plays the common soundtrack and identical combo sequence; new phase resets streak',()=>{
+ const seed={[MODE]:'manual'};for(let i=1;i<=4;i++)seed['jaragua-memo-fase'+i+'-record-v1']={points:1000,time:1000,moves:32};
+ const h=harness(seed),n=h.nodes;n['start-play'].click();assert.equal(h.evalJS('game.phaseId'),5);
+ assert.equal(n['phase-music'].paused,false);assert.equal(h.evalJS('game.streak'),0);
+ h.match(0);h.match(1);assert.equal(n['match-sound'].playCount,1);assert.equal(n['combo-sound-2'].playCount,1);
+ for(let i=2;i<12;i++)h.match(i);h.tick(420);assert.equal(h.evalJS('totalPoints()'),5200);assert.equal(h.evalJS('view'),'result');
 });

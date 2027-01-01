@@ -7,7 +7,7 @@ const CACHE_PREFIX = 'jaragua-memo:' + SCOPE + ':';
 const CACHE_NAME = CACHE_PREFIX + APP_VERSION;
 const ASSETS = [
   './','index.html','style.css','app.js','bibliografia.js','bibliografia.md','pwa.js','version.js','manifest.webmanifest','LICENSE.txt','referencias.html','referencias-fases-3-e-4.md','referencias-fase-5.md',
-  'icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','assets/audio/violino.mp3','assets/audio/bloop.mp3','assets/audio/youpi.mp3',
+  'icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','assets/audio/violino.mp3','assets/audio/bloop.mp3','assets/audio/youpi.mp3','assets/audio/combo-2.mp3','assets/audio/combo-3.mp3','assets/audio/combo-4.mp3','assets/audio/combo-5.mp3',
   ...Array.from({length: 12}, (_, i) => 'assets/' + String(i + 1).padStart(2, '0') + '.webp'),
   ...Array.from({length: 12}, (_, i) => 'assets/fase2/' + String(i + 1).padStart(2, '0') + '.webp'),
   ...Array.from({length: 12}, (_, i) => 'assets/fase3/' + String(i + 1).padStart(2, '0') + '.webp'),
@@ -16,7 +16,7 @@ const ASSETS = [
 ].map(path => new URL(path, SCOPE).href);
 const APP_SHELL = new URL('index.html', SCOPE).href;
 const assetSet = new Set(ASSETS);
-const MUSIC_URLS = new Set(['assets/audio/violino.mp3','assets/audio/bloop.mp3','assets/audio/youpi.mp3'].map(path => new URL(path,SCOPE).href));
+const MUSIC_URLS = new Set(['assets/audio/violino.mp3','assets/audio/bloop.mp3','assets/audio/youpi.mp3','assets/audio/combo-2.mp3','assets/audio/combo-3.mp3','assets/audio/combo-4.mp3','assets/audio/combo-5.mp3'].map(path => new URL(path,SCOPE).href));
 
 // Requisições de leitura parcial são comuns na reprodução de áudio móvel.
 // O cache guarda o MP3 inteiro; devolvemos os intervalos pedidos sem internet.

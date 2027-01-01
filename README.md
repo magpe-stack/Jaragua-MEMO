@@ -1,4 +1,4 @@
-# Jaraguá MEMO — v0.1.24
+# Jaraguá MEMO — v0.1.25
 
 Jogo educativo da memória sobre a história, o patrimônio e a fauna do distrito do Jaraguá, um dos 96 distritos da cidade de São Paulo. Esta versão contém as cinco fases completas: **Lugares históricos**, **Lugares contemporâneos**, **Personagens históricos**, **Viajantes** e **Fauna**. São 60 fichas e ilustrações, 120 cartas ao todo e 24 cartas embaralhadas por fase.
 
@@ -34,7 +34,15 @@ A versão do aplicativo e do cache é definida em `version.js`; incremente `JARA
 - Fases completas: Lugares históricos, Lugares contemporâneos, Personagens históricos, Viajantes e Fauna. Cada fase é desbloqueada depois da conclusão da anterior.
 - As 60 imagens fornecidas foram convertidas para WebP de 900 × 900 pixels para reduzir o tamanho do jogo.
 
-## Atualização v0.1.24
+## Atualização v0.1.25
+
+- Combos sonoros em todas as cinco fases: primeiro par (youpi), segundo (wind breath), terceiro (small crowd), quarto (exclamation), quinto (joyful group); a partir do sexto acerto consecutivo, os quatro sons novos se alternam ciclicamente.
+- Um erro reinicia a sequência, e a contagem persiste ao pausar, consultar fichas ou recarregar. Uma fase nova começa do zero. Não há bônus de pontuação.
+- Quatro novos MP3 fornecidos pelo editor, com silêncios reduzidos, níveis equilibrados, fades e atraso breve após o bloop. Uma celebração anterior é interrompida quando começa outra, ou quando há erro.
+- Cache offline e controle geral de volume e mudo abrangem os efeitos de combo. Corrigido o acionamento da trilha sonora na fase 5.
+- Quatro créditos sonoros adicionais na Bibliografia (140 registros únicos); origem e licença das novas gravações a confirmar.
+
+## Atualização v0.1.24 (histórico)
 
 - Fase 5 — Fauna: 12 animais observados nas imediações do Parque Estadual do Jaraguá, 24 cartas e fichas educativas de até 50 palavras, com nomes científicos e ilustrações aproximadas geradas por IA, em fundo claro e desfocado.
 - Correções editoriais sobre o desaparecimento das populações originais e a introdução posterior de macacos-prego e quatis.
@@ -127,7 +135,7 @@ As cinco fases utilizam o mesmo conjunto de gravações fornecidas pelo editor, 
 
 - **Suspense Cinematic Violin Underscore** — Farran_ez (Pixabay). Trilha de violino em loop, com equalização suave, redução de volume e fades nas extremidades.
 - **Bloop 2** — Floraphonic (Pixabay). Efeito em cada virada válida, inclusive a segunda carta de um par correto; silêncio final removido e nível ajustado.
-- **youpi** — breizhizou29 (Freesound, publicado no Pixabay por freesound_community). Efeito exclusivo de acerto, com equalização e pequeno atraso no início para distinguir o bloop da celebração.
+- **youpi** — breizhizou29 (Freesound, publicado no Pixabay por freesound_community). Efeito do primeiro acerto da sequência, com equalização e pequeno atraso no início para distinguir o bloop da celebração.
 
 A trilha é mais baixa que os efeitos. O volume e o botão silenciar no topo controlam os três áudios e preservam as preferências. A trilha começa ao jogar, pausa durante as fichas, na pausa da partida ou quando a página fica em segundo plano. A navegação e o cronômetro funcionam mesmo se o navegador bloquear o áudio. Os três arquivos são armazenados no cache offline.
 
@@ -195,3 +203,5 @@ As ilustrações das fases anteriores foram preservadas. A suíte testa os retra
 Validação v0.1.19: 46 testes automatizados aprovados; 48 imagens WebP decodificadas e conferidas como 900 × 900. A execução visual em Chromium não foi possível neste ambiente porque o binário do navegador não está instalado; o teste foi tentado.
 
 Validação v0.1.24: 49 testes automatizados aprovados; 60 ilustrações WebP de 900 × 900 e 12 fichas de fauna de até 50 palavras. A validação visual em Chromium não foi possível: o executável do navegador está indisponível neste ambiente.
+
+Validação v0.1.25: 52 testes automatizados aprovados, incluindo sequência de combos, reinício por erro, retomada de partida, controle de volume e cache dos sete MP3. Os quatro novos efeitos foram decodificados sem erros; a reprodução auditiva no navegador não foi verificada neste ambiente.
