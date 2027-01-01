@@ -67,7 +67,7 @@ test('archive of a completed phase can be consulted during another game without 
 test('legacy records still unlock completed archives; service worker version includes all existing illustrations',()=>{
  const h=harness({'jaragua-memo-fase1-record-v1':{points:1000,time:12345,moves:15}});assert.equal(h.evalJS('archiveUnlocked(phases[0])'),true);
  h.nodes.collection.click();assert.equal(h.nodes['phase-grid'].children[0].disabled,false);assert.equal(h.nodes['phase-grid'].children[1].disabled,true);
- const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.20'/);assert.match(sw,/length: 12/);
+ const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.21'/);assert.match(sw,/length: 12/);
  for(let i=1;i<=12;i++)assert.ok(fs.existsSync(path.join(root,'assets',String(i).padStart(2,'0')+'.webp')));
 });
 
@@ -266,7 +266,7 @@ test('phase one soundtrack follows clock, mute preference, navigation without di
 });
 test('music follows the phase and automatically pauses on discovered pair reading',()=>{
  const h=harness(),n=h.nodes;h.phase();h.match(0);assert.equal(n['phase-music'].paused,true);h.tick(520);assert.equal(n.modal.open,true);cardActions(n).at(-1).click();assert.equal(n['phase-music'].paused,false);
- const other=harness({[MODE]:'manual','jaragua-memo-progress-v1':[1]});other.phase(1);assert.equal(other.nodes['phase-music'].paused,false);assert.equal(other.nodes['phase-music'].src,'assets/audio/pulso-do-jaragua.mp3');other.nodes.pause.click();assert.equal(other.nodes['phase-music'].paused,true);other.nodes['modal-actions'].children[0].click();assert.equal(other.nodes['phase-music'].paused,false);
+ const other=harness({[MODE]:'manual','jaragua-memo-progress-v1':[1]});other.phase(1);assert.equal(other.nodes['phase-music'].paused,false);assert.equal(other.nodes['phase-music'].src,'assets/audio/violino.mp3');other.nodes.pause.click();assert.equal(other.nodes['phase-music'].paused,true);other.nodes['modal-actions'].children[0].click();assert.equal(other.nodes['phase-music'].paused,false);
 });
 
 test('revised phase one and complete phase two content are present',()=>{
@@ -295,7 +295,7 @@ test('phase two has independent artwork, persistent progress, combined record an
  const h=harness({[MODE]:'manual'}),n=h.nodes;
  h.phase();for(let i=0;i<12;i++)h.match(i);h.tick(420);
  n['play-menu'].click();h.phase(1);assert.equal(h.evalJS('game.phaseId'),2);
- assert.equal(n['phase-music'].src,'assets/audio/pulso-do-jaragua.mp3');
+ assert.equal(n['phase-music'].src,'assets/audio/violino.mp3');
  for(let i=0;i<12;i++)h.match(i);h.tick(420);
  assert.equal(h.evalJS('totalPoints()'),2400);
  assert.deepEqual(JSON.parse(h.mem.get('jaragua-memo-progress-v1')),[1,2]);
@@ -306,18 +306,18 @@ test('phase two has independent artwork, persistent progress, combined record an
  assert.equal(restored.evalJS('totalPoints()'),2400);assert.equal(restored.evalJS('archiveUnlocked(phases[1])'),true);
 });
 
-test('phase-specific flip sounds play once per valid flip and respect global mute',()=>{
+test('common bloop plays on each valid flip including successful second flips; global mute is respected',()=>{
  const h=harness({[MODE]:'manual'}),n=h.nodes;
  h.phase();const a=h.evalJS('game.deck.indexOf(0)'),b=h.evalJS('game.deck.lastIndexOf(0)');
- n.board.children[a].click();assert.equal(n['flip-fase1'].playCount,1);assert.equal(n['flip-fase2'].playCount,undefined);
- n.board.children[a].click();assert.equal(n['flip-fase1'].playCount,1);
- n.board.children[b].click();assert.equal(n['flip-fase1'].playCount,1);assert.equal(n['match-sound'].playCount,1);
- n.board.children[b].click();assert.equal(n['flip-fase1'].playCount,1);assert.equal(n['match-sound'].playCount,1);assert.equal(n['flip-fase1'].paused,true);n['close-modal'].click();
- n['music-toggle'].click();h.match(1);assert.equal(n['flip-fase1'].playCount,1);assert.equal(n['phase-music'].paused,true);
- n['music-toggle'].click();for(let i=2;i<12;i++)h.match(i);h.tick(420);const previousFlip=n['flip-fase1'].playCount,previousMatch=n['match-sound'].playCount;n['continue-game'].click();h.match(0);
- assert.equal(n['flip-fase2'].playCount,1);assert.equal(n['match-sound'].playCount,previousMatch+1);assert.equal(n['flip-fase1'].playCount,previousFlip);assert.equal(n['flip-fase1'].paused,true);
- n['music-toggle'].click();assert.equal(n['flip-fase2'].paused,true);assert.equal(n['match-sound'].paused,true);
- for(const name of ['flip-fase1','flip-fase2']) assert.ok(fs.existsSync(path.join(root,'assets/audio',name+'.mp3')));
+ n.board.children[a].click();assert.equal(n['flip-sound'].playCount,1);
+ n.board.children[a].click();assert.equal(n['flip-sound'].playCount,1);
+ n.board.children[b].click();assert.equal(n['flip-sound'].playCount,2);assert.equal(n['match-sound'].playCount,1);
+ n.board.children[b].click();assert.equal(n['flip-sound'].playCount,2);assert.equal(n['match-sound'].playCount,1);assert.equal(n['flip-sound'].paused,true);n['close-modal'].click();
+ n['music-toggle'].click();h.match(1);assert.equal(n['flip-sound'].playCount,2);assert.equal(n['phase-music'].paused,true);
+ n['music-toggle'].click();for(let i=2;i<12;i++)h.match(i);h.tick(420);const previousFlip=n['flip-sound'].playCount,previousMatch=n['match-sound'].playCount;n['continue-game'].click();h.match(0);
+ assert.equal(n['flip-sound'].playCount,previousFlip+2);assert.equal(n['match-sound'].playCount,previousMatch+1);
+ n['music-toggle'].click();assert.equal(n['flip-sound'].paused,true);assert.equal(n['match-sound'].paused,true);
+ assert.deepEqual(fs.readdirSync(path.join(root,'assets/audio')).sort(),['bloop.mp3','violino.mp3','youpi.mp3']);
 });
 
 test('match cue plays only on real success, not a mistake or history card, and stays audible on automatic discovery',()=>{
@@ -328,7 +328,7 @@ test('match cue plays only on real success, not a mistake or history card, and s
  h.tick(520);assert.equal(n.modal.open,true);assert.equal(n['match-sound'].paused,false);
  cardActions(n).at(-1).click();n.discover.click();assert.equal(n['match-sound'].playCount,1);n['close-modal'].click();
  n['music-toggle'].click();h.match(3);assert.equal(n['match-sound'].playCount,1);assert.equal(n['match-sound'].paused,true);
- assert.ok(fs.existsSync(path.join(root,'assets/audio/par-encontrado.mp3')));
+ assert.ok(fs.existsSync(path.join(root,'assets/audio/youpi.mp3')));
 });
 
 test('saved unfinished game restores exact deck, first open card, matches, time and attempts',()=>{
@@ -350,7 +350,7 @@ test('volume and mute are separate, persisted and applied to every sound, visibl
  assert.equal(n['audio-controls'].hidden,true);h.phase();assert.equal(n['audio-controls'].hidden,false);
  n['volume-toggle'].click();assert.equal(n['volume-panel'].hidden,false);
  n['volume-level'].value='47';n['volume-level'].listeners.input[0]();assert.equal(n['volume-value'].textContent,'47%');
- for(const id of ['phase-music','flip-fase1','flip-fase2','match-sound'])assert.equal(n[id].volume,.47);
+ for(const id of ['phase-music','flip-sound','match-sound'])assert.equal(n[id].volume,.47);
  n['music-toggle'].click();assert.equal(n['phase-music'].muted,true);assert.equal(JSON.parse(h.mem.get('jaragua-memo-volume-v1')),47);
  n['music-toggle'].click();assert.equal(n['phase-music'].muted,false);n['start-menu'].click();assert.equal(n['audio-controls'].hidden,true);assert.equal(n['volume-panel'].hidden,true);
 });
@@ -375,7 +375,7 @@ test('technical About sheet uses live version, logo, editorial credit, website a
  const h=harness(),n=h.nodes;n.about.click();
  assert.equal(n.modal.open,true);assert.equal(n['modal-title'].textContent,'Sobre o Jaraguá MEMO');
  const body=n['modal-content'],sheet=body.querySelector('.technical-sheet');
- assert.ok(sheet);assert.match(sheet.textContent,/v0.1.20/);assert.match(sheet.textContent,/jornalista Marinaldo Gomes Pedrosa/);assert.match(sheet.textContent,/Magpe Stack/);assert.match(sheet.textContent,/Privacidade/);assert.match(sheet.textContent,/Licença e direitos/);
+ assert.ok(sheet);assert.match(sheet.textContent,/v0.1.21/);assert.match(sheet.textContent,/jornalista Marinaldo Gomes Pedrosa/);assert.match(sheet.textContent,/Magpe Stack/);assert.match(sheet.textContent,/Privacidade/);assert.match(sheet.textContent,/Licença e direitos/);
  assert.ok(sheet.descendants.some(node=>node.tagName==='img'&&node.src==='icons/icon-192.png'));
  const links=sheet.descendants.filter(node=>node.tagName==='a');
  assert.ok(links.some(a=>a.textContent==='Website Jaraguá Post'&&a.href==='https://jaraguapost.substack.com/'));
@@ -413,16 +413,16 @@ test('existing records unlock phase 3, progressive phase 4, and final result unl
  assert.equal(h.evalJS('nextPhase().id'),3);
  h.phase(3);assert.equal(h.evalJS('game'),null);
  n['start-play'].click();assert.equal(h.evalJS('game.phaseId'),3);assert.equal(n.board.children.length,24);
- assert.equal(n['phase-music'].src,'assets/audio/ecos-do-passado.mp3');
+ assert.equal(n['phase-music'].src,'assets/audio/violino.mp3');
  h.match(8);n.discover.click();assert.match(n['modal-title'].textContent,/Karai Poty/);assert.match(n['modal-content'].textContent,/1940–2021/);n['close-modal'].click();
- assert.equal(n['flip-fase1'].playCount,1);
+ assert.equal(n['flip-sound'].playCount,2);
  const saved=Object.fromEntries([...h.mem].map(([k,v])=>[k,JSON.parse(v)]));
  h=harness(saved);n=h.nodes;n['start-play'].click();assert.equal(h.evalJS('game.phaseId'),3);assert.equal(h.evalJS('game.pairs'),1);
  for(let i=0;i<12;i++)if(i!==8)h.match(i);h.tick(420);assert.equal(h.evalJS('view'),'result');
  assert.equal(h.evalJS('archiveUnlocked(phases[2])'),true);assert.equal(h.evalJS('archiveUnlocked(phases[3])'),false);
  assert.equal(h.evalJS('totalPoints()'),3200);assert.equal(n['continue-game'].hidden,false);
- n['continue-game'].click();assert.equal(h.evalJS('game.phaseId'),4);assert.equal(n['phase-music'].src,'assets/audio/pulso-do-jaragua.mp3');
- h.match(0);assert.equal(n['flip-fase2'].playCount,1);
+ n['continue-game'].click();assert.equal(h.evalJS('game.phaseId'),4);assert.equal(n['phase-music'].src,'assets/audio/violino.mp3');
+ h.match(0);assert.equal(n['flip-sound'].playCount,24);
  for(let i=1;i<12;i++)h.match(i);h.tick(420);
  assert.equal(h.evalJS('view'),'result');assert.equal(h.evalJS('totalPoints()'),4400);assert.equal(n['continue-game'].hidden,true);
  assert.match(n.record.textContent,/Todas as fases foram concluídas/);
@@ -452,6 +452,7 @@ test('bibliography includes historical, institutional and creative source groups
  assert.ok(data.some(e=>e.citation.includes('Karai Poty')||e.citation.includes('José Fernandes')));
  assert.ok(data.some(e=>e.citation.includes('ABNT NBR 6023:2025')));
  assert.ok(data.some(e=>e.pending));
+ for(const slug of ['bloop-2-186531','youpi-87023','violin-underscore-537498','license-summary'])assert.ok(data.some(e=>e.url.includes(slug)&&!e.pending));
  assert.ok(data.every(e=>e.citation.includes(e.ref)&&(!e.url||e.citation.includes('Disponível em: '))));
  assert.match(read('bibliografia.md'),/ABNT NBR 6023:2025/);
  assert.match(read('index.html'),/href="bibliografia.md" download/);

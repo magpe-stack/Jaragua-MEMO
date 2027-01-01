@@ -1,16 +1,13 @@
 # Jaraguá MEMO — Bibliografia
 Referências reunidas desde o início do projeto, organizadas de acordo com os elementos disponíveis e orientações da ABNT NBR 6023:2025. Registros incompletos são sinalizados; não foram inventadas datas de acesso, créditos ou dados editoriais.
-113 registros únicos.
+115 registros únicos.
 
 ## Fase 1 — Lugares históricos
 
 ARQUIDIOCESE DE SÃO PAULO. **Paróquia Nossa Senhora da Conceição – Jaraguá**. Disponível em: https://arquisp.org.br/regiao-brasilandia/paroquia-nossa-senhora-da-conceicao-jaragua/. Acesso em: 31 dez. 2026.
 
-
-
 ASBRAP. **A fazenda Santa Gertrudes**. Revista da ASBRAP, n. 18. Disponível em: https://www.asbrap.org.br/revista/artigos/rev18_art2.pdf. Acesso em: 31 dez. 2026.
 Nota: Registro relacionado: KIDDER, Daniel P. Reminiscências de viagens e permanências no Brasil. Relato citado em Revista da ASBRAP, n. 18, p. 20.
-
 
 CADERNOS BRASILEIROS DE ARQUITETURA. **[Projeto arquitetônico e paisagístico do Parque Estadual do Jaraguá]**. 1986.
 Nota: Referência indireta citada na pesquisa editorial; autoria, volume e páginas a confirmar.
@@ -35,14 +32,9 @@ Metadados ou consulta a confirmar.
 FUNAI. **Funai publica estudos de identificação da Terra Indígena Jaraguá (SP)**. 2013. Disponível em: https://www.gov.br/funai/pt-br/assuntos/noticias/2013/funai-publica-estudos-de-identificacao-da-terra-indigena-jaragua-sp. Acesso em: 31 dez. 2026.
 Nota: ocupação Guarani e lideranças.
 
-
 FUNDAÇÃO FLORESTAL. **Edital, 2016, p**. 16. Disponível em: https://smastr16.blob.core.windows.net/fundacaoflorestal/2016/10/Edital-1.pdf. Acesso em: 31 dez. 2026.
 
-
-
 GIESBRECHT, Ralph Mennucci. **Jaraguá**. Estações Ferroviárias do Estado de São Paulo. Disponível em: https://www.estacoesferroviarias.com.br/j/jaragua.htm. Acesso em: 31 dez. 2026.
-
-
 
 O ESTADO DE S. **PAULO**. Estátua ficou na promessa. 5 maio 1967. Disponível em: http://acervo.estadao.com.br/.
 Nota: Citado na pesquisa de Marinaldo Gomes Pedrosa, não consultado diretamente; página a confirmar.
@@ -53,7 +45,6 @@ Nota: Citado na pesquisa de Marinaldo Gomes Pedrosa, não consultado diretamente
 Metadados ou consulta a confirmar.
 
 PEDROSA, Marinaldo Gomes. **Bairro Jaraguá completa 125 anos**. Jaraguá SP Post, 2016. Disponível em: https://jaraguasp.blogspot.com/2016/10/bairro-jaragua-completa-125-anos.html.
-
 Metadados ou consulta a confirmar.
 
 PEDROSA, Marinaldo Gomes. **Escola Isabel Vieira: ex-alunos (título completo a conferir)**. Disponível em: https://jaraguasp.blogspot.com/2018/05/escola-isabel-vieira-ex-alunos-se.html.
@@ -62,11 +53,8 @@ Metadados ou consulta a confirmar.
 
 PEDROSA, Marinaldo Gomes. **História da Estrada Turística do Jaraguá: a aventura continua**. Jaraguá SP Post, abr. 2018. Disponível em: https://jaraguasp.blogspot.com/2018/04/historia-estrada-turistica-do-jaragua-via-aventura.html. Acesso em: 31 dez. 2026.
 
-
-
 PEDROSA, Marinaldo Gomes. **O que revela o opúsculo de Narciza Manzo? 23 abr**. 2017. Disponível em: https://jaraguasp.blogspot.com/2017/04/revela-opusculo-narciza-manzo.html. Acesso em: 31 dez. 2026.
 Nota: depoimento publicado de Narciza, residência do casal a partir de 1960, pintura histórica do casal; Registro relacionado: PEDROSA, Marinaldo Gomes. O que revela o opúsculo de Narciza Manzo? 23 abr. 2017.
-
 
 PEDROSA, Marinaldo Gomes. **Pintura a céu aberto no bairro Jaraguá resiste a mais de 50 anos de intempéries**. 21 abr. 2017. Disponível em: https://jaraguasp.blogspot.com/2017/04/pintura-ceu-aberto-bairro-jaragua-resiste-mais-50-anos-intemperies.html. Acesso em: 31 dez. 2026.
 Nota: Galeria Narciza, Coral da Paz, retratos e fotografias do acervo Paulo Rezzutti; Registro relacionado: PEDROSA, Marinaldo Gomes. Pintura a céu aberto no bairro Jaraguá resiste a mais de 50 anos de intempéries. 21 abr. 2017.
@@ -75,22 +63,14 @@ Metadados ou consulta a confirmar.
 PEDROSA, Marinaldo Gomes. **Uma joia escondida**. 17 dez. 2009. Disponível em: https://gomesnaldo.wordpress.com/2009/12/17/uma-joia-escondida-jaragua-jornalismo-freelance/. Acesso em: 31 dez. 2026.
 Nota: galeria, acervo e tentativa de doação; Registro relacionado: PEDROSA, Marinaldo Gomes. Uma joia escondida. 17 dez. 2009.
 
-
 R7. **Conpresp aprova tombamento de muro de antiga pedreira do Jaraguá**. 17 maio 2019. Disponível em: https://noticias.r7.com/sao-paulo/conpresp-aprova-tombamento-de-muro-de-antiga-pedreira-do-jaragua-17052019/.
-
 Metadados ou consulta a confirmar.
 
 SANTUÁRIO SIÃO JARAGUÁ. **Santuário: história**. Disponível em: https://santuariosiaojaragua.websiteseguro.com/santuario. Acesso em: 31 dez. 2026.
 
-
-
 SÃO PAULO (Estado). **Decreto n**. 26.118, de 16 de julho de 1956. Dá a denominação de Professora Isabel Vieira de Serpa e Paiva ao grupo escolar de Vila Jaraguá. Disponível em: https://www.al.sp.gov.br/repositorio/legislacao/decreto/1956/decreto-26118-16.07.1956.html. Acesso em: 31 dez. 2026.
 
-
-
 SÃO PAULO (Estado). **Fundação Florestal**. Plano de manejo do Parque Estadual do Jaraguá. Volume principal. Disponível em: https://smastr16.blob.core.windows.net/fundacaoflorestal/2012/01/PE_%20JARAGUA/Volume_Principal_completo.pdf. Acesso em: 31 dez. 2026.
-
-
 
 SÃO PAULO (Município). **Aniversário do Bairro**. 3 out. 2017. Disponível em: https://prefeitura.sp.gov.br/web/pirituba_jaragua/w/noticias/77011. Acesso em: 31 dez. 2026.
 Nota: fonte indicada pelo editor; proprietários de áreas da Fazenda Jaraguá; Registro relacionado: PREFEITURA DE SÃO PAULO. Histórico de Pirituba/Jaraguá (título a conferir).
@@ -102,61 +82,43 @@ Metadados ou consulta a confirmar.
 
 VALENTINI, Aline de Alcantara. **Dissertação, PUC-SP, p**. 22. Disponível em: https://ariel.pucsp.br/bitstream/handle/10273/1/Aline%20de%20Alcantara%20Valentini.pdf. Acesso em: 31 dez. 2026.
 
-
-
-
 ## Fase 2 — Lugares contemporâneos
 
 ADE SAMPA. **Teia Pinheirinho**. Disponível em: https://adesampa.com.br/teia/work/pinheirinho/.
-
 Metadados ou consulta a confirmar.
 
 BRASIL. **Ministério da Saúde**. Cadastro Nacional de Estabelecimentos de Saúde: CECCO Jaraguá. Disponível em: https://cnes2.datasus.gov.br/Exibe_Ficha_Estabelecimento.asp?VCo_Unidade=3550307534876.
-
 Metadados ou consulta a confirmar.
 
 DADOS CRIMES SÃO PAULO. **74º DP Jaraguá (SP): crimes e endereço da delegacia**. Disponível em: https://dadoscrimesp.com.br/delegacias/74-dp-jaragua/. Acesso em: 31 dez. 2026.
 Nota: Informações estatísticas são dinâmicas; recorte temporal da ficha deve ser revisto.
 
-
 FUNDO SOCIAL DE SÃO PAULO. **CIC Oeste Jaraguá abriga o primeiro Centro Intersetorial de Assistência à Mulher**. Disponível em: https://www.fundosocial.sp.gov.br/cic-oeste-jaragua-abriga-o-primeiro-centro-intersetorial-de-assistencia-a-mulher/.
-
 Metadados ou consulta a confirmar.
 
 GOVERNO DE SÃO PAULO. **Portal de serviços: CIC Oeste**. Disponível em: https://servicos.sp.gov.br/fcarta/49C41B09-46CF-42DD-8479-23D5534D56FE.
-
 Metadados ou consulta a confirmar.
 
 LOBO, Renato. **CPTM inaugura estação Vila Aurora nesta segunda-feira (9)**. Via Trolebus, 8 set. 2013. Atualizado em 9 set. 2013. Disponível em: https://viatrolebus.com.br/2013/09/cptm-inaugura-estacao-vila-aurora-nesta-segunda-feira-9/. Acesso em: 31 dez. 2026.
 
-
-
 PEDROSA, Marinaldo Gomes. **Inaugurado o Centro Intersetorial de Assistência à Mulher no distrito Jaraguá**. 2018. Disponível em: https://jaraguasp.blogspot.com/2018/07/inaugurado-centro-intersetorial-assistencia-mulher-distrito-jaragua.html.
-
 Metadados ou consulta a confirmar.
 
 PREFEITURA DE SÃO PAULO. **Ade Sampa inaugura unidade do Teia no bairro do Jaraguá em São Paulo**. Disponível em: https://prefeitura.sp.gov.br/web/desenvolvimento/w/ade-sampa-inaugura-unidade-do-teia-no-bairro-do-jaragu%C3%A1-em-s%C3%A3o-paulo.
-
 Metadados ou consulta a confirmar.
 
 PREFEITURA DE SÃO PAULO. **Centros de Convivência e Cooperativa por território**. Disponível em: https://prefeitura.sp.gov.br/web/saude/w/servi%C3%A7os-dos-centros-de-conviv%C3%AAncia-e-cooperativa-cecco-por-territ%C3%B3rio.
-
 Metadados ou consulta a confirmar.
 
 PREFEITURA DE SÃO PAULO. **Prefeitura de São Paulo comemora aniversário de coworking na zona noroeste da cidade**. Disponível em: https://prefeitura.sp.gov.br/web/desenvolvimento/w/prefeitura-de-s%C3%A3o-paulo-comemora-anivers%C3%A1rio-de-coworking-na-zona-noroeste-da-cidade-1.
-
 Metadados ou consulta a confirmar.
 
 PREFEITURA DE SÃO PAULO. **Rede de saúde mental/CECCO**. Disponível em: https://prefeitura.sp.gov.br/web/saude/w/saude_mental_ad/303568.
-
 Metadados ou consulta a confirmar.
 
 SÃO PAULO (Estado). **Nova estação Vila Aurora da CPTM começa a operar**. 15 set. 2013. Disponível em: https://www.sp.gov.br/sp/canais-comunicacao/noticias/nova-estacao-vila-aurora-da-cptm-comeca-a-operar/. Acesso em: 31 dez. 2026.
 
-
-
 SÃO PAULO (Estado). **Relatório anual do governo do Estado de São Paulo**. 2003, p. 240. Disponível em: https://portal.fazenda.sp.gov.br/acessoinformacao/Downloads/Relat%C3%B3rio-Anual-do-Governo-do-Estado/Relat%C3%B3rio%20Anual%20do%20Governo%20do%20Estado%20relatorio%20%202003.pdf#page=240.
-
 Metadados ou consulta a confirmar.
 
 SÃO PAULO (Estado). **Secretaria da Segurança Pública**. [Dados estatísticos de ocorrências por distrito policial].
@@ -166,109 +128,66 @@ Metadados ou consulta a confirmar.
 SÃO PAULO (Município). **Comissão do Patrimônio Imobiliário**. Pauta da reunião ordinária de 7 de julho de 2022, p. 6. Disponível em: https://www.prefeitura.sp.gov.br/cidade/secretarias/upload/governo/gestao/arquivos/QUADRO%20DE%20RESUMO%20DA%20PAUTA%2007_07_22.pdf#page=6. Acesso em: 31 dez. 2026.
 Nota: O documento informa execução da obra em 2003; a data de inauguração de 2002 da ficha precisa ser revisada.
 
-
 SÃO PAULO (Município). **Entulho no lugar certo**. 14 jun. 2012. Disponível em: https://prefeitura.sp.gov.br/web/pirituba_jaragua/w/noticias/33673. Acesso em: 31 dez. 2026.
-
-
 
 SÃO PAULO (Município). **Histórico da Biblioteca Érico Veríssimo**. Disponível em: https://prefeitura.sp.gov.br/web/cultura/w/bibliotecas/bibliotecas_bairro/bibliotecas_a_l/ericoverissimo/4673. Acesso em: 31 dez. 2026.
 
-
-
 SÃO PAULO (Município). **Prefeitura entrega segundo viaduto do Complexo Viário Jaraguá**. 18 mar. 2010. Disponível em: https://prefeitura.sp.gov.br/web/comunicacao/w/noticias/114729. Acesso em: 31 dez. 2026.
-
-
 
 SÃO PAULO (Município). **Prefeitura inaugura segundo Armazém Solidário, em que população de baixa renda pode comprar alimentos por até metade do preço**. 2024. Disponível em: https://prefeitura.sp.gov.br/web/direitos_humanos/w/noticias/362872. Acesso em: 31 dez. 2026.
 
-
-
 SÃO PAULO (Município). **Saiba mais sobre os Ecopontos**. Disponível em: https://smartsampa.prefeitura.sp.gov.br/web/pirituba_jaragua/w/noticias/129844. Acesso em: 31 dez. 2026.
 
-
-
 SECRETARIA DA JUSTIÇA E CIDADANIA. **Governo de São Paulo inaugura Espaço Prevenir no Jaraguá**. Disponível em: https://www.justica.sp.gov.br/sec_justica/imprensa/noticias/governodesaopauloinauguraespacoprevenirnojaragua.
-
 Metadados ou consulta a confirmar.
 
 UNIFESP. **Pesquisa sobre CECCO (metadados a conferir)**. Disponível em: https://repositorio.unifesp.br/items/e5751549-18b1-45ab-8872-6a75cae74d88.
-
 Metadados ou consulta a confirmar.
-
 
 ## Fase 3 — Personagens históricos
 
 ARQUIDIOCESE DE SÃO PAULO. **Paróquia Nossa Senhora da Conceição – Jaraguá**. Disponível em: https://arquisp.org.br/regiao-brasilandia/paroquia-nossa-senhora-da-conceicao-jaragua/. Acesso em: 31 dez. 2026.
 
-
-
 ASBRAP. **A fazenda Santa Gertrudes**. Revista da ASBRAP, n. 18. Disponível em: https://www.asbrap.org.br/revista/artigos/rev18_art2.pdf. Acesso em: 31 dez. 2026.
 Nota: Registro relacionado: KIDDER, Daniel P. Reminiscências de viagens e permanências no Brasil. Relato citado em Revista da ASBRAP, n. 18, p. 20.
-
 
 ASSEMBLEIA LEGISLATIVA DO ESTADO DE SÃO PAULO. **Ícone do samba paulista é homenageado na Alesp**. 2017. Disponível em: https://www.al.sp.gov.br/noticia/?id=383524. Acesso em: 31 dez. 2026.
 Nota: referência visual.
 
-
 BRASIL DE FATO. **Morre Xeramõi Karai Poty, uma das mais importantes lideranças Guarani de São Paulo**. 22 maio 2021. Disponível em: https://www.brasildefato.com.br/2021/05/22/morre-xeramoi-karai-poty-uma-das-mais-importantes-liderancas-guarani-de-sao-paulo/. Acesso em: 31 dez. 2026.
-
-
 
 CÂMARA MUNICIPAL DE SÃO PAULO. **Manhã de Sol em São Paulo, 1925**. Disponível em: https://www.saopaulo.sp.leg.br/memoria/especial/manha-de-sol-em-sao-paulo-1925/. Acesso em: 31 dez. 2026.
 
-
-
 CORREIO JUQUERY. **Morreu o padre Roberto Ostheimer**. 28 mar. 2019. Disponível em: https://correiojuquery.com.br/morreu-o-padre-roberto-ostheimer/. Acesso em: 31 dez. 2026.
-
-
 
 DICIONÁRIO CRAVO ALBIN. **Germano Mathias**. Disponível em: https://dicionariompb.com.br/artista/germano-mathias/. Acesso em: 31 dez. 2026.
 Nota: trajetória e datas.
 
-
 ESCOLA DA CIDADE. **Chão coletivo: memórias, saberes e técnicas construtivas dos Guarani Mbya na Terra Indígena Jaraguá**. Disponível em: https://editora.escoladacidade.edu.br/wp-content/uploads/2023/03/chao_coletivo_memorias-saberes-e-tecnicas-construtivas-dos-guarani-mbya-na-terra-indigena-jaragua.pdf. Acesso em: 31 dez. 2026.
-
-
 
 FOLHA DE S.PAULO. **A cacique guarani 'mãe de todos'**. 2012. Disponível em: https://www1.folha.uol.com.br/fsp/cotidiano/29878-a-cacique-guarani-mae-de-todos.shtml. Acesso em: 31 dez. 2026.
 
-
-
 FOLHA DE S.PAULO. **Jandira Augusta Venício (1934-2012) – A cacique guarani ‘mãe de todos’**. 2012. Disponível em: https://www1.folha.uol.com.br/cotidiano/1058134-jandira-augusta-venicio-1934-2012---a-cacique-guarani-mae-de-todos.shtml. Acesso em: 31 dez. 2026.
-
-
 
 FOLHA DE S.PAULO. **Música: reduto de escolas, região é inspiração para sambas**. 14 set. 2008. Disponível em: https://www1.folha.uol.com.br/fsp/especial/fj1409200819.htm. Acesso em: 31 dez. 2026.
 Nota: residência de Germano Mathias em Taipas desde aproximadamente 1993; Registro relacionado: FOLHA DE S.PAULO. Reduto de escolas, região é inspiração para sambas. 14 set. 2008.
 
-
 FUNAI. **Funai publica estudos de identificação da Terra Indígena Jaraguá (SP)**. 2013. Disponível em: https://www.gov.br/funai/pt-br/assuntos/noticias/2013/funai-publica-estudos-de-identificacao-da-terra-indigena-jaragua-sp. Acesso em: 31 dez. 2026.
 Nota: ocupação Guarani e lideranças.
 
-
 FUNDAÇÃO FLORESTAL. **Edital, 2016, p**. 16. Disponível em: https://smastr16.blob.core.windows.net/fundacaoflorestal/2016/10/Edital-1.pdf. Acesso em: 31 dez. 2026.
 
-
-
 HOMEBIOGAS BRASIL. **Xeramõi José Fernandes**. Disponível em: https://www.homebiogas.com.br/post/xeram%C3%B5i-jos%C3%A9-fernandes. Acesso em: 31 dez. 2026.
-
-
 
 JORNAL DO COMÉRCIO. **Morre Germano Mathias, o 'catedrático do samba', aos 88 anos**. 22 fev. 2023. Disponível em: https://www.jornaldocomercio.com/cultura/2023/02/1095606-morre-germano-mathias-o-catedratico-do-samba-aos-88-anos.html. Acesso em: 31 dez. 2026.
 Nota: referência visual, foto de Ernane Galvão,.
 
-
 LADEIRA, Maria Inês. **Xamõi Kambá Puku eternizou**. Centro de Trabalho Indigenista, 22 maio 2021. Disponível em: https://trabalhoindigenista.org.br/xamoi-kamba-puku-eternizou/. Acesso em: 31 dez. 2026.
 Nota: Inclui fotografias do acervo CTI.
 
-
 NAÇÕES UNIDAS BRASIL. **Em São Paulo, gêmeos Guarani unem saneamento e tradição ancestral**. Disponível em: https://brasil.un.org/pt-br/306454-em-s%C3%A3o-paulo-g%C3%AAmeos-guarani-unem-saneamento-e-tradi%C3%A7%C3%A3o-ancestral. Acesso em: 31 dez. 2026.
 
-
-
 PEDROSA, Marinaldo Gomes. **Cinema no Jaraguá: lista de filmes produzidos no distrito desde 1978**. Jaraguá SP Post, 2018. Disponível em: https://jaraguasp.blogspot.com/2018/06/cinema-no-jaragua-lista-filmes-distrito.html. Acesso em: 31 dez. 2026.
-
-
 
 PEDROSA, Marinaldo Gomes. **Dona Gertrudes: Senhora da Fazenda Jaraguá e Dama da Corte Imperial**. 2025.
 Nota: Título localizado no levantamento anterior; URL exata ainda não recuperada.
@@ -276,15 +195,11 @@ Metadados ou consulta a confirmar.
 
 PEDROSA, Marinaldo Gomes. **História da Estrada Turística do Jaraguá: a aventura continua**. Jaraguá SP Post, abr. 2018. Disponível em: https://jaraguasp.blogspot.com/2018/04/historia-estrada-turistica-do-jaragua-via-aventura.html. Acesso em: 31 dez. 2026.
 
-
-
 PEDROSA, Marinaldo Gomes. **O distrito Jaraguá e sua produção cinematográfica**. 2018. Disponível em: https://jaraguasp.blogspot.com/2018/02/distrito-jaragua-producao-cinematografica.html. Acesso em: 31 dez. 2026.
 Nota: Oscar Blois,.
 
-
 PEDROSA, Marinaldo Gomes. **O que revela o opúsculo de Narciza Manzo? 23 abr**. 2017. Disponível em: https://jaraguasp.blogspot.com/2017/04/revela-opusculo-narciza-manzo.html. Acesso em: 31 dez. 2026.
 Nota: depoimento publicado de Narciza, residência do casal a partir de 1960, pintura histórica do casal; Registro relacionado: PEDROSA, Marinaldo Gomes. O que revela o opúsculo de Narciza Manzo? 23 abr. 2017.
-
 
 PEDROSA, Marinaldo Gomes. **Pintura a céu aberto no bairro Jaraguá resiste a mais de 50 anos de intempéries**. 21 abr. 2017. Disponível em: https://jaraguasp.blogspot.com/2017/04/pintura-ceu-aberto-bairro-jaragua-resiste-mais-50-anos-intemperies.html. Acesso em: 31 dez. 2026.
 Nota: Galeria Narciza, Coral da Paz, retratos e fotografias do acervo Paulo Rezzutti; Registro relacionado: PEDROSA, Marinaldo Gomes. Pintura a céu aberto no bairro Jaraguá resiste a mais de 50 anos de intempéries. 21 abr. 2017.
@@ -292,39 +207,26 @@ Metadados ou consulta a confirmar.
 
 PEDROSA, Marinaldo Gomes. **RTV Unicamp libera documentário sobre Oscar Blois para o Jaraguá SP Post**. 2017. Disponível em: https://jaraguasp.blogspot.com/2017/08/rtv-unicamp-libera-documentario-oscar-blois-jaragua-sp-post.html. Acesso em: 31 dez. 2026.
 
-
-
 PEDROSA, Marinaldo Gomes. **Uma joia escondida**. 17 dez. 2009. Disponível em: https://gomesnaldo.wordpress.com/2009/12/17/uma-joia-escondida-jaragua-jornalismo-freelance/. Acesso em: 31 dez. 2026.
 Nota: galeria, acervo e tentativa de doação; Registro relacionado: PEDROSA, Marinaldo Gomes. Uma joia escondida. 17 dez. 2009.
-
 
 PIRES, Aline Marinho Marks. **O espelho Guarani Mbya: a autoimagem do Guarani Mbya na transição da infância para a juventude**. 2019. Dissertação (Mestrado) – Universidade de São Paulo, São Paulo, 2019. Disponível em: https://teses.usp.br/teses/disponiveis/8/8161/tde-23102019-174615/publico/2019_AlineMarinhoMarksPires_VCorr.pdf. Acesso em: 31 dez. 2026.
 Nota: Registro relacionado: PIRES, Aline Marinho Marks. Dissertação, USP, 2019 (título a conferir); Página 50 consultada no levantamento.
 
-
 PREFEITURA DE SÃO PAULO. **Bairro da Freguesia do Ó**. Disponível em: https://prefeitura.sp.gov.br/web/cultura/w/bibliotecas/bibliotecas_bairro/bibliotecas_m_z/thalescastanhodeandrade/5570. Acesso em: 31 dez. 2026.
-
-
 
 REIS, Aquiles. **São Paulo, berço de sambas e de sambistas como Germano Mathias**. A Gazeta, 8 jun. 2021. Disponível em: https://www.agazeta.com.br/colunas/aquiles-reis/sao-paulo-berco-de-sambas-e-de-sambistas-como-germano-mathias-0621. Acesso em: 31 dez. 2026.
 Nota: residência e fotografia de Henrique Manreza/Folhapress.
 
-
 REPEP/USP. **Referências culturais: TICP Jaraguá–Perus**. Disponível em: https://repep.fflch.usp.br/sites/repep.fflch.usp.br/files/upload/TICP%20JPA_mapa_16%20gr_fica_compressao.pdf. Acesso em: 31 dez. 2026.
 
-
-
 SÃO PAULO (Município). **A retomada: São Paulo é território indígena**. Disponível em: https://autodromodeinterlagos.prefeitura.sp.gov.br/documents/d/assistencia_social/a-retomada-sao-paulo-e-territorio-indigena-pdf. Acesso em: 31 dez. 2026.
-
-
 
 SÃO PAULO (Município). **Aniversário do Bairro**. 3 out. 2017. Disponível em: https://prefeitura.sp.gov.br/web/pirituba_jaragua/w/noticias/77011. Acesso em: 31 dez. 2026.
 Nota: fonte indicada pelo editor; proprietários de áreas da Fazenda Jaraguá; Registro relacionado: PREFEITURA DE SÃO PAULO. Histórico de Pirituba/Jaraguá (título a conferir).
 Metadados ou consulta a confirmar.
 
 SÃO PAULO (Município). **Diário Oficial do Município, 5 jun**. 1985, p. 2. Disponível em: https://www.imprensaoficial.com.br/DO/GatewayPDF.aspx?caderno=Di%C3%A1rio+do+Munic%C3%ADpio&data=05%2F06%2F1985&link=%2F1985%2Fdiario+do+municipio%2Fjunho%2F05%2Fpag_0002_37BKOVL5OHTUUe793DECD5QHUK4.pdf&pagina=2&paginaordenacao=100002. Acesso em: 31 dez. 2026.
-
-
 
 SÃO PAULO BAIRROS. **Praça Pedro Guilherme Vivan**. Disponível em: https://saopaulobairros.com.br/ruas/praca-pedro-guilherme-vivan. Acesso em: 31 dez. 2026.
 Nota: fonte indicada pelo editor, indisponível na consulta atual); fonte indicada, conferir registro municipal original e datas; Registro relacionado: DICIONÁRIO DE RUAS / São Paulo Bairros. Praça Pedro Guilherme Vivan.
@@ -336,34 +238,21 @@ Metadados ou consulta a confirmar.
 
 TESTA, Adriana. **Caminhos de saberes**. USP. Disponível em: https://spap.fflch.usp.br/sites/spap.fflch.usp.br/files/Adriana%20Testa%20-%20Caminhos%20de%20saberes%2011%2007%202018.pdf. Acesso em: 31 dez. 2026.
 
-
-
 TV BRASIL. **Sambista Germano Mathias morre aos 88 anos**. 23 fev. 2023. Disponível em: https://tvbrasil.ebc.com.br/reporter-sao-paulo/2023/02/sambista-germano-mathias-morre-aos-88-anos?page=1. Acesso em: 31 dez. 2026.
-
-
 
 VALENTINI, Aline de Alcantara. **Dissertação, PUC-SP, p**. 22. Disponível em: https://ariel.pucsp.br/bitstream/handle/10273/1/Aline%20de%20Alcantara%20Valentini.pdf. Acesso em: 31 dez. 2026.
 
-
-
 VILARINHO, Sueli. **Muito obrigado pela sua dedicação, Padre Roberto Ostheimer**. Schoenstatt.org, 28 mar. 2019. Disponível em: https://www.schoenstatt.org/pt/vida-em-alianca/testemunho-vivo/2019/03/muito-obrigado-pela-sua-dedicacao-padre-roberto-ostheimer/. Acesso em: 31 dez. 2026.
 Nota: biografia e fotografia (crédito da fotografia a conferir).
-
-
 
 ## Fase 4 — Viajantes
 
 ANPUH. **Anais do encontro regional de 2018, p**. 6. Disponível em: https://www.encontro2018.rj.anpuh.org/resources/anais/8/1520732426_ARQUIVO_AnpuhRiodeJaneiro-Julho2018.pdf. Acesso em: 31 dez. 2026.
 
-
-
 ASBRAP. **A fazenda Santa Gertrudes**. Revista da ASBRAP, n. 18. Disponível em: https://www.asbrap.org.br/revista/artigos/rev18_art2.pdf. Acesso em: 31 dez. 2026.
 Nota: Registro relacionado: KIDDER, Daniel P. Reminiscências de viagens e permanências no Brasil. Relato citado em Revista da ASBRAP, n. 18, p. 20.
 
-
 BERALDO, K. **et al**. Florística e aspectos fitogeográficos dos “campos” do Parque Estadual do Jaraguá, São Paulo, Brasil. Boletim de Botânica da Universidade de São Paulo, v. 36, 2018. Disponível em: https://doi.org/10.11606/issn.2316-9052.v36ip1-22. Acesso em: 31 dez. 2026.
-
-
 
 FLORA BRASILIENSIS. **Prooemium: Collectores**. Von Martius, p. 57; Sellow, p. 110. Disponível em: https://www.e-rara.ch/download/pdf/13887154.pdf. Acesso em: 31 dez. 2026.
 Nota: Registro relacionado: FLORA BRASILIENSIS. Prooemium: Collectores: Sellow. p. 110.
@@ -371,48 +260,31 @@ Metadados ou consulta a confirmar.
 
 INTERNATIONAL PLANT NAMES INDEX. **Cyclopogon torusus**. Brade 6207, Jaraguá, 11 ago. 1912. Disponível em: https://www.ipni.org/n/77080236-1. Acesso em: 31 dez. 2026.
 
-
-
 MAWE, John. **Travels in the interior of Brazil**. 1812. Disponível em: https://acervo.ler.app.br/livros/tecnico-outros/cp021278.pdf. Acesso em: 31 dez. 2026.
 Nota: Relato citado em estudo secundário arquivado no endereço indicado.
 Metadados ou consulta a confirmar.
 
 MUSÉUM NATIONAL D’HISTOIRE NATURELLE. **Niphidium crassifolium**. Exemplar P01350101; coleta 304, fevereiro de 1839. Disponível em: https://science.mnhn.fr/institution/mnhn/collection/p/item/p01350101. Acesso em: 31 dez. 2026.
 
-
-
 RENNER, Susanne Sabine. **A revision of Rhynchanthera (Melastomataceae)**. Nordic Journal of Botany, Copenhagen, v. 9, p. 601–630, 1990. Disponível em: https://citeseerx.ist.psu.edu/document?doi=b3456fbe95312083e82f5bbd3352a96d2dbcfc96&repid=rep1&type=pdf. Acesso em: 31 dez. 2026.
 Nota: Registro Usteri 2 = 11580 (BR), janeiro de 1907.
 
-
 SAINT-HILAIRE, Auguste de. **Viagem à Província de São Paulo**. Relato de 1819 citado em PAULA NETA, Maria Lina de. Lembranças de um pouso de tropeiros. Disponível em: https://educapes.capes.gov.br/bitstream/capes/713102/2/Lembran%C3%A7as%20de%20um%20pouso%20de%20tropeiros.%20Disserta%C3%A7%C3%A3o%20Maria%20Lina%20de%20Paula%20Neta.pdf. Acesso em: 31 dez. 2026.
-
-
 
 SENADO FEDERAL. **História dos fundadores do Império do Brasil**. v. 1, p. 158. Disponível em: https://www2.senado.leg.br/bdsf/bitstream/handle/id/609577/Historia_fundadores_imperio_Brasil_v.1.pdf. Acesso em: 31 dez. 2026.
 
-
-
 SILVA, Rosilene Rodrigues. **Tese, UFPR, registro Brade & Tamandaré 6406, Jaraguá, 5 jun**. 1913. Disponível em: https://acervodigital.ufpr.br/xmlui/bitstream/handle/1884/87543/D%20-%20D%20-%20ROSILENE%20RODRIGUES%20SILVA.pdf?isAllowed=y&sequence=1. Acesso em: 31 dez. 2026.
-
-
 
 SPIX, Johann Baptist von; MARTIUS, Carl Friedrich Philipp von. **Travels in Brazil, in the years 1817–1820**. v. 2. Disponível em: https://upload.wikimedia.org/wikipedia/commons/9/99/Travels_in_Brazil%2C_in_the_years_1817-1820_vol2.pdf. Acesso em: 31 dez. 2026.
 Nota: Registro relacionado: SPIX; MARTIUS. Travels in Brazil, in the years 1817–1820. v. 2.
 
-
 STREAPCO, João Paulo França. **Não há ponto final no morro das ambições! O bairro do Jaguaré como estudo de caso do processo de urbanização do município de São Paulo (1850–1935)**. 2022. Tese (Doutorado) – Universidade de São Paulo, São Paulo, 2022. Disponível em: https://teses.usp.br/teses/disponiveis/8/8137/tde-06102022-122141/publico/2022_JoaoPauloFrancaStreapco_VCorrig.pdf. Acesso em: 31 dez. 2026.
 Nota: Página 45 consultada no levantamento.
 
-
 UNESP. **Dissertação, p**. 62. Disponível em: https://repositorio.unesp.br/server/api/core/bitstreams/c7532bad-4b23-4fc9-be95-18643a38b661/content. Acesso em: 31 dez. 2026.
-
 Metadados ou consulta a confirmar.
 
 VARELA, Alex Gonçalves; LOPES, Maria Margaret. **A viagem mineralógica pela Capitania de São Paulo realizada pelos naturalistas José Bonifácio de Andrada e Silva, e Martim Francisco Ribeiro de Andrada (1820)**. Cadernos de História, v. 7, n. 2, dez. 2012. Disponível em: https://periodicos.ufop.br/cadernosdehistoria/pt_BR/article/download/5484/4056/. Acesso em: 31 dez. 2026.
-
-
-
 
 ## Pesquisas complementares
 
@@ -428,17 +300,14 @@ Metadados ou consulta a confirmar.
 Nota: Link fornecido pelo editor; autoria, título original e crédito iconográfico ainda não confirmados.
 Metadados ou consulta a confirmar.
 
-CAMPOS, Pedro Dias de. **As minas de ouro no Jaraguá**. Revista do Instituto Histórico e Geográfico de São Paulo, v. 27. Conferência de 21 jun. 1929. Disponível em: https://ihgsp.org.br/wp-content/uploads/2018/03/Vol-27.pdf. Acesso em: 31 dez. 2026.
-Nota: propriedade de Manuel Preto em 1615. Conferir paginação e ano de publicação.
-
-
 CÂMARA MUNICIPAL DE SÃO PAULO. **[Emenda ao Projeto de Lei n**. 536/2018]. Disponível em: https://www.saopaulo.sp.leg.br/iah/fulltext/emenda/EPL0536-2018-1262A6532.pdf.
-
 Metadados ou consulta a confirmar.
 
 CÂMARA MUNICIPAL DE SÃO PAULO. **Revista Apartes, ago**. 2014, p. 26–33. Disponível em: https://www.saopaulo.sp.leg.br/apartes-anteriores/wp-content/uploads/sites/9/2017/03/revista_APARTES_AGO14_26a33.pdf. Acesso em: 31 dez. 2026.
 Nota: mineração de Manuel Preto.
 
+CAMPOS, Pedro Dias de. **As minas de ouro no Jaraguá**. Revista do Instituto Histórico e Geográfico de São Paulo, v. 27. Conferência de 21 jun. 1929. Disponível em: https://ihgsp.org.br/wp-content/uploads/2018/03/Vol-27.pdf. Acesso em: 31 dez. 2026.
+Nota: propriedade de Manuel Preto em 1615. Conferir paginação e ano de publicação.
 
 CEPLITE. **Praça Pedro Guilherme Vivan**. Disponível em: https://ceplite.com.br/sp/sao-paulo/rua/praca-pedro-guilherme-vivan.
 Nota: Fonte indicada pelo editor para o logradouro.
@@ -449,13 +318,10 @@ Nota: Portal QEdu; responsabilidade institucional exata a conferir. Fonte indica
 Metadados ou consulta a confirmar.
 
 SÃO PAULO (Estado). **Secretaria da Educação**. Transparência Educação: ficha da escola código 243. Disponível em: https://transparencia.educacao.sp.gov.br/Home/DetalhesEscola?codesc=243.
-
 Metadados ou consulta a confirmar.
 
 SÃO PAULO BAIRROS. **Jardim Vivan**. Disponível em: https://saopaulobairros.com.br/bairros/jardim-vivan.
-
 Metadados ou consulta a confirmar.
-
 
 ## Iconografia, áudio e desenvolvimento
 
@@ -463,27 +329,27 @@ Metadados ou consulta a confirmar.
 Nota: Oscar Blois, Henrique e Narciza Manzo, Cacica Jandira, Karai Poty, Padre Roberto, Germano Mathias e viajantes. Autores, datas e acervos individuais ainda não confirmados; não atribuir autenticidade às reconstruções.
 Metadados ou consulta a confirmar.
 
+BREIZHIZOU29 (Freesound). **youpi**. Pixabay, 16 ago. 2022. 1 arquivo sonoro (MP3). Disponível em: https://pixabay.com/sound-effects/people-youpi-87023/. Acesso em: 31 dez. 2026.
+Nota: Publicado no Pixabay pela conta freesound_community. Arquivo fornecido pelo editor; efeito de acerto nas quatro fases desde a versão 0.1.21, com ajustes de silêncio, equalização e nível.
+
 chisper-message-pop-638350.mp3. **[Arquivo sonoro fornecido pelo editor]**.
-Nota: Efeito de virada das fases 2 e 4. Autor, origem e licença não confirmados; gravações de referência não incorporadas às trilhas originais.
+Nota: Efeito de virada das fases 2 e 4. Autor, origem e licença não confirmados; gravações de referência não incorporadas às trilhas originais; Crédito histórico: material ou referência de versões anteriores; não incorporado à versão 0.1.21.
 Metadados ou consulta a confirmar.
 
-farran_ez-suspense-cinematic-violin-underscore-537498.mp3. **[Arquivo sonoro fornecido pelo editor]**.
-Nota: Referência de atmosfera da fase 1. Autor, origem e licença não confirmados; gravações de referência não incorporadas às trilhas originais.
-Metadados ou consulta a confirmar.
+FARRAN_EZ. **Suspense Cinematic Violin Underscore**. Pixabay, 5 jun. 2026. 1 arquivo sonoro (MP3). Disponível em: https://pixabay.com/sound-effects/musical-suspense-cinematic-violin-underscore-537498/. Acesso em: 31 dez. 2026.
+Nota: Sinalizado como gerado por IA na página de origem. Arquivo fornecido pelo editor; trilha das quatro fases desde a versão 0.1.21, adaptada em nível, equalização e fades. Antes disso, serviu como referência de atmosfera.
 
-floraphonic-bloop-2-186531.mp3. **[Arquivo sonoro fornecido pelo editor]**.
-Nota: Efeito de virada das fases 1 e 3. Autor, origem e licença não confirmados; gravações de referência não incorporadas às trilhas originais.
-Metadados ou consulta a confirmar.
+FLORAPHONIC. **Bloop 2**. Pixabay, 17 jan. 2024. 1 arquivo sonoro (MP3). Disponível em: https://pixabay.com/sound-effects/film-special-effects-bloop-2-186531/. Acesso em: 31 dez. 2026.
+Nota: Arquivo fornecido pelo editor: efeito de virada das quatro fases desde a versão 0.1.21. Adaptado por corte de silêncio, filtro, fade e ajuste de volume. Também serviu de referência às versões anteriores.
 
 GOOGLE. **Google Maps: Street View**. [Capturas da Estrada das Taipas, Rua Paulo Arentino e outros locais do Jaraguá]. 2022–2024.
 Nota: Capturas fornecidas pelo editor; não incorporadas diretamente ao jogo. Datas e URLs individuais não plenamente registradas.
 Metadados ou consulta a confirmar.
 
 MAGPE STACK. **Ecos do Passado**. 2026. 1 arquivo sonoro (MP3, 72 s).
-Nota: Trilha original criada com assistência de IA (OpenAI), usada nas fases 1 e 3. Arquivo integrante do aplicativo.
+Nota: Trilha original criada com assistência de IA (OpenAI), usada nas fases 1 e 3. Arquivo integrante do aplicativo; Crédito histórico: material ou referência de versões anteriores; não incorporado à versão 0.1.21.
 
-
-MAGPE STACK. **Jaraguá MEMO**. Jogo educativo da memória. Versão 0.1.20. 2026. Disponível em: https://magpe-stack.github.io/Jaragua-MEMO/.
+MAGPE STACK. **Jaraguá MEMO**. Jogo educativo da memória. Versão 0.1.21. 2026. Disponível em: https://magpe-stack.github.io/Jaragua-MEMO/.
 Nota: Idealização e desenvolvimento: Magpe Stack. Assistência: ChatGPT, OpenAI. Editor-chefe: Marinaldo Gomes Pedrosa.
 Metadados ou consulta a confirmar.
 
@@ -494,23 +360,22 @@ Metadados ou consulta a confirmar.
 MAGPE STACK. **Jaraguá MEMO: ilustrações das fases 1 a 4**. São Paulo, 2026. 48 imagens digitais.
 Nota: Representações aproximadas geradas com IA (OpenAI). Não são fotografias ou retratos históricos autênticos; referências documentais são distintas das reconstruções hipotéticas.
 
-
 MAGPE STACK. **Par encontrado**. 2026. 1 arquivo sonoro (MP3).
-Nota: Efeito original criado com assistência de IA (OpenAI).
-
+Nota: Efeito original criado com assistência de IA (OpenAI); Crédito histórico: material ou referência de versões anteriores; não incorporado à versão 0.1.21.
 
 MAGPE STACK. **Pulso do Jaraguá**. 2026. 1 arquivo sonoro (MP3).
-Nota: Trilha original criada com assistência de IA (OpenAI), usada nas fases 2 e 4.
-
+Nota: Trilha original criada com assistência de IA (OpenAI), usada nas fases 2 e 4; Crédito histórico: material ou referência de versões anteriores; não incorporado à versão 0.1.21.
 
 PEDROSA, Marinaldo Gomes. **Jaraguá Post**. Website. Disponível em: https://jaraguapost.substack.com/.
 Nota: Website editorial oficial.
 Metadados ou consulta a confirmar.
 
+PIXABAY. **Content License Summary**. [S. l.], [s. d.]. Disponível em: https://pixabay.com/service/license-summary/. Acesso em: 31 dez. 2026.
+Nota: Condições de uso e adaptação dos materiais sonoros incorporados ao jogo; a distribuição independente dos arquivos não é autorizada pela licença.
+
 studiokolomna-clock-ticking-60-second-countdown-118231.mp3. **[Arquivo sonoro fornecido pelo editor]**.
-Nota: Referência de pulsação da fase 2. Autor, origem e licença não confirmados; gravações de referência não incorporadas às trilhas originais.
+Nota: Referência de pulsação da fase 2. Autor, origem e licença não confirmados; gravações de referência não incorporadas às trilhas originais; Crédito histórico: material ou referência de versões anteriores; não incorporado à versão 0.1.21.
 Metadados ou consulta a confirmar.
 
 UNIVERSIDADE FEDERAL DE JATAÍ. **Elaboração de referências – ABNT NBR 6023:2025**. Sistema de Bibliotecas. Disponível em: https://sibi.ufj.edu.br/elaboracao-de-referencias-abnt-nbr-60232025/. Acesso em: 31 dez. 2026.
-
 

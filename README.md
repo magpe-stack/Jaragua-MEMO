@@ -1,4 +1,4 @@
-# Jaraguá MEMO — v0.1.20
+# Jaraguá MEMO — v0.1.21
 
 Jogo educativo da memória sobre a história e o patrimônio do distrito do Jaraguá, um dos 96 distritos da cidade de São Paulo. Esta versão contém as quatro fases completas: **Lugares históricos**, **Lugares contemporâneos**, **Personagens históricos** e **Viajantes**. São 48 fichas e ilustrações, 96 cartas ao todo e 24 cartas embaralhadas por fase.
 
@@ -34,7 +34,14 @@ A versão do aplicativo e do cache é definida em `version.js`; incremente `JARA
 - Fases completas: Lugares históricos, Lugares contemporâneos, Personagens históricos e Viajantes. Cada fase é desbloqueada depois da conclusão da anterior.
 - As 48 imagens fornecidas foram convertidas para WebP de 900 × 900 pixels para reduzir o tamanho do jogo.
 
-## Atualização v0.1.20
+## Atualização v0.1.21
+
+- Áudio unificado nas quatro fases: Bloop 2 nas viradas válidas, youpi nos acertos e trilha de violino em loop, com volume inferior aos efeitos.
+- Remoção dos cinco arquivos sonoros anteriores; preservação dos créditos históricos na Bibliografia.
+- Ajustes de equalização, nível, silêncios e transições dos três arquivos fornecidos pelo editor.
+- Cache offline renovado e ficha técnica atualizada.
+
+## Atualização v0.1.20 (histórico)
 
 - Página **Bibliografia**, disponível no menu e em Sobre, sem exigir fases concluídas.
 - 113 registros reunidos desde o início do projeto, incluindo fontes das quatro fases, pesquisa complementar e créditos de imagens, áudio e desenvolvimento. Organização alfabética, busca, filtros e paginação; download da lista completa.
@@ -93,22 +100,17 @@ A versão do aplicativo e do cache é definida em `version.js`; incremente `JARA
 - Correção do nome Biblioteca Pública Érico Veríssimo e da ficha da antiga pedreira.
 - Preservação dos recordes, preferências, desbloqueios e trilha da Fase 1.
 
-## Trilha sonora
+## Trilha sonora e efeitos
 
-**Ecos do Passado** — trilha sonora original da Fase 1 (72 segundos), produzida para acompanhar a memória e o patrimônio do Jaraguá. Produção e direção artística: Magpe Stack. Geração musical assistida por inteligência artificial — OpenAI, 2026. A trilha foi criada a partir de orientações de atmosfera e instrumentação, sem incorporar trechos da gravação de referência. O arquivo MP3 é incluído no pacote e no cache offline.
+As quatro fases utilizam o mesmo conjunto de gravações fornecidas pelo editor, adaptadas para o Jaraguá MEMO:
 
-**Pulso do Jaraguá** — trilha sonora original da Fase 2, com pulsação de relógio e piano, gerada com assistência de inteligência artificial para o jogo (OpenAI, 2026). Não utiliza trechos do áudio de referência.
+- **Suspense Cinematic Violin Underscore** — Farran_ez (Pixabay). Trilha de violino em loop, com equalização suave, redução de volume e fades nas extremidades.
+- **Bloop 2** — Floraphonic (Pixabay). Efeito em cada virada válida, inclusive a segunda carta de um par correto; silêncio final removido e nível ajustado.
+- **youpi** — breizhizou29 (Freesound, publicado no Pixabay por freesound_community). Efeito exclusivo de acerto, com equalização e pequeno atraso no início para distinguir o bloop da celebração.
 
-As fases 3 e 4 reutilizam, respectivamente, Ecos do Passado e Pulso do Jaraguá e os efeitos de virada correspondentes. O efeito de acerto permanece comum às quatro fases.
+A trilha é mais baixa que os efeitos. O volume e o botão silenciar no topo controlam os três áudios e preservam as preferências. A trilha começa ao jogar, pausa durante as fichas, na pausa da partida ou quando a página fica em segundo plano. A navegação e o cronômetro funcionam mesmo se o navegador bloquear o áudio. Os três arquivos são armazenados no cache offline.
 
-A música de cada fase começa ao iniciar a partida, repete enquanto o jogador está na partida e pausa com o cronômetro, durante as fichas e quando a página fica em segundo plano. Os botões de volume e de som no topo controlam as músicas e os efeitos separadamente da navegação; as preferências são guardadas no navegador. Não há reprodução automática ao abrir Iniciar ou Acervo. O cronômetro e o jogo funcionam mesmo se o navegador impedir o áudio.
-
-### Efeitos sonoros
-
-- Fase 1: adaptação do arquivo fornecido `floraphonic-bloop-2-186531.mp3`, com tonalidade mais grave, suavização e eco curto.
-- Fase 2: adaptação do arquivo fornecido `chisper-message-pop-638350.mp3`, com tonalidade mais aguda, ataque curto e equalização mais brilhante.
-
-Os arquivos de origem são materiais apresentados pelo idealizador. A adaptação não implica transferência de direitos sobre o material original; a licença dos arquivos de referência deve ser confirmada antes da redistribuição pública.
+As gravações adaptadas não são composições originais da Magpe Stack; seus créditos e fontes constam na [Bibliografia](bibliografia.md). A licença dos áudios é independente da licença proprietária do aplicativo: [Pixabay Content License](https://pixabay.com/service/license-summary/). Os arquivos foram incorporados ao jogo, não oferecidos como biblioteca sonora independente. As antigas trilhas e efeitos não acompanham esta versão, mas permanecem registrados como créditos históricos.
 
 ## Transparência das ilustrações
 

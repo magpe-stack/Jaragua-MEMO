@@ -223,6 +223,26 @@ const bibliographyEntries = [
   },
   {
     "groups": [
+      "credits"
+    ],
+    "ref": "BREIZHIZOU29 (Freesound). youpi. Pixabay, 16 ago. 2022. 1 arquivo sonoro (MP3).",
+    "url": "https://pixabay.com/sound-effects/people-youpi-87023/",
+    "access": "31 dez. 2026",
+    "notes": [
+      "Publicado no Pixabay pela conta freesound_community. Arquivo fornecido pelo editor; efeito de acerto nas quatro fases desde a versão 0.1.21, com ajustes de silêncio, equalização e nível."
+    ],
+    "pending": false,
+    "subjects": [
+      "Efeitos sonoros",
+      "youpi"
+    ],
+    "citation": "BREIZHIZOU29 (Freesound). youpi. Pixabay, 16 ago. 2022. 1 arquivo sonoro (MP3). Disponível em: https://pixabay.com/sound-effects/people-youpi-87023/. Acesso em: 31 dez. 2026.",
+    "lead": "BREIZHIZOU29 (Freesound). ",
+    "title": "youpi",
+    "tail": ". Pixabay, 16 ago. 2022. 1 arquivo sonoro (MP3)."
+  },
+  {
+    "groups": [
       "1"
     ],
     "ref": "CADERNOS BRASILEIROS DE ARQUITETURA. [Projeto arquitetônico e paisagístico do Parque Estadual do Jaraguá]. 1986.",
@@ -239,23 +259,6 @@ const bibliographyEntries = [
     "lead": "CADERNOS BRASILEIROS DE ARQUITETURA. ",
     "title": "[Projeto arquitetônico e paisagístico do Parque Estadual do Jaraguá]",
     "tail": ". 1986."
-  },
-  {
-    "groups": [
-      "research"
-    ],
-    "ref": "CAMPOS, Pedro Dias de. As minas de ouro no Jaraguá. Revista do Instituto Histórico e Geográfico de São Paulo, v. 27. Conferência de 21 jun. 1929.",
-    "url": "https://ihgsp.org.br/wp-content/uploads/2018/03/Vol-27.pdf",
-    "access": "31 dez. 2026",
-    "notes": [
-      "propriedade de Manuel Preto em 1615. Conferir paginação e ano de publicação"
-    ],
-    "pending": false,
-    "subjects": [],
-    "citation": "CAMPOS, Pedro Dias de. As minas de ouro no Jaraguá. Revista do Instituto Histórico e Geográfico de São Paulo, v. 27. Conferência de 21 jun. 1929. Disponível em: https://ihgsp.org.br/wp-content/uploads/2018/03/Vol-27.pdf. Acesso em: 31 dez. 2026.",
-    "lead": "CAMPOS, Pedro Dias de. ",
-    "title": "As minas de ouro no Jaraguá",
-    "tail": ". Revista do Instituto Histórico e Geográfico de São Paulo, v. 27. Conferência de 21 jun. 1929."
   },
   {
     "groups": [
@@ -312,6 +315,23 @@ const bibliographyEntries = [
     "groups": [
       "research"
     ],
+    "ref": "CAMPOS, Pedro Dias de. As minas de ouro no Jaraguá. Revista do Instituto Histórico e Geográfico de São Paulo, v. 27. Conferência de 21 jun. 1929.",
+    "url": "https://ihgsp.org.br/wp-content/uploads/2018/03/Vol-27.pdf",
+    "access": "31 dez. 2026",
+    "notes": [
+      "propriedade de Manuel Preto em 1615. Conferir paginação e ano de publicação"
+    ],
+    "pending": false,
+    "subjects": [],
+    "citation": "CAMPOS, Pedro Dias de. As minas de ouro no Jaraguá. Revista do Instituto Histórico e Geográfico de São Paulo, v. 27. Conferência de 21 jun. 1929. Disponível em: https://ihgsp.org.br/wp-content/uploads/2018/03/Vol-27.pdf. Acesso em: 31 dez. 2026.",
+    "lead": "CAMPOS, Pedro Dias de. ",
+    "title": "As minas de ouro no Jaraguá",
+    "tail": ". Revista do Instituto Histórico e Geográfico de São Paulo, v. 27. Conferência de 21 jun. 1929."
+  },
+  {
+    "groups": [
+      "research"
+    ],
     "ref": "CEPLITE. Praça Pedro Guilherme Vivan.",
     "url": "https://ceplite.com.br/sp/sao-paulo/rua/praca-pedro-guilherme-vivan",
     "access": "",
@@ -335,7 +355,8 @@ const bibliographyEntries = [
     "url": "",
     "access": "",
     "notes": [
-      "Efeito de virada das fases 2 e 4. Autor, origem e licença não confirmados; gravações de referência não incorporadas às trilhas originais"
+      "Efeito de virada das fases 2 e 4. Autor, origem e licença não confirmados; gravações de referência não incorporadas às trilhas originais",
+      "Crédito histórico: material ou referência de versões anteriores; não incorporado à versão 0.1.21."
     ],
     "pending": true,
     "subjects": [],
@@ -418,18 +439,21 @@ const bibliographyEntries = [
     "groups": [
       "credits"
     ],
-    "ref": "farran_ez-suspense-cinematic-violin-underscore-537498.mp3. [Arquivo sonoro fornecido pelo editor].",
-    "url": "",
-    "access": "",
+    "ref": "FARRAN_EZ. Suspense Cinematic Violin Underscore. Pixabay, 5 jun. 2026. 1 arquivo sonoro (MP3).",
+    "url": "https://pixabay.com/sound-effects/musical-suspense-cinematic-violin-underscore-537498/",
+    "access": "31 dez. 2026",
     "notes": [
-      "Referência de atmosfera da fase 1. Autor, origem e licença não confirmados; gravações de referência não incorporadas às trilhas originais"
+      "Sinalizado como gerado por IA na página de origem. Arquivo fornecido pelo editor; trilha das quatro fases desde a versão 0.1.21, adaptada em nível, equalização e fades. Antes disso, serviu como referência de atmosfera."
     ],
-    "pending": true,
-    "subjects": [],
-    "citation": "farran_ez-suspense-cinematic-violin-underscore-537498.mp3. [Arquivo sonoro fornecido pelo editor].",
-    "lead": "farran_ez-suspense-cinematic-violin-underscore-537498.mp3. ",
-    "title": "[Arquivo sonoro fornecido pelo editor]",
-    "tail": "."
+    "pending": false,
+    "subjects": [
+      "Trilha sonora",
+      "Violino"
+    ],
+    "citation": "FARRAN_EZ. Suspense Cinematic Violin Underscore. Pixabay, 5 jun. 2026. 1 arquivo sonoro (MP3). Disponível em: https://pixabay.com/sound-effects/musical-suspense-cinematic-violin-underscore-537498/. Acesso em: 31 dez. 2026.",
+    "lead": "FARRAN_EZ. ",
+    "title": "Suspense Cinematic Violin Underscore",
+    "tail": ". Pixabay, 5 jun. 2026. 1 arquivo sonoro (MP3)."
   },
   {
     "groups": [
@@ -455,18 +479,21 @@ const bibliographyEntries = [
     "groups": [
       "credits"
     ],
-    "ref": "floraphonic-bloop-2-186531.mp3. [Arquivo sonoro fornecido pelo editor].",
-    "url": "",
-    "access": "",
+    "ref": "FLORAPHONIC. Bloop 2. Pixabay, 17 jan. 2024. 1 arquivo sonoro (MP3).",
+    "url": "https://pixabay.com/sound-effects/film-special-effects-bloop-2-186531/",
+    "access": "31 dez. 2026",
     "notes": [
-      "Efeito de virada das fases 1 e 3. Autor, origem e licença não confirmados; gravações de referência não incorporadas às trilhas originais"
+      "Arquivo fornecido pelo editor: efeito de virada das quatro fases desde a versão 0.1.21. Adaptado por corte de silêncio, filtro, fade e ajuste de volume. Também serviu de referência às versões anteriores."
     ],
-    "pending": true,
-    "subjects": [],
-    "citation": "floraphonic-bloop-2-186531.mp3. [Arquivo sonoro fornecido pelo editor].",
-    "lead": "floraphonic-bloop-2-186531.mp3. ",
-    "title": "[Arquivo sonoro fornecido pelo editor]",
-    "tail": "."
+    "pending": false,
+    "subjects": [
+      "Efeitos sonoros",
+      "Bloop 2"
+    ],
+    "citation": "FLORAPHONIC. Bloop 2. Pixabay, 17 jan. 2024. 1 arquivo sonoro (MP3). Disponível em: https://pixabay.com/sound-effects/film-special-effects-bloop-2-186531/. Acesso em: 31 dez. 2026.",
+    "lead": "FLORAPHONIC. ",
+    "title": "Bloop 2",
+    "tail": ". Pixabay, 17 jan. 2024. 1 arquivo sonoro (MP3)."
   },
   {
     "groups": [
@@ -793,7 +820,8 @@ const bibliographyEntries = [
     "url": "",
     "access": "",
     "notes": [
-      "Trilha original criada com assistência de IA (OpenAI), usada nas fases 1 e 3. Arquivo integrante do aplicativo"
+      "Trilha original criada com assistência de IA (OpenAI), usada nas fases 1 e 3. Arquivo integrante do aplicativo",
+      "Crédito histórico: material ou referência de versões anteriores; não incorporado à versão 0.1.21."
     ],
     "pending": false,
     "subjects": [],
@@ -806,7 +834,7 @@ const bibliographyEntries = [
     "groups": [
       "credits"
     ],
-    "ref": "MAGPE STACK. Jaraguá MEMO. Jogo educativo da memória. Versão 0.1.20. 2026.",
+    "ref": "MAGPE STACK. Jaraguá MEMO. Jogo educativo da memória. Versão 0.1.21. 2026.",
     "url": "https://magpe-stack.github.io/Jaragua-MEMO/",
     "access": "",
     "notes": [
@@ -814,10 +842,10 @@ const bibliographyEntries = [
     ],
     "pending": true,
     "subjects": [],
-    "citation": "MAGPE STACK. Jaraguá MEMO. Jogo educativo da memória. Versão 0.1.20. 2026. Disponível em: https://magpe-stack.github.io/Jaragua-MEMO/.",
+    "citation": "MAGPE STACK. Jaraguá MEMO. Jogo educativo da memória. Versão 0.1.21. 2026. Disponível em: https://magpe-stack.github.io/Jaragua-MEMO/.",
     "lead": "MAGPE STACK. ",
     "title": "Jaraguá MEMO",
-    "tail": ". Jogo educativo da memória. Versão 0.1.20. 2026."
+    "tail": ". Jogo educativo da memória. Versão 0.1.21. 2026."
   },
   {
     "groups": [
@@ -861,7 +889,8 @@ const bibliographyEntries = [
     "url": "",
     "access": "",
     "notes": [
-      "Efeito original criado com assistência de IA (OpenAI)"
+      "Efeito original criado com assistência de IA (OpenAI)",
+      "Crédito histórico: material ou referência de versões anteriores; não incorporado à versão 0.1.21."
     ],
     "pending": false,
     "subjects": [],
@@ -878,7 +907,8 @@ const bibliographyEntries = [
     "url": "",
     "access": "",
     "notes": [
-      "Trilha original criada com assistência de IA (OpenAI), usada nas fases 2 e 4"
+      "Trilha original criada com assistência de IA (OpenAI), usada nas fases 2 e 4",
+      "Crédito histórico: material ou referência de versões anteriores; não incorporado à versão 0.1.21."
     ],
     "pending": false,
     "subjects": [],
@@ -1215,6 +1245,26 @@ const bibliographyEntries = [
     "lead": "PIRES, Aline Marinho Marks. ",
     "title": "O espelho Guarani Mbya: a autoimagem do Guarani Mbya na transição da infância para a juventude",
     "tail": ". 2019. Dissertação (Mestrado) – Universidade de São Paulo, São Paulo, 2019."
+  },
+  {
+    "groups": [
+      "credits"
+    ],
+    "ref": "PIXABAY. Content License Summary. [S. l.], [s. d.].",
+    "url": "https://pixabay.com/service/license-summary/",
+    "access": "31 dez. 2026",
+    "notes": [
+      "Condições de uso e adaptação dos materiais sonoros incorporados ao jogo; a distribuição independente dos arquivos não é autorizada pela licença."
+    ],
+    "pending": false,
+    "subjects": [
+      "Licença",
+      "Áudio"
+    ],
+    "citation": "PIXABAY. Content License Summary. [S. l.], [s. d.]. Disponível em: https://pixabay.com/service/license-summary/. Acesso em: 31 dez. 2026.",
+    "lead": "PIXABAY. ",
+    "title": "Content License Summary",
+    "tail": ". [S. l.], [s. d.]."
   },
   {
     "groups": [
@@ -1849,7 +1899,8 @@ const bibliographyEntries = [
     "url": "",
     "access": "",
     "notes": [
-      "Referência de pulsação da fase 2. Autor, origem e licença não confirmados; gravações de referência não incorporadas às trilhas originais"
+      "Referência de pulsação da fase 2. Autor, origem e licença não confirmados; gravações de referência não incorporadas às trilhas originais",
+      "Crédito histórico: material ou referência de versões anteriores; não incorporado à versão 0.1.21."
     ],
     "pending": true,
     "subjects": [],

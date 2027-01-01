@@ -273,25 +273,24 @@ function ready(phase){return Array.isArray(phase.cards)&&phase.cards.length===12
 let currentPhase=phases[0],places=currentPhase.cards,view='start',archivePhase=null,archiveReturn='catalog',studyIndex=0,perPage=0,game=null,modalPause=false,catalogMode='archive',catalogReturn=null;
 const dialog=$('modal');
 let finalDiscoveryGame=null, modalInUse=false;
-// Trilhas originais das fases. A preferência sobrevive a atualizações e reinícios.
+// Áudio compartilhado pelas quatro fases. A preferência sobrevive a atualizações e reinícios.
 const musicKey='jaragua-memo-music-v1';
 let musicEnabled=safeStore.get(musicKey)!==false;
 const phaseMusic=$('phase-music');
-const phaseFlips={1:$('flip-fase1'),2:$('flip-fase2'),3:$('flip-fase1'),4:$('flip-fase2')};
+const flipSound=$('flip-sound');
 const matchSound=$('match-sound');
 function stopFlipSounds(){
- for(const sound of new Set(Object.values(phaseFlips))){sound.pause();try{sound.currentTime=0}catch{}}
+ flipSound.pause();try{flipSound.currentTime=0}catch{}
 }
 function stopMatchSound(){
  matchSound.pause();try{matchSound.currentTime=0}catch{}
 }
 function playMatchSound(){
  if(!musicEnabled||document.hidden)return;
- stopFlipSounds();
  try{matchSound.currentTime=0;const pending=matchSound.play();if(pending&&typeof pending.catch==='function')pending.catch(()=>{});}catch{}
 }
-function playFlipSound(phaseId){
- const sound=phaseFlips[phaseId];
+function playFlipSound(){
+ const sound=flipSound;
  if(!musicEnabled||!sound||document.hidden)return;
  try{sound.currentTime=0;const pending=sound.play();if(pending&&typeof pending.catch==='function')pending.catch(()=>{});}catch{}
 }
@@ -300,7 +299,7 @@ const savedVolume=safeStore.get(volumeKey);
 let gameVolume=typeof savedVolume==='number'&&Number.isFinite(savedVolume)?Math.max(0,Math.min(100,savedVolume)):80;
 function applyVolume(){
  const value=gameVolume/100;
- for(const sound of [phaseMusic,...new Set(Object.values(phaseFlips)),matchSound]){try{sound.volume=value;sound.muted=!musicEnabled||gameVolume===0;}catch{}}
+ for(const sound of [phaseMusic,flipSound,matchSound]){try{sound.volume=value;sound.muted=!musicEnabled||gameVolume===0;}catch{}}
  $('volume-level').value=String(gameVolume);$('volume-value').textContent=gameVolume+'%';
 }
 function closeVolume(){ $('volume-panel').hidden=true;$('volume-toggle').setAttribute('aria-expanded','false'); }
@@ -309,13 +308,14 @@ $('volume-level').addEventListener('input',()=>{gameVolume=Math.max(0,Math.min(1
 document.addEventListener('click',event=>{if(!$('volume-panel').hidden&&!event.target.closest('#audio-controls'))closeVolume()});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('volume-panel').hidden){closeVolume();$('volume-toggle').focus();event.preventDefault()}});
 applyVolume();
-const phaseTracks={1:{src:'assets/audio/ecos-do-passado.mp3',title:'Ecos do Passado'},2:{src:'assets/audio/pulso-do-jaragua.mp3',title:'Pulso do Jaraguá'},3:{src:'assets/audio/ecos-do-passado.mp3',title:'Ecos do Passado'},4:{src:'assets/audio/pulso-do-jaragua.mp3',title:'Pulso do Jaraguá'}};
-let loadedMusicPhase=1;
+const sharedTrack={src:'assets/audio/violino.mp3',title:'Suspense Cinematic Violin Underscore'};
+const phaseTracks={1:sharedTrack,2:sharedTrack,3:sharedTrack,4:sharedTrack};
+let loadedMusicPhase=0;
 function selectPhaseMusic(id){
  if(loadedMusicPhase===id)return;
  phaseMusic.pause();
  loadedMusicPhase=id;
- if(phaseTracks[id])phaseMusic.src=phaseTracks[id].src;
+ if(phaseTracks[id]&&!String(phaseMusic.src||'').endsWith(phaseTracks[id].src))phaseMusic.src=phaseTracks[id].src;
  updateMusicControl();
 }
 const speakerPath='<path d="M3 9v6h4l5 4V5L7 9z"/>';
@@ -679,8 +679,8 @@ function choose(i){
  if(view!=='play'||modalInUse||dialog.open||!game||game.finished||completedPhases.has(game.phaseId)||game.locked)return;
  if(game.matched.has(i)){openDiscovery(game.deck[i]);return}
  if(game.open.includes(i))return;
- game.open.push(i);setTile(i,'open');
- if(game.open.length===1){playFlipSound(game.phaseId);$('game-message').textContent='Encontre outra carta igual.';saveActiveGame();return}
+ game.open.push(i);setTile(i,'open');playFlipSound();
+ if(game.open.length===1){$('game-message').textContent='Encontre outra carta igual.';saveActiveGame();return}
  game.moves++;const [a,b]=game.open;
  if(game.deck[a]===game.deck[b]){
  playMatchSound();
@@ -703,7 +703,6 @@ function choose(i){
   setTimeout(()=>{if(game===finished&&view==='play')show('result')},420);
  }
  }else{
- playFlipSound(game.phaseId);
  game.locked=true;$('game-message').textContent='Não foi dessa vez. Tente outro par.';updateStats();
  const g=game;game.pending=setTimeout(()=>{if(game!==g)return;setTile(a,'down');setTile(b,'down');g.open=[];g.locked=false;g.pending=null;saveActiveGame()},850);
  }
@@ -917,8 +916,8 @@ const technicalSections=[
   {title:'Pesquisa e referências',text:'Publicações institucionais, registros patrimoniais e memória local.',links:[['Conpresp • antiga pedreira','https://noticias.r7.com/sao-paulo/conpresp-aprova-tombamento-de-muro-de-antiga-pedreira-do-jaragua-17052019/'],['Decreto nº 20.967/1985','https://legislacao.prefeitura.sp.gov.br/decreto-20967-de-4-de-junho-de-1985'],['Memórias locais • 125 anos','https://jaraguasp.blogspot.com/2016/10/bairro-jaragua-completa-125-anos.html'],['Bibliografia','#bibliografia']]}
  ]},
  {tab:'Áudio',blocks:[
-  {title:'Trilha sonora original',lines:[['Fases 1 e 3','Ecos do Passado'],['Fases 2 e 4','Pulso do Jaraguá']],text:'Produção e direção artística: Magpe Stack. Geração musical assistida por IA — OpenAI, 2026.'},
-  {title:'Efeitos sonoros',text:'Viradas adaptadas dos arquivos fornecidos ao projeto e efeito original Par encontrado. Licenças dos áudios de referência devem ser respeitadas; as trilhas não incorporam as gravações de referência.'},
+  {title:'Trilha sonora',lines:[['Fases 1 a 4','Suspense Cinematic Violin Underscore — Farran_ez']],text:'Gravação fornecida pelo editor, adaptada em volume, equalização e transições para reprodução em loop.'},
+  {title:'Efeitos sonoros',lines:[['Virada de carta','Bloop 2 — Floraphonic'],['Par encontrado','youpi — breizhizou29 (Freesound)']],text:'Gravações fornecidas pelo editor, adaptadas para o jogo. Trilha em volume inferior aos efeitos. Créditos e licença Pixabay na Bibliografia.',links:[['Bibliografia','#bibliografia'],['Licença dos áudios','https://pixabay.com/service/license-summary/']]},
   {title:'Licença e direitos',text:'Uso gratuito para jogar e instalar. Licença proprietária; não é uma licença de código aberto. Todos os direitos reservados, respeitados os direitos de terceiros e as exceções legais.',links:[['Licença de uso','LICENSE.txt']]}
  ]},
  {tab:'Sistema',blocks:[

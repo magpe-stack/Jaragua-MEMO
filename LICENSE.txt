@@ -24,3 +24,9 @@ em que sejam legalmente protegidos e de titularidade da Magpe Stack.
 
 O aplicativo é disponibilizado no estado em que se encontra, sem
 garantias adicionais, ressalvados os direitos assegurados em lei.
+
+Os áudios Bloop 2, youpi e Suspense Cinematic Violin Underscore são
+materiais de terceiros adaptados e incorporados ao jogo, sujeitos à
+Pixabay Content License (https://pixabay.com/service/license-summary/).
+Os créditos e fontes estão em bibliografia.md. A licença proprietária
+do aplicativo não substitui os direitos e termos aplicáveis a esses áudios.
