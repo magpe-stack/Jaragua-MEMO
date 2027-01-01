@@ -329,7 +329,7 @@ function updateMusicControl(){
 }
 function syncMusic(){
  if(!musicEnabled||view!=='play'||document.hidden||dialog.open)stopFlipSounds();
- if(!musicEnabled||document.hidden||view==='catalog'||view==='study'||view==='start')stopMatchSound();
+ if(!musicEnabled||document.hidden||view==='catalog'||view==='study'||view==='start'||view==='bibliografia')stopMatchSound();
  const shouldPlay=musicEnabled&&view==='play'&&phaseTracks[game?.phaseId]&&!game.finished&&game.started!==null&&!document.hidden&&!dialog.open;
  if(!shouldPlay){if(!phaseMusic.paused)phaseMusic.pause();return;}
  selectPhaseMusic(game.phaseId);
@@ -347,6 +347,7 @@ function selectNav(){
  $('start-menu').classList.toggle('active',view==='start');
  $('play-menu').classList.toggle('active',view==='play'||view==='result');
  $('collection').classList.toggle('active',view==='study'||view==='catalog');
+ $('bibliografia-menu').classList.toggle('active',view==='bibliografia');
 }
 let mainMenuOpen=false;
 function closeMainMenu(focus=false){
@@ -378,7 +379,7 @@ document.addEventListener('keydown',event=>{
  }
 });
 window.addEventListener('storage',event=>{if(event.key===null||phases.some(phase=>event.key===phaseKey(phase.id)))updateTotalPoints();if(event.key===null||event.key===volumeKey){const v=safeStore.get(volumeKey);gameVolume=typeof v==='number'&&Number.isFinite(v)?Math.max(0,Math.min(100,v)):80;applyVolume()}if(event.key===null||event.key===musicKey){musicEnabled=safeStore.get(musicKey)!==false;applyVolume();updateMusicControl();syncMusic()}});
-function show(id){closeControlHelp();closeMainMenu();closeVolume();view=id;$('audio-controls').hidden=id!=='play'&&id!=='result';['start','catalog','study','play','result'].forEach(s=>$(s).hidden=s!==id);selectNav();syncMusic();requestAnimationFrame(()=>{if(id==='study')renderStudy();if(id==='play')fitBoard();if(id==='catalog')renderCatalog();if(id==='start')renderStart()});}
+function show(id){closeControlHelp();closeMainMenu();closeVolume();view=id;$('audio-controls').hidden=id!=='play'&&id!=='result';['start','catalog','study','play','result','bibliografia'].forEach(s=>$(s).hidden=s!==id);selectNav();syncMusic();requestAnimationFrame(()=>{if(id==='study')renderStudy();if(id==='play')fitBoard();if(id==='catalog')renderCatalog();if(id==='start')renderStart();if(id==='bibliografia')renderBibliography()});}
 function archiveUnlocked(phase){return unlocked(phase)&&ready(phase)&&completedPhases.has(phase.id)}
 function refreshCompleted(){
  const persisted=safeStore.get(progressKey);
@@ -456,6 +457,59 @@ function openPhase(phase,mode){
  currentPhase=phase;places=phase.cards;places.forEach(p=>{const img=new Image();img.src=p.img});
  startGame();
 }
+// Bibliografia: referências independentes do desbloqueio das cartas.
+const bibGroups={'1':'Fase 1','2':'Fase 2','3':'Fase 3','4':'Fase 4',research:'Pesquisa complementar',credits:'Créditos e metodologia'};
+let bibOffset=0,bibSize=1,bibFilter='all',bibQuery='',bibHistory=[];
+const normalizeBib=text=>String(text).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
+function filteredBibliography(){
+ const words=normalizeBib(bibQuery).trim().split(/\s+/).filter(Boolean);
+ return bibliographyEntries.filter(ref=>(bibFilter==='all'||ref.groups.includes(bibFilter))&&words.every(word=>normalizeBib([ref.citation,...ref.subjects,...ref.notes].join(' ')).includes(word)));
+}
+function makeBibEntry(ref){
+ const item=document.createElement('article');item.className='bib-entry';
+ const meta=document.createElement('div');meta.className='bib-meta';meta.textContent=ref.groups.map(g=>bibGroups[g]).join(' · ')+(ref.pending?' · Dados a confirmar':'');
+ const citation=document.createElement('p');citation.className='bib-reference';
+ const pre=document.createElement('span');pre.textContent=ref.lead;
+ const title=document.createElement('strong');title.textContent=ref.title;
+ const post=document.createElement('span');post.textContent=ref.tail;
+ citation.append(pre,title,post);
+ if(ref.url){
+  const available=document.createElement('span');available.textContent=' Disponível em: ';
+  const link=document.createElement('a');link.href=ref.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=ref.url;link.className='bib-url';link.title=ref.url;citation.append(available,link);
+ }
+ if(ref.access){const accessed=document.createElement('span');accessed.textContent=' Acesso em: '+ref.access+'.';citation.append(accessed)}
+ else if(ref.url){const missing=document.createElement('span');missing.textContent=' Data de acesso não registrada.';citation.append(missing)}
+ item.append(meta,citation);
+ if(ref.notes.length){const note=document.createElement('p');note.className='bib-entry-note';note.textContent=ref.notes.join('; ');note.title=note.textContent;item.append(note)}
+ return item;
+}
+function renderBibliography(){
+ if(view!=='bibliografia')return;
+ const rows=filteredBibliography(),list=$('bib-list');
+ const limit=innerHeight<590||innerWidth<560?1:innerHeight<790?2:3;
+ bibSize=limit;bibOffset=Math.max(0,Math.min(bibOffset,Math.max(0,rows.length-1)));
+ if(!rows.length){const empty=document.createElement('p');empty.className='bib-empty';empty.textContent='Nenhuma referência corresponde à busca.';list.replaceChildren(empty);bibOffset=0}
+ else{
+  const draw=()=>list.replaceChildren(...rows.slice(bibOffset,bibOffset+bibSize).map(makeBibEntry));
+  draw();
+  while(bibSize>1&&list.scrollHeight>list.clientHeight+2){bibSize--;draw()}
+ }
+ $('bib-count').textContent=rows.length+' de '+bibliographyEntries.length+' registros';
+ $('bib-page').textContent=rows.length?(bibOffset+1)+'–'+Math.min(rows.length,bibOffset+bibSize)+' de '+rows.length:'0 de 0';
+ $('bib-prev').disabled=bibOffset===0;
+ $('bib-next').disabled=bibOffset+bibSize>=rows.length;
+}
+function showBibliography(){
+ if(pendingBeforeNavigation())return;
+ if(game&&!game.finished)stopClock();
+ show('bibliografia');
+}
+$('bibliografia-menu').onclick=showBibliography;
+$('bib-filter').addEventListener('change',()=>{bibFilter=$('bib-filter').value;bibOffset=0;bibHistory=[];renderBibliography()});
+$('bib-search').addEventListener('input',()=>{bibQuery=$('bib-search').value;bibOffset=0;bibHistory=[];renderBibliography()});
+$('bib-prev').onclick=()=>{bibOffset=bibHistory.length?bibHistory.pop():Math.max(0,bibOffset-bibSize);renderBibliography()};
+$('bib-next').onclick=()=>{bibHistory.push(bibOffset);bibOffset+=bibSize;renderBibliography()};
+
 function selectStartHelp(menu){
  $('start-instructions').classList.toggle('show-resources',menu);
  $('start-help-how').setAttribute('aria-pressed',String(!menu));
@@ -792,7 +846,7 @@ function fitBoard(){
  const board=$('board');board.style.setProperty('--cols',best.cols);board.style.setProperty('--gap',gap+'px');board.style.setProperty('--card',Math.max(1,best.size)+'px');
 }
 new ResizeObserver(()=>{if(view==='play')fitBoard()}).observe($('board-zone'));
-let resizeID;window.addEventListener('resize',()=>{clearTimeout(resizeID);resizeID=setTimeout(()=>{if(view==='study')renderStudy();if(view==='play')fitBoard()},80)});
+let resizeID;window.addEventListener('resize',()=>{clearTimeout(resizeID);resizeID=setTimeout(()=>{if(view==='study')renderStudy();if(view==='play')fitBoard();if(view==='bibliografia')renderBibliography()},80)});
 function prepareResult(){
  if(!game?.finished)return;
  const key=phaseKey(game.phaseId),points=Math.max(0,1200-(game.moves-12)*10),best=safeStore.get(key),time=Math.round(game.elapsed);
@@ -860,7 +914,7 @@ const technicalSections=[
  {tab:'Conteúdo',blocks:[
   {title:'Proposta educativa',text:'Jogo da memória sobre a história, a cultura e o patrimônio do distrito do Jaraguá, um dos 96 distritos de São Paulo. '+technicalReady.length+' fases disponíveis, com '+technicalPlaces+' fichas educativas e '+technicalPlaces*2+' cartas ao todo.'},
   {title:'Ilustrações',text:'Representações artísticas aproximadas geradas com IA; não são fotografias ou documentos históricos autênticos. Retratos baseados em referências e reconstruções hipotéticas são distinguidos nas fichas e nas fontes.'},
-  {title:'Pesquisa e referências',text:'Publicações institucionais, registros patrimoniais e memória local.',links:[['Conpresp • antiga pedreira','https://noticias.r7.com/sao-paulo/conpresp-aprova-tombamento-de-muro-de-antiga-pedreira-do-jaragua-17052019/'],['Decreto nº 20.967/1985','https://legislacao.prefeitura.sp.gov.br/decreto-20967-de-4-de-junho-de-1985'],['Memórias locais • 125 anos','https://jaraguasp.blogspot.com/2016/10/bairro-jaragua-completa-125-anos.html'],['Bibliografia das fases 3 e 4','referencias.html']]}
+  {title:'Pesquisa e referências',text:'Publicações institucionais, registros patrimoniais e memória local.',links:[['Conpresp • antiga pedreira','https://noticias.r7.com/sao-paulo/conpresp-aprova-tombamento-de-muro-de-antiga-pedreira-do-jaragua-17052019/'],['Decreto nº 20.967/1985','https://legislacao.prefeitura.sp.gov.br/decreto-20967-de-4-de-junho-de-1985'],['Memórias locais • 125 anos','https://jaraguasp.blogspot.com/2016/10/bairro-jaragua-completa-125-anos.html'],['Bibliografia','#bibliografia']]}
  ]},
  {tab:'Áudio',blocks:[
   {title:'Trilha sonora original',lines:[['Fases 1 e 3','Ecos do Passado'],['Fases 2 e 4','Pulso do Jaraguá']],text:'Produção e direção artística: Magpe Stack. Geração musical assistida por IA — OpenAI, 2026.'},
@@ -880,7 +934,7 @@ function technicalElement(tag,className,text){
  return node;
 }
 function technicalLink(label,url){
- const a=technicalElement('a','',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;
+ const a=technicalElement('a','',label);a.href=url;if(url==='#bibliografia'){a.onclick=event=>{event?.preventDefault();dialog.close();showBibliography()};return a}a.target='_blank';a.rel='noopener noreferrer';return a;
 }
 function renderAbout(){
  const body=$('modal-content');body.replaceChildren();
@@ -927,3 +981,4 @@ document.addEventListener('visibilitychange',()=>{if(view==='play'&&game&&!game.
 window.addEventListener('pagehide',()=>{saveActiveGame();phaseMusic.pause();stopFlipSounds();stopMatchSound()});
 places.forEach(p=>{const img=new Image();img.src=p.img});
 restoreActiveGame();renderStart();selectNav();updateTotalPoints();
+if(typeof location!=='undefined'&&location.hash==='#bibliografia')showBibliography();
