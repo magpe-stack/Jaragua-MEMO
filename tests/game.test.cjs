@@ -67,7 +67,7 @@ test('archive of a completed phase can be consulted during another game without 
 test('legacy records still unlock completed archives; service worker version includes all existing illustrations',()=>{
  const h=harness({'jaragua-memo-fase1-record-v1':{points:1000,time:12345,moves:15}});assert.equal(h.evalJS('archiveUnlocked(phases[0])'),true);
  h.nodes.collection.click();assert.equal(h.nodes['phase-grid'].children[0].disabled,false);assert.equal(h.nodes['phase-grid'].children[1].disabled,true);
- const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.25'/);assert.match(sw,/length: 12/);
+ const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.26'/);assert.match(sw,/length: 12/);
  for(let i=1;i<=12;i++)assert.ok(fs.existsSync(path.join(root,'assets',String(i).padStart(2,'0')+'.webp')));
 });
 
@@ -375,7 +375,7 @@ test('technical About sheet uses live version, logo, editorial credit, website a
  const h=harness(),n=h.nodes;n.about.click();
  assert.equal(n.modal.open,true);assert.equal(n['modal-title'].textContent,'Sobre o Jaraguá MEMO');
  const body=n['modal-content'],sheet=body.querySelector('.technical-sheet');
- assert.ok(sheet);assert.match(sheet.textContent,/v0.1.25/);assert.match(sheet.textContent,/jornalista Marinaldo Gomes Pedrosa/);assert.match(sheet.textContent,/Magpe Stack/);assert.match(sheet.textContent,/Privacidade/);assert.match(sheet.textContent,/Licença e direitos/);
+ assert.ok(sheet);assert.match(sheet.textContent,/v0.1.26/);assert.match(sheet.textContent,/jornalista Marinaldo Gomes Pedrosa/);assert.match(sheet.textContent,/Magpe Stack/);assert.match(sheet.textContent,/Privacidade/);assert.match(sheet.textContent,/Licença e direitos/);
  assert.ok(sheet.descendants.some(node=>node.tagName==='img'&&node.src==='icons/icon-192.png'));
  const links=sheet.descendants.filter(node=>node.tagName==='a');
  assert.ok(links.some(a=>a.textContent==='Website Jaraguá Post'&&a.href==='https://jaraguapost.substack.com/'));
@@ -518,4 +518,13 @@ test('phase 5 plays the common soundtrack and identical combo sequence; new phas
  assert.equal(n['phase-music'].paused,false);assert.equal(h.evalJS('game.streak'),0);
  h.match(0);h.match(1);assert.equal(n['match-sound'].playCount,1);assert.equal(n['combo-sound-2'].playCount,1);
  for(let i=2;i<12;i++)h.match(i);h.tick(420);assert.equal(h.evalJS('totalPoints()'),5200);assert.equal(h.evalJS('view'),'result');
+});
+
+test('SoundDino credits identify all four combo sounds and the declared license conditions',()=>{
+ const h=harness(),data=JSON.parse(h.evalJS('JSON.stringify(bibliographyEntries)'));
+ const effects=data.filter(e=>e.subjects.includes('SoundDino')&&e.title!=='Efeitos sonoros gratuitos para edição e áudios livres de royalties: perguntas frequentes');
+ assert.equal(effects.length,4);assert.ok(effects.every(e=>e.url.includes('sounddino.com')&&e.pending&&e.access==='1 jan. 2027'));
+ assert.ok(data.some(e=>e.url==='https://sounddino.com/pt/'&&e.notes.some(n=>n.includes('redistribuição'))));
+ assert.match(read('bibliografia.md'),/141 registros únicos/);assert.equal(data.length,141);
+ h.nodes.about.click();assert.match(h.nodes['modal-content'].textContent,/SoundDino/);
 });

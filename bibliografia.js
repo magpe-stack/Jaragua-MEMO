@@ -112,22 +112,23 @@ const bibliographyEntries = [
     "groups": [
       "credits"
     ],
-    "ref": "An exclamation of surprise from the small crowd. [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3).",
-    "url": "",
-    "access": "",
+    "ref": "An exclamation of surprise from the small crowd. [S. l.]: SoundDino, [2024]. 1 arquivo sonoro (MP3).",
+    "url": "https://sounddino.com/en/effects/surprise/",
+    "access": "1 jan. 2027",
     "notes": [
-      "Arquivo fornecido pelo editor: an-exclamation-of-surprise-from-the-small-crowd.mp3. Título e ano conforme metadados do MP3. Autoria, página de origem e licença ainda não confirmadas; efeito de combo a partir da v0.1.25, adaptado por corte de silêncio, filtragem, ajuste de volume e fades."
+      "Arquivo fornecido pelo editor: an-exclamation-of-surprise-from-the-small-crowd.mp3. Título e ano conforme metadados do MP3. Fonte confirmada pelo editor como SoundDino; autoria individual não informada. O catálogo declara licença gratuita para jogos e edições; efeito de combo a partir da v0.1.25, adaptado por corte de silêncio, filtragem, ajuste de volume e fades. Ano conforme metadados do arquivo, não data de publicação verificada."
     ],
     "pending": true,
     "subjects": [
       "Áudio",
       "Combos",
-      "Efeitos sonoros"
+      "Efeitos sonoros",
+      "SoundDino"
     ],
-    "citation": "An exclamation of surprise from the small crowd. [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3).",
+    "citation": "An exclamation of surprise from the small crowd. [S. l.]: SoundDino, [2024]. 1 arquivo sonoro (MP3). Disponível em: https://sounddino.com/en/effects/surprise/. Acesso em: 1 jan. 2027.",
     "lead": "",
     "title": "An exclamation of surprise from the small crowd",
-    "tail": ". [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3)."
+    "tail": ". [S. l.]: SoundDino, [2024]. 1 arquivo sonoro (MP3)."
   },
   {
     "groups": [
@@ -477,22 +478,23 @@ const bibliographyEntries = [
     "groups": [
       "credits"
     ],
-    "ref": "Exclamation of surprise. [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3).",
-    "url": "",
-    "access": "",
+    "ref": "Exclamation of surprise. [S. l.]: SoundDino, [2024]. 1 arquivo sonoro (MP3).",
+    "url": "https://sounddino.com/en/effects/surprise/",
+    "access": "1 jan. 2027",
     "notes": [
-      "Arquivo fornecido pelo editor: exclamation-of-surprise (1).mp3. Título e ano conforme metadados do MP3. Autoria, página de origem e licença ainda não confirmadas; efeito de combo a partir da v0.1.25, adaptado por corte de silêncio, filtragem, ajuste de volume e fades."
+      "Arquivo fornecido pelo editor: exclamation-of-surprise (1).mp3. Título e ano conforme metadados do MP3. Fonte confirmada pelo editor como SoundDino; autoria individual não informada. O catálogo declara licença gratuita para jogos e edições; efeito de combo a partir da v0.1.25, adaptado por corte de silêncio, filtragem, ajuste de volume e fades. Ano conforme metadados do arquivo, não data de publicação verificada."
     ],
     "pending": true,
     "subjects": [
       "Áudio",
       "Combos",
-      "Efeitos sonoros"
+      "Efeitos sonoros",
+      "SoundDino"
     ],
-    "citation": "Exclamation of surprise. [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3).",
+    "citation": "Exclamation of surprise. [S. l.]: SoundDino, [2024]. 1 arquivo sonoro (MP3). Disponível em: https://sounddino.com/en/effects/surprise/. Acesso em: 1 jan. 2027.",
     "lead": "",
     "title": "Exclamation of surprise",
-    "tail": ". [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3)."
+    "tail": ". [S. l.]: SoundDino, [2024]. 1 arquivo sonoro (MP3)."
   },
   {
     "groups": [
@@ -924,22 +926,24 @@ const bibliographyEntries = [
     "groups": [
       "credits"
     ],
-    "ref": "Joyful exclamation of a small group. [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3).",
-    "url": "",
-    "access": "",
+    "ref": "Joyful exclamation of a small group. [S. l.]: SoundDino, [2024]. 1 arquivo sonoro (MP3).",
+    "url": "https://sounddino.com/en/effects/crowd/",
+    "access": "1 jan. 2027",
     "notes": [
-      "Arquivo fornecido pelo editor: joyful-exclamation-of-a-small-group.mp3. Título e ano conforme metadados do MP3. Autoria, página de origem e licença ainda não confirmadas; efeito de combo a partir da v0.1.25, adaptado por corte de silêncio, filtragem, ajuste de volume e fades."
+      "Arquivo fornecido pelo editor: joyful-exclamation-of-a-small-group.mp3. Título e ano conforme metadados do MP3. Fonte confirmada pelo editor como SoundDino; autoria individual não informada. O catálogo declara licença gratuita para jogos e edições; efeito de combo a partir da v0.1.25, adaptado por corte de silêncio, filtragem, ajuste de volume e fades. Ano conforme metadados do arquivo, não data de publicação verificada.",
+      "No catálogo, título correspondente: Joyful exclamation of approval from a small group."
     ],
     "pending": true,
     "subjects": [
       "Áudio",
       "Combos",
-      "Efeitos sonoros"
+      "Efeitos sonoros",
+      "SoundDino"
     ],
-    "citation": "Joyful exclamation of a small group. [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3).",
+    "citation": "Joyful exclamation of a small group. [S. l.]: SoundDino, [2024]. 1 arquivo sonoro (MP3). Disponível em: https://sounddino.com/en/effects/crowd/. Acesso em: 1 jan. 2027.",
     "lead": "",
     "title": "Joyful exclamation of a small group",
-    "tail": ". [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3)."
+    "tail": ". [S. l.]: SoundDino, [2024]. 1 arquivo sonoro (MP3)."
   },
   {
     "groups": [
@@ -1779,6 +1783,28 @@ const bibliographyEntries = [
   },
   {
     "groups": [
+      "credits"
+    ],
+    "ref": "SOUNDDINO. Efeitos sonoros gratuitos para edição e áudios livres de royalties: perguntas frequentes. [S. l.], [s. d.].",
+    "url": "https://sounddino.com/pt/",
+    "access": "1 jan. 2027",
+    "notes": [
+      "A seção de perguntas frequentes declara permissão de uso comercial em jogos, adaptação dos efeitos e dispensa de atribuição. Não foi verificada autorização específica para redistribuição dos arquivos isoladamente. Fonte dos efeitos indicada pelo editor: https://sounddino.com/pt/search/?kind=sound&s=exclama%C3%A7%C3%A3o."
+    ],
+    "pending": false,
+    "subjects": [
+      "Áudio",
+      "Combos",
+      "SoundDino",
+      "Licença"
+    ],
+    "lead": "SOUNDDINO. ",
+    "title": "Efeitos sonoros gratuitos para edição e áudios livres de royalties: perguntas frequentes",
+    "tail": ". [S. l.], [s. d.].",
+    "citation": "SOUNDDINO. Efeitos sonoros gratuitos para edição e áudios livres de royalties: perguntas frequentes. [S. l.], [s. d.]. Disponível em: https://sounddino.com/pt/. Acesso em: 1 jan. 2027."
+  },
+  {
+    "groups": [
       "4"
     ],
     "ref": "SPIX, Johann Baptist von; MARTIUS, Carl Friedrich Philipp von. Travels in Brazil, in the years 1817–1820. v. 2.",
@@ -2518,21 +2544,22 @@ const bibliographyEntries = [
     "groups": [
       "credits"
     ],
-    "ref": "Wind breath exclamation surprise. [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3).",
-    "url": "",
-    "access": "",
+    "ref": "Wind breath exclamation surprise. [S. l.]: SoundDino, [2024]. 1 arquivo sonoro (MP3).",
+    "url": "https://sounddino.com/en/effects/surprise/",
+    "access": "1 jan. 2027",
     "notes": [
-      "Arquivo fornecido pelo editor: wind-breath-exclamation-surprise.mp3. Título e ano conforme metadados do MP3. Autoria, página de origem e licença ainda não confirmadas; efeito de combo a partir da v0.1.25, adaptado por corte de silêncio, filtragem, ajuste de volume e fades."
+      "Arquivo fornecido pelo editor: wind-breath-exclamation-surprise.mp3. Título e ano conforme metadados do MP3. Fonte confirmada pelo editor como SoundDino; autoria individual não informada. O catálogo declara licença gratuita para jogos e edições; efeito de combo a partir da v0.1.25, adaptado por corte de silêncio, filtragem, ajuste de volume e fades. Ano conforme metadados do arquivo, não data de publicação verificada."
     ],
     "pending": true,
     "subjects": [
       "Áudio",
       "Combos",
-      "Efeitos sonoros"
+      "Efeitos sonoros",
+      "SoundDino"
     ],
-    "citation": "Wind breath exclamation surprise. [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3).",
+    "citation": "Wind breath exclamation surprise. [S. l.]: SoundDino, [2024]. 1 arquivo sonoro (MP3). Disponível em: https://sounddino.com/en/effects/surprise/. Acesso em: 1 jan. 2027.",
     "lead": "",
     "title": "Wind breath exclamation surprise",
-    "tail": ". [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3)."
+    "tail": ". [S. l.]: SoundDino, [2024]. 1 arquivo sonoro (MP3)."
   }
 ];

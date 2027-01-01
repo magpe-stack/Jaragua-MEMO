@@ -1010,7 +1010,7 @@ const technicalSections=[
  ]},
  {tab:'Áudio',blocks:[
   {title:'Trilha sonora',lines:[['Fases 1 a 5','Suspense Cinematic Violin Underscore — Farran_ez']],text:'Gravação fornecida pelo editor, adaptada em volume, equalização e transições para reprodução em loop.'},
-  {title:'Efeitos sonoros',lines:[['Virada de carta','Bloop 2 — Floraphonic'],['Primeiro acerto','youpi — breizhizou29 (Freesound)'],['Combos','Quatro exclamações alternadas']],text:'Gravações fornecidas pelo editor. Um erro reinicia a sequência; os combos não alteram os pontos. Trilha em volume inferior aos efeitos. Créditos na Bibliografia; autoria e licença das novas exclamações a confirmar.',links:[['Licença dos áudios','https://pixabay.com/service/license-summary/']]},
+  {title:'Efeitos sonoros',lines:[['Virada de carta','Bloop 2 — Floraphonic'],['Primeiro acerto','youpi — breizhizou29 (Freesound)'],['Combos','Quatro exclamações — SoundDino']],text:'Gravações fornecidas pelo editor. Um erro reinicia a sequência; os combos não alteram os pontos. Trilha em volume inferior aos efeitos. Créditos e condições de uso na Bibliografia; autoria individual das exclamações não informada.',links:[['Licença dos áudios Pixabay','https://pixabay.com/service/license-summary/'],['SoundDino — condições de uso','https://sounddino.com/pt/']]},
   {title:'Licença e direitos',text:'Uso gratuito para jogar e instalar. Licença proprietária; não é uma licença de código aberto. Todos os direitos reservados, respeitados os direitos de terceiros e as exceções legais.',links:[['Licença de uso','LICENSE.txt']]}
  ]},
  {tab:'Sistema',blocks:[

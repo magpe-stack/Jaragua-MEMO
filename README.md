@@ -1,4 +1,4 @@
-# Jaraguá MEMO — v0.1.25
+# Jaraguá MEMO — v0.1.26
 
 Jogo educativo da memória sobre a história, o patrimônio e a fauna do distrito do Jaraguá, um dos 96 distritos da cidade de São Paulo. Esta versão contém as cinco fases completas: **Lugares históricos**, **Lugares contemporâneos**, **Personagens históricos**, **Viajantes** e **Fauna**. São 60 fichas e ilustrações, 120 cartas ao todo e 24 cartas embaralhadas por fase.
 
@@ -34,13 +34,19 @@ A versão do aplicativo e do cache é definida em `version.js`; incremente `JARA
 - Fases completas: Lugares históricos, Lugares contemporâneos, Personagens históricos, Viajantes e Fauna. Cada fase é desbloqueada depois da conclusão da anterior.
 - As 60 imagens fornecidas foram convertidas para WebP de 900 × 900 pixels para reduzir o tamanho do jogo.
 
-## Atualização v0.1.25
+## Atualização v0.1.26
+
+- Identificada a procedência dos quatro efeitos de combo: SoundDino, conforme informação do editor e catálogo consultado.
+- Bibliografia atualizada em ABNT, com 141 registros únicos, endereços das páginas do catálogo, data de consulta e referência às condições de uso. O site declara permissão de uso em jogos, edição e uso comercial sem atribuição obrigatória. Autores individuais e permissão de redistribuição isolada não confirmados.
+- Créditos em Sobre > Áudio atualizados. Nenhuma mudança nos arquivos sonoros ou na mecânica do jogo.
+
+## Atualização v0.1.25 (histórico)
 
 - Combos sonoros em todas as cinco fases: primeiro par (youpi), segundo (wind breath), terceiro (small crowd), quarto (exclamation), quinto (joyful group); a partir do sexto acerto consecutivo, os quatro sons novos se alternam ciclicamente.
 - Um erro reinicia a sequência, e a contagem persiste ao pausar, consultar fichas ou recarregar. Uma fase nova começa do zero. Não há bônus de pontuação.
 - Quatro novos MP3 fornecidos pelo editor, com silêncios reduzidos, níveis equilibrados, fades e atraso breve após o bloop. Uma celebração anterior é interrompida quando começa outra, ou quando há erro.
 - Cache offline e controle geral de volume e mudo abrangem os efeitos de combo. Corrigido o acionamento da trilha sonora na fase 5.
-- Quatro créditos sonoros adicionais na Bibliografia (140 registros únicos); origem e licença das novas gravações a confirmar.
+- Quatro créditos sonoros adicionais na Bibliografia (140 registros únicos); origem e licença das novas gravações a confirmar naquela versão; fonte identificada na v0.1.26.
 
 ## Atualização v0.1.24 (histórico)
 

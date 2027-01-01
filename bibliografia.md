@@ -1,6 +1,6 @@
 # Jaraguá MEMO — Bibliografia
 Referências reunidas desde o início do projeto, organizadas de acordo com os elementos disponíveis e orientações da ABNT NBR 6023:2025. Registros incompletos são sinalizados; não foram inventadas datas de acesso, créditos ou dados editoriais.
-140 registros únicos.
+141 registros únicos.
 
 ## Fase 1 — Lugares históricos
 
@@ -439,20 +439,24 @@ Metadados ou consulta a confirmar.
 UNIVERSIDADE FEDERAL DE JATAÍ. **Elaboração de referências – ABNT NBR 6023:2025**. Sistema de Bibliotecas. Disponível em: https://sibi.ufj.edu.br/elaboracao-de-referencias-abnt-nbr-60232025/. Acesso em: 31 dez. 2026.
 
 
-### Efeitos sonoros de combos (v0.1.25)
+### Efeitos sonoros de combos (v0.1.25; fontes atualizadas na v0.1.26)
 
-**Wind breath exclamation surprise**. [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3).
-Nota: Arquivo fornecido pelo editor: wind-breath-exclamation-surprise.mp3. Título e ano conforme metadados do MP3. Autoria, página de origem e licença ainda não confirmadas; efeito de combo a partir da v0.1.25, adaptado por corte de silêncio, filtragem, ajuste de volume e fades.
-Metadados ou consulta a confirmar.
+**An exclamation of surprise from the small crowd**. [S. l.]: SoundDino, [2024]. 1 arquivo sonoro (MP3). Disponível em: https://sounddino.com/en/effects/surprise/. Acesso em: 1 jan. 2027.
+Nota: Arquivo fornecido pelo editor: an-exclamation-of-surprise-from-the-small-crowd.mp3. Título e ano conforme metadados do MP3. Fonte confirmada pelo editor como SoundDino; autoria individual não informada. O catálogo declara licença gratuita para jogos e edições; efeito de combo a partir da v0.1.25, adaptado por corte de silêncio, filtragem, ajuste de volume e fades. Ano conforme metadados do arquivo, não data de publicação verificada.
+Autoria individual a confirmar.
 
-**An exclamation of surprise from the small crowd**. [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3).
-Nota: Arquivo fornecido pelo editor: an-exclamation-of-surprise-from-the-small-crowd.mp3. Título e ano conforme metadados do MP3. Autoria, página de origem e licença ainda não confirmadas; efeito de combo a partir da v0.1.25, adaptado por corte de silêncio, filtragem, ajuste de volume e fades.
-Metadados ou consulta a confirmar.
+**Exclamation of surprise**. [S. l.]: SoundDino, [2024]. 1 arquivo sonoro (MP3). Disponível em: https://sounddino.com/en/effects/surprise/. Acesso em: 1 jan. 2027.
+Nota: Arquivo fornecido pelo editor: exclamation-of-surprise (1).mp3. Título e ano conforme metadados do MP3. Fonte confirmada pelo editor como SoundDino; autoria individual não informada. O catálogo declara licença gratuita para jogos e edições; efeito de combo a partir da v0.1.25, adaptado por corte de silêncio, filtragem, ajuste de volume e fades. Ano conforme metadados do arquivo, não data de publicação verificada.
+Autoria individual a confirmar.
 
-**Exclamation of surprise**. [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3).
-Nota: Arquivo fornecido pelo editor: exclamation-of-surprise (1).mp3. Título e ano conforme metadados do MP3. Autoria, página de origem e licença ainda não confirmadas; efeito de combo a partir da v0.1.25, adaptado por corte de silêncio, filtragem, ajuste de volume e fades.
-Metadados ou consulta a confirmar.
+**Joyful exclamation of a small group**. [S. l.]: SoundDino, [2024]. 1 arquivo sonoro (MP3). Disponível em: https://sounddino.com/en/effects/crowd/. Acesso em: 1 jan. 2027.
+Nota: Arquivo fornecido pelo editor: joyful-exclamation-of-a-small-group.mp3. Título e ano conforme metadados do MP3. Fonte confirmada pelo editor como SoundDino; autoria individual não informada. O catálogo declara licença gratuita para jogos e edições; efeito de combo a partir da v0.1.25, adaptado por corte de silêncio, filtragem, ajuste de volume e fades. Ano conforme metadados do arquivo, não data de publicação verificada.; No catálogo, título correspondente: Joyful exclamation of approval from a small group.
+Autoria individual a confirmar.
 
-**Joyful exclamation of a small group**. [S. l.: s. n.], 2024. 1 arquivo sonoro (MP3).
-Nota: Arquivo fornecido pelo editor: joyful-exclamation-of-a-small-group.mp3. Título e ano conforme metadados do MP3. Autoria, página de origem e licença ainda não confirmadas; efeito de combo a partir da v0.1.25, adaptado por corte de silêncio, filtragem, ajuste de volume e fades.
-Metadados ou consulta a confirmar.
+**Wind breath exclamation surprise**. [S. l.]: SoundDino, [2024]. 1 arquivo sonoro (MP3). Disponível em: https://sounddino.com/en/effects/surprise/. Acesso em: 1 jan. 2027.
+Nota: Arquivo fornecido pelo editor: wind-breath-exclamation-surprise.mp3. Título e ano conforme metadados do MP3. Fonte confirmada pelo editor como SoundDino; autoria individual não informada. O catálogo declara licença gratuita para jogos e edições; efeito de combo a partir da v0.1.25, adaptado por corte de silêncio, filtragem, ajuste de volume e fades. Ano conforme metadados do arquivo, não data de publicação verificada.
+Autoria individual a confirmar.
+
+SOUNDDINO. **Efeitos sonoros gratuitos para edição e áudios livres de royalties: perguntas frequentes**. [S. l.], [s. d.]. Disponível em: https://sounddino.com/pt/. Acesso em: 1 jan. 2027.
+Nota: A seção de perguntas frequentes declara permissão de uso comercial em jogos, adaptação dos efeitos e dispensa de atribuição. Não foi verificada autorização específica para redistribuição dos arquivos isoladamente. Fonte dos efeitos indicada pelo editor: https://sounddino.com/pt/search/?kind=sound&s=exclama%C3%A7%C3%A3o.
+
