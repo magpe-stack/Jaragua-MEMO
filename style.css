@@ -512,25 +512,23 @@ main:has(#play:not([hidden])){padding-bottom:calc(12px + env(safe-area-inset-bot
  .tech-tabs>.tech-tab:nth-last-child(-n+2){grid-column:span 3}
 }
 
-/* Fase 5 — cinco cards do Acervo sem rolagem. */
+/* Fase 6 — seis cards do Acervo sem rolagem. */
 .phase-grid{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
 .phase-grid>.phase-option{grid-column:span 2}
-.phase-grid>.phase-option:nth-child(4){grid-column:2/span 2}
-.phase-grid>.phase-option:nth-child(5){grid-column:4/span 2}
 .phase-title{font-size:clamp(16px,2vw,27px)}
 .phase-details{padding:clamp(7px,1.25vw,18px)}
 .scientific-name{font-style:italic}
 @media(max-width:760px) and (orientation:portrait){
  .phase-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:7px}
- .phase-grid>.phase-option,.phase-grid>.phase-option:nth-child(4){grid-column:auto;flex-direction:row}
- .phase-grid>.phase-option:nth-child(5){grid-column:1/-1;flex-direction:row}
+ .phase-grid>.phase-option{grid-column:auto;flex-direction:row}
  .phase-picture{width:34%;height:100%;flex:none}
  .phase-details{flex:1;padding:6px;gap:3px}
  .phase-title{font-size:clamp(14px,3.5vw,18px)}
  .phase-status{padding:3px 5px;font-size:10px}
 }
 @media(max-height:480px) and (orientation:landscape){
- .phase-grid{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:1fr}
- .phase-grid>.phase-option,.phase-grid>.phase-option:nth-child(4),.phase-grid>.phase-option:nth-child(5){grid-column:auto}
+ .phase-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+ .phase-grid>.phase-option{grid-column:auto;flex-direction:row}
+ .phase-picture{width:32%;height:100%;flex:none}
  .phase-title{font-size:clamp(13px,2vw,16px)}
 }

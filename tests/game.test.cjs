@@ -67,7 +67,7 @@ test('archive of a completed phase can be consulted during another game without 
 test('legacy records still unlock completed archives; service worker version includes all existing illustrations',()=>{
  const h=harness({'jaragua-memo-fase1-record-v1':{points:1000,time:12345,moves:15}});assert.equal(h.evalJS('archiveUnlocked(phases[0])'),true);
  h.nodes.collection.click();assert.equal(h.nodes['phase-grid'].children[0].disabled,false);assert.equal(h.nodes['phase-grid'].children[1].disabled,true);
- const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.26'/);assert.match(sw,/length: 12/);
+ const sw=read('sw.js');assert.match(sw,/APP_VERSION = JARAGUA_VERSION/);assert.match(read('version.js'),/JARAGUA_VERSION = '0\.1\.27'/);assert.match(sw,/length: 12/);
  for(let i=1;i<=12;i++)assert.ok(fs.existsSync(path.join(root,'assets',String(i).padStart(2,'0')+'.webp')));
 });
 
@@ -375,7 +375,7 @@ test('technical About sheet uses live version, logo, editorial credit, website a
  const h=harness(),n=h.nodes;n.about.click();
  assert.equal(n.modal.open,true);assert.equal(n['modal-title'].textContent,'Sobre o Jaraguá MEMO');
  const body=n['modal-content'],sheet=body.querySelector('.technical-sheet');
- assert.ok(sheet);assert.match(sheet.textContent,/v0.1.26/);assert.match(sheet.textContent,/jornalista Marinaldo Gomes Pedrosa/);assert.match(sheet.textContent,/Magpe Stack/);assert.match(sheet.textContent,/Privacidade/);assert.match(sheet.textContent,/Licença e direitos/);
+ assert.ok(sheet);assert.match(sheet.textContent,/v0.1.27/);assert.match(sheet.textContent,/jornalista Marinaldo Gomes Pedrosa/);assert.match(sheet.textContent,/Magpe Stack/);assert.match(sheet.textContent,/Privacidade/);assert.match(sheet.textContent,/Licença e direitos/);
  assert.ok(sheet.descendants.some(node=>node.tagName==='img'&&node.src==='icons/icon-192.png'));
  const links=sheet.descendants.filter(node=>node.tagName==='a');
  assert.ok(links.some(a=>a.textContent==='Website Jaraguá Post'&&a.href==='https://jaraguapost.substack.com/'));
@@ -412,7 +412,7 @@ test('phases 3 and 4 contain the revised biographies, portraits and dates',()=>{
  assert.match(p4[2].description,/Johann Baptist von Spix/);assert.match(p4[9].description,/Brasil imperial/);
  assert.match(p4[10].description,/1907/);
 });
-test('existing records unlock phase 3, progressive phases 4 and 5, and final result unlocks all archives without replay',()=>{
+test('existing records unlock phase 3, progressive phases 4, 5 and 6, and final result unlocks all archives without replay',()=>{
  const record={points:1000,time:1000,moves:32};
  let h=harness({[MODE]:'manual','jaragua-memo-fase1-record-v1':record,'jaragua-memo-fase2-record-v1':record}),n=h.nodes;
  assert.equal(h.evalJS('nextPhase().id'),3);
@@ -435,9 +435,15 @@ test('existing records unlock phase 3, progressive phases 4 and 5, and final res
  n['continue-game'].click();assert.equal(h.evalJS('game.phaseId'),5);assert.equal(n.board.children.length,24);assert.equal(n['phase-music'].src,'assets/audio/violino.mp3');
  h.match(2);n.discover.click();assert.match(n['modal-content'].textContent,/Sapajus nigritus/);assert.match(n['modal-content'].textContent,/provenientes de outros locais/);n['close-modal'].click();
  for(let i=0;i<12;i++)if(i!==2)h.match(i);h.tick(420);
- assert.equal(h.evalJS('view'),'result');assert.equal(h.evalJS('totalPoints()'),5600);assert.equal(n['continue-game'].hidden,true);
+ assert.equal(h.evalJS('view'),'result');assert.equal(h.evalJS('totalPoints()'),5600);assert.equal(n['continue-game'].hidden,false);
+ assert.match(n.record.textContent,/Fase 6 desbloqueada/);
+ assert.equal(h.evalJS('archiveUnlocked(phases[5])'),false);
+ n['continue-game'].click();assert.equal(h.evalJS('game.phaseId'),6);assert.equal(n.board.children.length,24);
+ h.match(11);n.discover.click();assert.match(n['modal-content'].textContent,/Vitex polygama/);assert.match(n['modal-content'].textContent,/abelhas/);n['close-modal'].click();
+ for(let i=0;i<11;i++)h.match(i);h.tick(420);
+ assert.equal(h.evalJS('view'),'result');assert.equal(h.evalJS('totalPoints()'),6800);assert.equal(n['continue-game'].hidden,true);
  assert.match(n.record.textContent,/Todas as fases foram concluídas/);
- assert.deepEqual(JSON.parse(h.mem.get('jaragua-memo-progress-v1')).sort(),[1,2,3,4,5]);
+ assert.deepEqual(JSON.parse(h.mem.get('jaragua-memo-progress-v1')).sort(),[1,2,3,4,5,6]);
  n['view-acervo'].click();assert.ok(n['phase-grid'].children.every(b=>!b.disabled));
  n['phase-grid'].children[3].click();assert.equal(h.evalJS('view'),'study');assert.match(n['study-cards'].textContent,/John Mawe/);assert.match(n['study-cards'].textContent,/1764–1829/);
  n['start-menu'].click();assert.equal(n['start-play'].disabled,true);h.phase(2);h.phase(3);assert.equal(h.evalJS('view'),'start');
@@ -459,7 +465,7 @@ test('bibliography is accessible before completing any phase; continuous list, s
 });
 test('bibliography includes historical, institutional and creative source groups, credits and downloadable references',()=>{
  const h=harness();const data=JSON.parse(h.evalJS('JSON.stringify(bibliographyEntries)'));
- for(const g of ['1','2','3','4','5','research','credits'])assert.ok(data.some(e=>e.groups.includes(g)));
+ for(const g of ['1','2','3','4','5','6','research','credits'])assert.ok(data.some(e=>e.groups.includes(g)));
  assert.ok(data.some(e=>e.citation.includes('Karai Poty')||e.citation.includes('José Fernandes')));
  assert.ok(data.some(e=>e.citation.includes('ABNT NBR 6023:2025')));
  assert.ok(data.some(e=>e.pending));
@@ -480,7 +486,7 @@ test('phase 5 has 12 unique fauna cards, scientific names, approved corrections 
  assert.ok(!h.evalJS('unlocked(phases[4])'));
  const record={points:1000,time:1000,moves:32};
  const legacy=harness(Object.fromEntries([1,2,3,4].map(id=>['jaragua-memo-fase'+id+'-record-v1',record])));
- assert.equal(legacy.nodes['start-count'].textContent,'4/5');
+ assert.equal(legacy.nodes['start-count'].textContent,'4/6');
  assert.equal(legacy.evalJS('nextPhase().id'),5);assert.equal(legacy.evalJS('totalPoints()'),4000);
  legacy.nodes['start-play'].click();assert.equal(legacy.evalJS('game.phaseId'),5);
  const n=h.nodes;n.about.click();n['modal-content'].querySelector('.tech-bibliography').click();n['bib-filter'].value='5';n['bib-filter'].listeners.change[0]();
@@ -525,6 +531,25 @@ test('SoundDino credits identify all four combo sounds and the declared license 
  const effects=data.filter(e=>e.subjects.includes('SoundDino')&&e.title!=='Efeitos sonoros gratuitos para edição e áudios livres de royalties: perguntas frequentes');
  assert.equal(effects.length,4);assert.ok(effects.every(e=>e.url.includes('sounddino.com')&&e.pending&&e.access==='1 jan. 2027'));
  assert.ok(data.some(e=>e.url==='https://sounddino.com/pt/'&&e.notes.some(n=>n.includes('redistribuição'))));
- assert.match(read('bibliografia.md'),/141 registros únicos/);assert.equal(data.length,141);
+ assert.match(read('bibliografia.md'),new RegExp(data.length+' registros únicos'));assert.ok(data.length>141);
  h.nodes.about.click();assert.match(h.nodes['modal-content'].textContent,/SoundDino/);
+});
+
+test('phase 6 has 12 verified flora cards, correct replacement, bibliography, and legacy progression',()=>{
+ const h=harness(),cards=JSON.parse(h.evalJS('JSON.stringify(phases[5].cards)'));
+ assert.equal(cards.length,12);assert.equal(new Set(cards.map(c=>c.name)).size,12);
+ assert.ok(cards.every((c,i)=>c.id===i&&c.scientific&&c.description.split(/\s+/).length<=50&&c.img==='assets/fase6/'+String(i+1).padStart(2,'0')+'.webp'&&fs.existsSync(path.join(root,c.img))));
+ assert.match(cards[0].description,/plataforma colaborativa/);assert.match(cards[1].description,/exótica invasora/);assert.match(cards[2].description,/criticamente em perigo/);
+ assert.match(cards[6].description,/Malvaviscus arboreus/);assert.match(cards[7].description,/plataforma colaborativa/);
+ assert.equal(cards[11].scientific,'Vitex polygama');assert.ok(!cards.some(c=>/jurubeba/i.test(c.name)));
+ assert.ok(!h.evalJS('unlocked(phases[5])'));
+ const record={points:1000,time:1000,moves:32};
+ const legacy=harness(Object.fromEntries([1,2,3,4,5].map(id=>['jaragua-memo-fase'+id+'-record-v1',record])));
+ assert.equal(legacy.nodes['start-count'].textContent,'5/6');assert.equal(legacy.evalJS('nextPhase().id'),6);assert.equal(legacy.evalJS('totalPoints()'),5000);
+ legacy.nodes['start-play'].click();assert.equal(legacy.evalJS('game.phaseId'),6);assert.equal(legacy.nodes['phase-music'].paused,false);
+ legacy.match(0);legacy.tick(520);legacy.nodes['close-modal'].click();legacy.match(1);assert.equal(legacy.nodes['combo-sound-2'].playCount,1);
+ const n=h.nodes;n.about.click();n['modal-content'].querySelector('.tech-bibliography').click();n['bib-filter'].value='6';n['bib-filter'].listeners.change[0]();
+ assert.ok(h.evalJS('filteredBibliography().length')>=40);assert.ok(h.evalJS('filteredBibliography().every(e=>e.groups.includes("6"))'));
+ const sources=JSON.parse(h.evalJS('JSON.stringify(filteredBibliography())'));assert.equal(sources.filter(e=>e.url.includes('observations?project_id=51461&taxon_id=')).length,12);
+ assert.match(read('bibliografia.md'),/## Fase 6 — Flora/);assert.match(read('referencias-fase-6.md'),/59 observações/);
 });

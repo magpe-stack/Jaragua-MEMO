@@ -29,7 +29,7 @@ function harness(remote, {standalone=false,offline=false}={}){
 }
 const flush=()=>new Promise(resolve=>setImmediate(resolve));
 test('Sistema contains only Verificar and Instalar; disclosure closes with Escape and outside click',()=>{
- const h=harness('0.1.26'),n=h.nodes;
+ const h=harness('0.1.27'),n=h.nodes;
  const options=read('index.html').match(/id="system-options" hidden>(.*?)<\/div>/)[1];
  assert.deepEqual([...options.matchAll(/<button[^>]*>([^<]*)<\/button>/g)].map(x=>x[1]),['Verificar','Instalar']);
  assert.equal(n['system-options'].hidden,true);
@@ -38,23 +38,23 @@ test('Sistema contains only Verificar and Instalar; disclosure closes with Escap
  n.system.click();h.document.handlers.click({target:{closest:()=>null}});assert.equal(n['system-options'].hidden,true);
 });
 test('version check reports current version using a fresh server request',async()=>{
- const h=harness('0.1.26');h.nodes.verify.click();await flush();
+ const h=harness('0.1.27');h.nodes.verify.click();await flush();
  const children=h.nodes['modal-content'].children;
- assert.equal(children[1].textContent,'Versão atual: 0.1.26');assert.equal(children[2].textContent,'Não há novas versões disponíveis.');
+ assert.equal(children[1].textContent,'Versão atual: 0.1.27');assert.equal(children[2].textContent,'Não há novas versões disponíveis.');
  assert.equal(h.request.opts.cache,'no-store');assert.ok(h.request.url.searchParams.has('verificar'));
 });
 test('offline checking never reports that the installation is up to date',async()=>{
- const h=harness('0.1.26',{offline:true});h.nodes.verify.click();await flush();
+ const h=harness('0.1.27',{offline:true});h.nodes.verify.click();await flush();
  assert.match(h.nodes['modal-content'].children[2].textContent,/Não foi possível verificar/);
 });
 test('newer server version offers manual update without immediate reload',async()=>{
- const h=harness('0.1.27');h.nodes.verify.click();await flush();
+ const h=harness('0.1.28');h.nodes.verify.click();await flush();
  const children=h.nodes['modal-content'].children;
- assert.equal(children[2].textContent,'Nova versão disponível: 0.1.27.');
+ assert.equal(children[2].textContent,'Nova versão disponível: 0.1.28.');
  assert.equal(children[3].children[0].textContent,'Atualizar');assert.equal(h.location.reloaded,undefined);
 });
 test('installed PWA retains Instalar menu option and provides confirmation',async()=>{
- const h=harness('0.1.26',{standalone:true});await h.nodes.install.click();
+ const h=harness('0.1.27',{standalone:true});await h.nodes.install.click();
  assert.match(h.message.msg,/já está instalado/);
 });
 test('service worker bypasses cache for explicit version request; activation waits for user command',async()=>{
@@ -63,9 +63,9 @@ test('service worker bypasses cache for explicit version request; activation wai
  const context=vm.createContext({self,URL,Request,caches:{open:async()=>({addAll:async requests=>{added=requests}})},importScripts:()=>{}});
  vm.runInContext(read('version.js')+'\n'+read('sw.js'),context);
  let promise;
- handlers.install({waitUntil:p=>{promise=p}});await promise;assert.equal(skipped,0);assert.ok(added.some(r=>r.url.endsWith('/version.js')));for(const phase of [2,3,4,5])for(let i=1;i<=12;i++)assert.ok(added.some(r=>r.url.endsWith('/assets/fase'+phase+'/'+String(i).padStart(2,'0')+'.webp')));assert.ok(added.some(r=>r.url.endsWith('/referencias.html')));assert.ok(added.some(r=>r.url.endsWith('/bibliografia.js')));assert.ok(added.some(r=>r.url.endsWith('/bibliografia.md')));assert.ok(added.some(r=>r.url.endsWith('/referencias-fases-3-e-4.md')));assert.ok(added.some(r=>r.url.endsWith('/referencias-fase-5.md')));assert.ok(added.some(r=>r.url.endsWith('/assets/audio/violino.mp3')));
+ handlers.install({waitUntil:p=>{promise=p}});await promise;assert.equal(skipped,0);assert.ok(added.some(r=>r.url.endsWith('/version.js')));for(const phase of [2,3,4,5,6])for(let i=1;i<=12;i++)assert.ok(added.some(r=>r.url.endsWith('/assets/fase'+phase+'/'+String(i).padStart(2,'0')+'.webp')));assert.ok(added.some(r=>r.url.endsWith('/referencias.html')));assert.ok(added.some(r=>r.url.endsWith('/bibliografia.js')));assert.ok(added.some(r=>r.url.endsWith('/bibliografia.md')));assert.ok(added.some(r=>r.url.endsWith('/referencias-fases-3-e-4.md')));assert.ok(added.some(r=>r.url.endsWith('/referencias-fase-5.md')));assert.ok(added.some(r=>r.url.endsWith('/referencias-fase-6.md')));assert.ok(added.some(r=>r.url.endsWith('/assets/audio/violino.mp3')));
  handlers.fetch({request:new Request('https://example.test/Jaragua-MEMO/version.js?verificar=123'),respondWith:()=>assert.fail('Must use network')});
- handlers.message({data:{type:'GET_VERSION'},ports:[{postMessage:v=>{replied=v.version}}]});assert.equal(replied,'0.1.26');
+ handlers.message({data:{type:'GET_VERSION'},ports:[{postMessage:v=>{replied=v.version}}]});assert.equal(replied,'0.1.27');
  handlers.message({data:{type:'SKIP_WAITING'},waitUntil:p=>{promise=p}});await promise;assert.equal(skipped,1);
 });
 test('offline soundtrack supports complete and partial media reads from the cached MP3',async()=>{

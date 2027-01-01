@@ -327,12 +327,112 @@ const fauna=[
   "kind": "Ilustração aproximada por IA"
  }
 ];
+// Fase 6: flora registrada no Parque Estadual do Jaraguá.
+const flora=[
+ {
+  "id": 0,
+  "name": "Estefânia — Sino-de-catedral",
+  "scientific": "Cobaea scandens",
+  "description": "Trepadeira mexicana, registrada no projeto Fauna e Flora do Parque Estadual do Jaraguá, do iNaturalist, plataforma colaborativa de documentação da biodiversidade. Suas flores lembram sinos e mudam do verde para o roxo. É considerada invasora na Nova Zelândia, mas esse comportamento ainda não foi confirmado no Jaraguá.",
+  "img": "assets/fase6/01.webp",
+  "kind": "Ilustração aproximada por IA"
+ },
+ {
+  "id": 1,
+  "name": "Beijo-turco",
+  "scientific": "Impatiens walleriana",
+  "description": "Originário da África, o beijo-turco é uma espécie exótica invasora no Parque Estadual do Jaraguá. O plano de manejo registra sua presença nas bordas da mata e recomenda seu controle. Seus frutos maduros se abrem explosivamente, lançando sementes e favorecendo sua disseminação.",
+  "img": "assets/fase6/02.webp",
+  "kind": "Ilustração aproximada por IA"
+ },
+ {
+  "id": 2,
+  "name": "Araucária",
+  "scientific": "Araucaria angustifolia",
+  "description": "A araucária, nativa do Brasil e provavelmente introduzida no Jaraguá, é considerada não invasora pelo plano de manejo. Está criticamente em perigo no mundo e em perigo no Brasil. Sua semente, o pinhão, alimenta diversos animais e integra a cultura alimentar brasileira.",
+  "img": "assets/fase6/03.webp",
+  "kind": "Ilustração aproximada por IA"
+ },
+ {
+  "id": 3,
+  "name": "Jacobínia",
+  "scientific": "Justicia carnea",
+  "description": "Registrada no Parque Estadual do Jaraguá, a jacobínia é nativa do Sul e Sudeste brasileiros. Cresce em ambientes úmidos e apresenta inflorescências rosadas com flores tubulares. Também é cultivada como ornamental, por isso registros no parque não demonstram, isoladamente, que tenha surgido espontaneamente.",
+  "img": "assets/fase6/04.webp",
+  "kind": "Ilustração aproximada por IA"
+ },
+ {
+  "id": 4,
+  "name": "Cravo-do-mato",
+  "scientific": "Tillandsia tricholepis",
+  "description": "Esta pequena bromélia nativa foi registrada no Parque Estadual do Jaraguá. Cresce sobre troncos e galhos, utilizando as árvores como suporte sem parasitá-las. Suas sementes são dispersas pelo vento e, diferentemente de muitas bromélias, suas folhas não formam reservatórios de água.",
+  "img": "assets/fase6/05.webp",
+  "kind": "Ilustração aproximada por IA"
+ },
+ {
+  "id": 5,
+  "name": "Flor-camarão",
+  "scientific": "Justicia brandegeeana",
+  "description": "Originária do México e da América Central, a flor-camarão é ornamental exótica registrada no Parque Estadual do Jaraguá. Suas estruturas rosadas, semelhantes a camarões, são folhas modificadas chamadas brácteas. As verdadeiras flores são brancas e oferecem néctar a beija-flores e borboletas.",
+  "img": "assets/fase6/06.webp",
+  "kind": "Ilustração aproximada por IA"
+ },
+ {
+  "id": 6,
+  "name": "Hibisco-colibri",
+  "scientific": "Malvaviscus penduliflorus",
+  "description": "Arbusto ornamental originário das Américas fora do Brasil, registrado no Parque Estadual do Jaraguá pelo iNaturalist, plataforma colaborativa de documentação da biodiversidade. Suas flores vermelhas pendentes não se abrem completamente e atraem beija-flores. O plano de manejo registra uma espécie semelhante, o malvavisco (Malvaviscus arboreus).",
+  "img": "assets/fase6/07.webp",
+  "kind": "Ilustração aproximada por IA"
+ },
+ {
+  "id": 7,
+  "name": "Bromélia-graúda",
+  "scientific": "Vriesea gigantea",
+  "description": "Exclusiva da Mata Atlântica brasileira, possui ocorrência registrada no Parque Estadual do Jaraguá pelo iNaturalist, plataforma colaborativa de documentação da biodiversidade. Cresce sobre árvores sem parasitá-las. Suas grandes folhas acumulam água da chuva, formando pequenos ecossistemas que abrigam insetos e outros organismos.",
+  "img": "assets/fase6/08.webp",
+  "kind": "Ilustração aproximada por IA"
+ },
+ {
+  "id": 8,
+  "name": "Oficial-de-sala",
+  "scientific": "Asclepias curassavica",
+  "description": "Nativa do Brasil e registrada no Parque Estadual do Jaraguá, a oficial-de-sala possui flores vermelhas e amarelas e látex tóxico. É planta hospedeira das lagartas da borboleta-monarca, que toleram suas substâncias defensivas. Ocorre frequentemente em áreas abertas e alteradas.",
+  "img": "assets/fase6/09.webp",
+  "kind": "Ilustração aproximada por IA"
+ },
+ {
+  "id": 9,
+  "name": "Embaúba-vermelha",
+  "scientific": "Cecropia glaziovii",
+  "description": "Endêmica do Brasil, a embaúba-vermelha é indicada no plano de manejo para interpretação ambiental na Trilha do Pai Zé. Cresce rapidamente, ajuda na regeneração florestal e alimenta bichos-preguiça. Seu nome científico homenageia o botânico francês Auguste Glaziou, personagem da fase 4.",
+  "img": "assets/fase6/10.webp",
+  "kind": "Ilustração aproximada por IA"
+ },
+ {
+  "id": 10,
+  "name": "Pau-jacaré",
+  "scientific": "Piptadenia gonoacantha",
+  "description": "Registrado no plano de manejo e no inventário de 2012 do Parque Estadual do Jaraguá, o pau-jacaré pode atingir 30 metros de altura. A casca lembra o couro de um jacaré. Suas flores atraem abelhas, e a árvore auxilia na recuperação de florestas.",
+  "img": "assets/fase6/11.webp",
+  "kind": "Ilustração aproximada por IA"
+ },
+ {
+  "id": 11,
+  "name": "Tarumã-do-cerrado",
+  "scientific": "Vitex polygama",
+  "description": "Presente no plano de manejo do Parque Estadual do Jaraguá, o tarumã-do-cerrado é uma árvore nativa tanto do Cerrado quanto da Mata Atlântica. Suas flores possuem uma pétala lilás maior, que serve de plataforma de pouso para abelhas. Seus frutos alimentam diversas espécies de aves.",
+  "img": "assets/fase6/12.webp",
+  "kind": "Ilustração aproximada por IA"
+ }
+];
 const phases=[
  {id:1,title:'Lugares históricos',cards:historicalPlaces},
  {id:2,title:'Lugares contemporâneos',cards:contemporaryPlaces},
  {id:3,title:'Personagens históricos',cards:historicalPeople},
  {id:4,title:'Viajantes',cards:travelers},
- {id:5,title:'Fauna',cards:fauna}
+ {id:5,title:'Fauna',cards:fauna},
+ {id:6,title:'Flora',cards:flora}
 ];
 const phaseKey=id=>'jaragua-memo-fase'+id+'-record-v1';
 const progressKey='jaragua-memo-progress-v1';
@@ -373,7 +473,7 @@ function ready(phase){return Array.isArray(phase.cards)&&phase.cards.length===12
 let currentPhase=phases[0],places=currentPhase.cards,view='start',archivePhase=null,archiveReturn='catalog',studyIndex=0,perPage=0,game=null,modalPause=false,catalogMode='archive',catalogReturn=null;
 const dialog=$('modal');
 let finalDiscoveryGame=null, modalInUse=false;
-// Áudio compartilhado pelas cinco fases. A preferência sobrevive a atualizações e reinícios.
+// Áudio compartilhado pelas seis fases. A preferência sobrevive a atualizações e reinícios.
 const musicKey='jaragua-memo-music-v1';
 let musicEnabled=safeStore.get(musicKey)!==false;
 const phaseMusic=$('phase-music');
@@ -562,7 +662,7 @@ function openPhase(phase,mode){
  startGame();
 }
 // Bibliografia: referências independentes do desbloqueio das cartas.
-const bibGroups={'1':'Fase 1','2':'Fase 2','3':'Fase 3','4':'Fase 4','5':'Fase 5',research:'Pesquisa complementar',credits:'Créditos e metodologia'};
+const bibGroups={'1':'Fase 1','2':'Fase 2','3':'Fase 3','4':'Fase 4','5':'Fase 5','6':'Fase 6',research:'Pesquisa complementar',credits:'Créditos e metodologia'};
 let bibFilter='all',bibQuery='';
 const normalizeBib=text=>String(text).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
 function filteredBibliography(){
@@ -689,7 +789,7 @@ function renderStudy(){
  $('study-cards').style.setProperty('--study-cols',perPage);
  $('study-phase').textContent='FASE '+archivePhase.id+' · '+archivePhase.title.toUpperCase();
  $('study-title').textContent='Acervo: '+archivePhase.title;
- $('study-subtitle').textContent=archivePhase.id===5?'Fauna observada nas imediações do Parque Estadual do Jaraguá.':'Revisite as histórias das doze cartas conquistadas.';
+ $('study-subtitle').textContent=archivePhase.id===6?'Flora registrada no Parque Estadual do Jaraguá.':archivePhase.id===5?'Fauna observada nas imediações do Parque Estadual do Jaraguá.':'Revisite as histórias das doze cartas conquistadas.';
  $('study-count').textContent=(studyIndex+1)+(perPage>1?'–'+Math.min(studyIndex+perPage,12):'')+' de 12';
  $('study-progress').style.width=((studyIndex+perPage)/12*100)+'%';
  $('study-cards').replaceChildren(...cards.slice(studyIndex,studyIndex+perPage).map(p=>{
@@ -1005,11 +1105,11 @@ const technicalSections=[
   {title:'Links oficiais',links:[['Aplicativo oficial',GAME_URL],['Código-fonte','https://github.com/magpe-stack/Jaragua-MEMO'],['README','https://github.com/magpe-stack/Jaragua-MEMO/blob/main/README.md']]}
  ]},
  {tab:'Conteúdo',blocks:[
-  {title:'Proposta educativa',text:'Jogo da memória sobre a história, a cultura, o patrimônio e a fauna do distrito do Jaraguá, um dos 96 distritos de São Paulo. '+technicalReady.length+' fases disponíveis, com '+technicalPlaces+' fichas educativas e '+technicalPlaces*2+' cartas ao todo.'},
-  {title:'Ilustrações',text:'Representações artísticas aproximadas geradas com IA; não são fotografias ou documentos históricos autênticos. Retratos e reconstruções hipotéticas são distinguidos nas fichas. A fauna reúne registros das imediações do Parque Estadual do Jaraguá; as imagens são ilustrações, não fotografias de campo.'},
+  {title:'Proposta educativa',text:'Jogo da memória sobre a história, a cultura, o patrimônio, a fauna e a flora do distrito do Jaraguá, um dos 96 distritos de São Paulo. '+technicalReady.length+' fases disponíveis, com '+technicalPlaces+' fichas educativas e '+technicalPlaces*2+' cartas ao todo.'},
+  {title:'Ilustrações',text:'Representações artísticas aproximadas geradas com IA; não são fotografias ou documentos históricos autênticos. Retratos e reconstruções hipotéticas são distinguidos nas fichas. Fauna e flora representam organismos registrados no Parque Estadual do Jaraguá e imediações; as imagens são ilustrações, não fotografias de campo.'},
  ]},
  {tab:'Áudio',blocks:[
-  {title:'Trilha sonora',lines:[['Fases 1 a 5','Suspense Cinematic Violin Underscore — Farran_ez']],text:'Gravação fornecida pelo editor, adaptada em volume, equalização e transições para reprodução em loop.'},
+  {title:'Trilha sonora',lines:[['Fases 1 a 6','Suspense Cinematic Violin Underscore — Farran_ez']],text:'Gravação fornecida pelo editor, adaptada em volume, equalização e transições para reprodução em loop.'},
   {title:'Efeitos sonoros',lines:[['Virada de carta','Bloop 2 — Floraphonic'],['Primeiro acerto','youpi — breizhizou29 (Freesound)'],['Combos','Quatro exclamações — SoundDino']],text:'Gravações fornecidas pelo editor. Um erro reinicia a sequência; os combos não alteram os pontos. Trilha em volume inferior aos efeitos. Créditos e condições de uso na Bibliografia; autoria individual das exclamações não informada.',links:[['Licença dos áudios Pixabay','https://pixabay.com/service/license-summary/'],['SoundDino — condições de uso','https://sounddino.com/pt/']]},
   {title:'Licença e direitos',text:'Uso gratuito para jogar e instalar. Licença proprietária; não é uma licença de código aberto. Todos os direitos reservados, respeitados os direitos de terceiros e as exceções legais.',links:[['Licença de uso','LICENSE.txt']]}
  ]},
@@ -1035,7 +1135,7 @@ function renderAbout(){
  const logo=technicalElement('img','tech-logo');logo.src='icons/icon-192.png';logo.alt='Logo do Jaraguá MEMO';
  const identityCopy=technicalElement('div','tech-identity-copy');
  const brand=technicalElement('div','tech-brand');brand.append(technicalElement('strong','','Jaraguá MEMO'),technicalElement('span','tech-version','v'+JARAGUA_VERSION));
- identityCopy.append(brand,technicalElement('p','tech-subtitle','Jogo educativo da memória • História e patrimônio do Jaraguá'));
+ identityCopy.append(brand,technicalElement('p','tech-subtitle','Jogo educativo da memória • História, patrimônio e biodiversidade do Jaraguá'));
  identity.append(logo,identityCopy);
  const tabs=technicalElement('div','tech-tabs');tabs.setAttribute('aria-label','Seções da ficha técnica');
  const pages=technicalElement('div','tech-pages');

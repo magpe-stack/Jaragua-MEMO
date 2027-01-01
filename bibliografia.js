@@ -209,6 +209,23 @@ const bibliographyEntries = [
   },
   {
     "groups": [
+      "6"
+    ],
+    "ref": "BAY OF PLENTY REGIONAL COUNCIL. Cathedral bells.",
+    "url": "https://www.boprc.govt.nz/environment/pests/pest-plants/climber/cathedral-bells/",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Estefânia — Sino-de-catedral"
+    ],
+    "citation": "BAY OF PLENTY REGIONAL COUNCIL. Cathedral bells. Disponível em: https://www.boprc.govt.nz/environment/pests/pest-plants/climber/cathedral-bells/. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "BAY OF PLENTY REGIONAL COUNCIL. Cathedral bells",
+    "tail": "."
+  },
+  {
+    "groups": [
       "4"
     ],
     "ref": "BERALDO, K. et al. Florística e aspectos fitogeográficos dos “campos” do Parque Estadual do Jaraguá, São Paulo, Brasil. Boletim de Botânica da Universidade de São Paulo, v. 36, 2018.",
@@ -225,6 +242,24 @@ const bibliographyEntries = [
     "lead": "BERALDO, K. ",
     "title": "et al",
     "tail": ". Florística e aspectos fitogeográficos dos “campos” do Parque Estadual do Jaraguá, São Paulo, Brasil. Boletim de Botânica da Universidade de São Paulo, v. 36, 2018."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "BISHOP MUSEUM. Malvaviscus penduliflorus. Plants of Hawai'i.",
+    "url": "https://plantsofhawaii.org/detail/%7BE50FD332-BE34-434D-8590-E502D6C34B9B%7D",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Hibisco-colibri",
+      "Malvaviscus penduliflorus"
+    ],
+    "citation": "BISHOP MUSEUM. Malvaviscus penduliflorus. Plants of Hawai'i. Disponível em: https://plantsofhawaii.org/detail/%7BE50FD332-BE34-434D-8590-E502D6C34B9B%7D. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "BISHOP MUSEUM. Malvaviscus penduliflorus. Plants of Hawai'i",
+    "tail": "."
   },
   {
     "groups": [
@@ -259,6 +294,24 @@ const bibliographyEntries = [
     "lead": "BRASIL. ",
     "title": "Ministério da Saúde",
     "tail": ". Cadastro Nacional de Estabelecimentos de Saúde: CECCO Jaraguá."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "BRASIL. Portaria GM/MMA nº 1.783, de 26 de outubro de 2026.",
+    "url": "https://www.in.gov.br/web/dou/-/portaria-gm/mma-n-1.783-de-26-de-outubro-de-2026-740664196",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Araucária",
+      "Lista nacional de espécies ameaçadas"
+    ],
+    "citation": "BRASIL. Portaria GM/MMA nº 1.783, de 26 de outubro de 2026. Disponível em: https://www.in.gov.br/web/dou/-/portaria-gm/mma-n-1.783-de-26-de-outubro-de-2026-740664196. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "BRASIL. Portaria GM/MMA nº 1.783, de 26 de outubro de 2026",
+    "tail": "."
   },
   {
     "groups": [
@@ -315,6 +368,78 @@ const bibliographyEntries = [
     "lead": "CAMPOS, Pedro Dias de. ",
     "title": "As minas de ouro no Jaraguá",
     "tail": ". Revista do Instituto Histórico e Geográfico de São Paulo, v. 27. Conferência de 21 jun. 1929."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "CARVALHO, P. E. R. Embaúba-vermelha: Cecropia glazioui. In: Espécies arbóreas brasileiras. v. 4. Embrapa Florestas, 2010.",
+    "url": "https://www.embrapa.br/busca-de-publicacoes/-/publicacao/1139867/embauba-vermelha-cecropia-glazioui",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Embaúba-vermelha",
+      "Cecropia glaziovii"
+    ],
+    "citation": "CARVALHO, P. E. R. Embaúba-vermelha: Cecropia glazioui. In: Espécies arbóreas brasileiras. v. 4. Embrapa Florestas, 2010. Disponível em: https://www.embrapa.br/busca-de-publicacoes/-/publicacao/1139867/embauba-vermelha-cecropia-glazioui. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "CARVALHO, P. E. R. Embaúba-vermelha: Cecropia glazioui. In: Espécies arbóreas brasileiras. v. 4. Embrapa Florestas, 2010",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "CARVALHO, P. E. R. Pau-jacaré: Piptadenia gonoacantha. In: Espécies arbóreas brasileiras. v. 1. Brasília: Embrapa Informação Tecnológica; Colombo: Embrapa Florestas, 2003.",
+    "url": "https://www.alice.cnptia.embrapa.br/alice/handle/doc/1140108",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Pau-jacaré",
+      "Piptadenia gonoacantha"
+    ],
+    "citation": "CARVALHO, P. E. R. Pau-jacaré: Piptadenia gonoacantha. In: Espécies arbóreas brasileiras. v. 1. Brasília: Embrapa Informação Tecnológica; Colombo: Embrapa Florestas, 2003. Disponível em: https://www.alice.cnptia.embrapa.br/alice/handle/doc/1140108. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "CARVALHO, P. E. R. Pau-jacaré: Piptadenia gonoacantha. In: Espécies arbóreas brasileiras. v. 1. Brasília: Embrapa Informação Tecnológica; Colombo: Embrapa Florestas, 2003",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "CARVALHO, P. E. R. Tarumã-açu: Vitex polygama. In: Espécies arbóreas brasileiras, v. 5. Embrapa.",
+    "url": "https://www.embrapa.br/busca-de-publicacoes/-/publicacao/1140598/taruma-acu-vitex-polygama",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Tarumã-do-cerrado",
+      "Vitex polygama"
+    ],
+    "citation": "CARVALHO, P. E. R. Tarumã-açu: Vitex polygama. In: Espécies arbóreas brasileiras, v. 5. Embrapa. Disponível em: https://www.embrapa.br/busca-de-publicacoes/-/publicacao/1140598/taruma-acu-vitex-polygama. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "CARVALHO, P. E. R. Tarumã-açu: Vitex polygama. In: Espécies arbóreas brasileiras, v. 5. Embrapa",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "CAÇAPAVA (SP). Prefeitura Municipal. Beijo.",
+    "url": "https://cacapava.sp.gov.br/beijo",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Beijo-turco",
+      "Impatiens walleriana"
+    ],
+    "citation": "CAÇAPAVA (SP). Prefeitura Municipal. Beijo. Disponível em: https://cacapava.sp.gov.br/beijo. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "CAÇAPAVA (SP). Prefeitura Municipal. Beijo",
+    "tail": "."
   },
   {
     "groups": [
@@ -535,6 +660,26 @@ const bibliographyEntries = [
     "lead": "FLORA BRASILIENSIS. ",
     "title": "Prooemium: Collectores",
     "tail": ". Von Martius, p. 57; Sellow, p. 110."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "FLORA de Santa Maria revisitada: angiospermas nativas e naturalizadas. p. 25.",
+    "url": "https://api.pageplace.de/preview/DT0400.9786557160657_A43849111/preview-9786557160657_A43849111.pdf",
+    "access": "1 jan. 2027",
+    "notes": [
+      "Dados editoriais incompletos na pesquisa; verificar antes de citar formalmente."
+    ],
+    "pending": true,
+    "subjects": [
+      "Jacobínia",
+      "Justicia carnea"
+    ],
+    "citation": "FLORA de Santa Maria revisitada: angiospermas nativas e naturalizadas. p. 25. Disponível em: https://api.pageplace.de/preview/DT0400.9786557160657_A43849111/preview-9786557160657_A43849111.pdf. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "FLORA de Santa Maria revisitada: angiospermas nativas e naturalizadas. p. 25",
+    "tail": "."
   },
   {
     "groups": [
@@ -805,6 +950,42 @@ const bibliographyEntries = [
   },
   {
     "groups": [
+      "6"
+    ],
+    "ref": "INATURALIST. *Cobaea scandens*. Taxon 285911.",
+    "url": "https://www.inaturalist.org/taxa/285911-Cobaea-scandens",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Estefânia — Sino-de-catedral",
+      "Cobaea scandens"
+    ],
+    "citation": "INATURALIST. *Cobaea scandens*. Taxon 285911. Disponível em: https://www.inaturalist.org/taxa/285911-Cobaea-scandens. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "INATURALIST. *Cobaea scandens*. Taxon 285911",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "INATURALIST. API pública: contagens de espécies vegetais do projeto 51461.",
+    "url": "https://api.inaturalist.org/v1/observations/species_counts?project_id=51461&iconic_taxa=Plantae&per_page=500",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Flora",
+      "Verificação de ocorrências"
+    ],
+    "citation": "INATURALIST. API pública: contagens de espécies vegetais do projeto 51461. Disponível em: https://api.inaturalist.org/v1/observations/species_counts?project_id=51461&iconic_taxa=Plantae&per_page=500. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "INATURALIST. API pública: contagens de espécies vegetais do projeto 51461",
+    "tail": "."
+  },
+  {
+    "groups": [
       "5"
     ],
     "ref": "INATURALIST. Fauna e flora do Parque Estadual do Jaraguá. [S. l.], [2019–].",
@@ -835,6 +1016,312 @@ const bibliographyEntries = [
   },
   {
     "groups": [
+      "6"
+    ],
+    "ref": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá. Projeto 51461.",
+    "url": "https://www.inaturalist.org/projects/fauna-e-flora-do-parque-estadual-do-jaragua",
+    "access": "1 jan. 2027",
+    "notes": [
+      "Projeto colaborativo de documentação da biodiversidade: 59 observações das 12 espécies selecionadas, 44 com grau de pesquisa em 1 jan. 2027."
+    ],
+    "pending": false,
+    "subjects": [
+      "Estefânia — Sino-de-catedral",
+      "Beijo-turco",
+      "Araucária",
+      "Jacobínia",
+      "Cravo-do-mato",
+      "Flor-camarão",
+      "Hibisco-colibri",
+      "Bromélia-graúda",
+      "Oficial-de-sala",
+      "Embaúba-vermelha",
+      "Pau-jacaré",
+      "Tarumã-do-cerrado"
+    ],
+    "citation": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá. Projeto 51461. Disponível em: https://www.inaturalist.org/projects/fauna-e-flora-do-parque-estadual-do-jaragua. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá. Projeto 51461",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Araucaria angustifolia.",
+    "url": "https://www.inaturalist.org/observations?project_id=51461&taxon_id=83168",
+    "access": "1 jan. 2027",
+    "notes": [
+      "Registros locais do projeto 51461; consulta em 1 jan. 2027."
+    ],
+    "pending": false,
+    "subjects": [
+      "Araucária",
+      "Araucaria angustifolia"
+    ],
+    "citation": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Araucaria angustifolia. Disponível em: https://www.inaturalist.org/observations?project_id=51461&taxon_id=83168. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Araucaria angustifolia",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Asclepias curassavica.",
+    "url": "https://www.inaturalist.org/observations?project_id=51461&taxon_id=75602",
+    "access": "1 jan. 2027",
+    "notes": [
+      "Registros locais do projeto 51461; consulta em 1 jan. 2027."
+    ],
+    "pending": false,
+    "subjects": [
+      "Oficial-de-sala",
+      "Asclepias curassavica"
+    ],
+    "citation": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Asclepias curassavica. Disponível em: https://www.inaturalist.org/observations?project_id=51461&taxon_id=75602. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Asclepias curassavica",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Cecropia glaziovii.",
+    "url": "https://www.inaturalist.org/observations?project_id=51461&taxon_id=83966",
+    "access": "1 jan. 2027",
+    "notes": [
+      "Registros locais do projeto 51461; consulta em 1 jan. 2027."
+    ],
+    "pending": false,
+    "subjects": [
+      "Embaúba-vermelha",
+      "Cecropia glaziovii"
+    ],
+    "citation": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Cecropia glaziovii. Disponível em: https://www.inaturalist.org/observations?project_id=51461&taxon_id=83966. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Cecropia glaziovii",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Cobaea scandens.",
+    "url": "https://www.inaturalist.org/observations?project_id=51461&taxon_id=285911",
+    "access": "1 jan. 2027",
+    "notes": [
+      "Registros locais do projeto 51461; consulta em 1 jan. 2027."
+    ],
+    "pending": false,
+    "subjects": [
+      "Estefânia — Sino-de-catedral",
+      "Cobaea scandens"
+    ],
+    "citation": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Cobaea scandens. Disponível em: https://www.inaturalist.org/observations?project_id=51461&taxon_id=285911. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Cobaea scandens",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Impatiens walleriana.",
+    "url": "https://www.inaturalist.org/observations?project_id=51461&taxon_id=68185",
+    "access": "1 jan. 2027",
+    "notes": [
+      "Registros locais do projeto 51461; consulta em 1 jan. 2027."
+    ],
+    "pending": false,
+    "subjects": [
+      "Beijo-turco",
+      "Impatiens walleriana"
+    ],
+    "citation": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Impatiens walleriana. Disponível em: https://www.inaturalist.org/observations?project_id=51461&taxon_id=68185. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Impatiens walleriana",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Justicia brandegeeana.",
+    "url": "https://www.inaturalist.org/observations?project_id=51461&taxon_id=84531",
+    "access": "1 jan. 2027",
+    "notes": [
+      "Registros locais do projeto 51461; consulta em 1 jan. 2027."
+    ],
+    "pending": false,
+    "subjects": [
+      "Flor-camarão",
+      "Justicia brandegeeana"
+    ],
+    "citation": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Justicia brandegeeana. Disponível em: https://www.inaturalist.org/observations?project_id=51461&taxon_id=84531. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Justicia brandegeeana",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Justicia carnea.",
+    "url": "https://www.inaturalist.org/observations?project_id=51461&taxon_id=327856",
+    "access": "1 jan. 2027",
+    "notes": [
+      "Registros locais do projeto 51461; consulta em 1 jan. 2027."
+    ],
+    "pending": false,
+    "subjects": [
+      "Jacobínia",
+      "Justicia carnea"
+    ],
+    "citation": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Justicia carnea. Disponível em: https://www.inaturalist.org/observations?project_id=51461&taxon_id=327856. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Justicia carnea",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Malvaviscus penduliflorus.",
+    "url": "https://www.inaturalist.org/observations?project_id=51461&taxon_id=165118",
+    "access": "1 jan. 2027",
+    "notes": [
+      "Registros locais do projeto 51461; consulta em 1 jan. 2027."
+    ],
+    "pending": false,
+    "subjects": [
+      "Hibisco-colibri",
+      "Malvaviscus penduliflorus"
+    ],
+    "citation": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Malvaviscus penduliflorus. Disponível em: https://www.inaturalist.org/observations?project_id=51461&taxon_id=165118. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Malvaviscus penduliflorus",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Piptadenia gonoacantha.",
+    "url": "https://www.inaturalist.org/observations?project_id=51461&taxon_id=556961",
+    "access": "1 jan. 2027",
+    "notes": [
+      "Registros locais do projeto 51461; consulta em 1 jan. 2027."
+    ],
+    "pending": false,
+    "subjects": [
+      "Pau-jacaré",
+      "Piptadenia gonoacantha"
+    ],
+    "citation": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Piptadenia gonoacantha. Disponível em: https://www.inaturalist.org/observations?project_id=51461&taxon_id=556961. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Piptadenia gonoacantha",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Tillandsia tricholepis.",
+    "url": "https://www.inaturalist.org/observations?project_id=51461&taxon_id=706009",
+    "access": "1 jan. 2027",
+    "notes": [
+      "Registros locais do projeto 51461; consulta em 1 jan. 2027."
+    ],
+    "pending": false,
+    "subjects": [
+      "Cravo-do-mato",
+      "Tillandsia tricholepis"
+    ],
+    "citation": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Tillandsia tricholepis. Disponível em: https://www.inaturalist.org/observations?project_id=51461&taxon_id=706009. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Tillandsia tricholepis",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Vitex polygama.",
+    "url": "https://www.inaturalist.org/observations?project_id=51461&taxon_id=563930",
+    "access": "1 jan. 2027",
+    "notes": [
+      "Registros locais do projeto 51461; consulta em 1 jan. 2027."
+    ],
+    "pending": false,
+    "subjects": [
+      "Tarumã-do-cerrado",
+      "Vitex polygama"
+    ],
+    "citation": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Vitex polygama. Disponível em: https://www.inaturalist.org/observations?project_id=51461&taxon_id=563930. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Vitex polygama",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Vriesea gigantea.",
+    "url": "https://www.inaturalist.org/observations?project_id=51461&taxon_id=803739",
+    "access": "1 jan. 2027",
+    "notes": [
+      "Registros locais do projeto 51461; consulta em 1 jan. 2027."
+    ],
+    "pending": false,
+    "subjects": [
+      "Bromélia-graúda",
+      "Vriesea gigantea"
+    ],
+    "citation": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Vriesea gigantea. Disponível em: https://www.inaturalist.org/observations?project_id=51461&taxon_id=803739. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "INATURALIST. Fauna e Flora do Parque Estadual do Jaraguá: Vriesea gigantea",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "INATURALIST. Impatiens walleriana. Taxon 68185.",
+    "url": "https://www.inaturalist.org/taxa/68185",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Beijo-turco",
+      "Impatiens walleriana"
+    ],
+    "citation": "INATURALIST. Impatiens walleriana. Taxon 68185. Disponível em: https://www.inaturalist.org/taxa/68185. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "INATURALIST. Impatiens walleriana. Taxon 68185",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "INATURALIST. Justicia brandegeeana. Taxon 84531.",
+    "url": "https://www.inaturalist.org/taxa/84531",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Flor-camarão",
+      "Justicia brandegeeana"
+    ],
+    "citation": "INATURALIST. Justicia brandegeeana. Taxon 84531. Disponível em: https://www.inaturalist.org/taxa/84531. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "INATURALIST. Justicia brandegeeana. Taxon 84531",
+    "tail": "."
+  },
+  {
+    "groups": [
       "5"
     ],
     "ref": "INATURALIST. Preguiça-comum-sudestina. Taxon 1275838.",
@@ -851,6 +1338,24 @@ const bibliographyEntries = [
     "lead": "INATURALIST. ",
     "title": "Preguiça-comum-sudestina",
     "tail": ". Taxon 1275838."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "INATURALIST. Tillandsia tricholepis. Taxon 706009.",
+    "url": "https://www.inaturalist.org/taxa/706009-Tillandsia-tricholepis",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Cravo-do-mato",
+      "Tillandsia tricholepis"
+    ],
+    "citation": "INATURALIST. Tillandsia tricholepis. Taxon 706009. Disponível em: https://www.inaturalist.org/taxa/706009-Tillandsia-tricholepis. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "INATURALIST. Tillandsia tricholepis. Taxon 706009",
+    "tail": "."
   },
   {
     "groups": [
@@ -890,6 +1395,42 @@ const bibliographyEntries = [
   },
   {
     "groups": [
+      "6"
+    ],
+    "ref": "INSTITUTO CHICO MENDES DE CONSERVAÇÃO DA BIODIVERSIDADE. Plano de manejo da RPPN Odir Zanelatto. 2025. Lista de flora (p. 134 do PDF).",
+    "url": "https://www.gov.br/icmbio/pt-br/assuntos/unidade-de-conservacao/unidades-de-biomas/mata-atlantica/lista-de-ucs/rppn-odir-zanelatto/arquivos/plano_de_manejo_rppn_odir_zanelatto_28_08_2025_ajustes_assinado.pdf",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Bromélia-graúda",
+      "Vriesea gigantea"
+    ],
+    "citation": "INSTITUTO CHICO MENDES DE CONSERVAÇÃO DA BIODIVERSIDADE. Plano de manejo da RPPN Odir Zanelatto. 2025. Lista de flora (p. 134 do PDF). Disponível em: https://www.gov.br/icmbio/pt-br/assuntos/unidade-de-conservacao/unidades-de-biomas/mata-atlantica/lista-de-ucs/rppn-odir-zanelatto/arquivos/plano_de_manejo_rppn_odir_zanelatto_28_08_2025_ajustes_assinado.pdf. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "INSTITUTO CHICO MENDES DE CONSERVAÇÃO DA BIODIVERSIDADE. Plano de manejo da RPPN Odir Zanelatto. 2025. Lista de flora (p. 134 do PDF)",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "INSTITUTO CHICO MENDES DE CONSERVAÇÃO DA BIODIVERSIDADE. Plano de manejo das RPPNs Passarim. Lista de flora (p. 92 do PDF).",
+    "url": "https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/unidade-de-conservacao/unidades-de-biomas/mata-atlantica/lista-de-ucs/rppn-passarim-ii/arquivos/plano_manejo_rppns_passarimplanodemanejo.pdf",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Bromélia-graúda",
+      "Vriesea gigantea"
+    ],
+    "citation": "INSTITUTO CHICO MENDES DE CONSERVAÇÃO DA BIODIVERSIDADE. Plano de manejo das RPPNs Passarim. Lista de flora (p. 92 do PDF). Disponível em: https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/unidade-de-conservacao/unidades-de-biomas/mata-atlantica/lista-de-ucs/rppn-passarim-ii/arquivos/plano_manejo_rppns_passarimplanodemanejo.pdf. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "INSTITUTO CHICO MENDES DE CONSERVAÇÃO DA BIODIVERSIDADE. Plano de manejo das RPPNs Passarim. Lista de flora (p. 92 do PDF)",
+    "tail": "."
+  },
+  {
+    "groups": [
       "4"
     ],
     "ref": "INTERNATIONAL PLANT NAMES INDEX. Cyclopogon torusus. Brade 6207, Jaraguá, 11 ago. 1912.",
@@ -904,6 +1445,42 @@ const bibliographyEntries = [
     "lead": "INTERNATIONAL PLANT NAMES INDEX. ",
     "title": "Cyclopogon torusus",
     "tail": ". Brade 6207, Jaraguá, 11 ago. 1912."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "IPÊ – INSTITUTO DE PESQUISAS ECOLÓGICAS. Cecropia glaziovii. Flora Regional.",
+    "url": "https://flora.ipe.org.br/sp/227",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Embaúba-vermelha",
+      "Cecropia glaziovii"
+    ],
+    "citation": "IPÊ – INSTITUTO DE PESQUISAS ECOLÓGICAS. Cecropia glaziovii. Flora Regional. Disponível em: https://flora.ipe.org.br/sp/227. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "IPÊ – INSTITUTO DE PESQUISAS ECOLÓGICAS. Cecropia glaziovii. Flora Regional",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "IPÊ – INSTITUTO DE PESQUISAS ECOLÓGICAS. Piptadenia gonoacantha. Flora Regional.",
+    "url": "https://flora.ipe.org.br/sp/149",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Pau-jacaré",
+      "Piptadenia gonoacantha"
+    ],
+    "citation": "IPÊ – INSTITUTO DE PESQUISAS ECOLÓGICAS. Piptadenia gonoacantha. Flora Regional. Disponível em: https://flora.ipe.org.br/sp/149. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "IPÊ – INSTITUTO DE PESQUISAS ECOLÓGICAS. Piptadenia gonoacantha. Flora Regional",
+    "tail": "."
   },
   {
     "groups": [
@@ -1156,6 +1733,24 @@ const bibliographyEntries = [
   },
   {
     "groups": [
+      "6"
+    ],
+    "ref": "MORAES, Marta; ROSA, Patricia da. Cecropia glaziovii (Urticaceae). Lista Vermelha da Flora Brasileira. CNCFlora/Jardim Botânico do Rio de Janeiro, 2018.",
+    "url": "https://proflora.jbrj.gov.br/html/Cecropia%20glaziovii_2018.html",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Embaúba-vermelha",
+      "Cecropia glaziovii"
+    ],
+    "citation": "MORAES, Marta; ROSA, Patricia da. Cecropia glaziovii (Urticaceae). Lista Vermelha da Flora Brasileira. CNCFlora/Jardim Botânico do Rio de Janeiro, 2018. Disponível em: https://proflora.jbrj.gov.br/html/Cecropia%20glaziovii_2018.html. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "MORAES, Marta; ROSA, Patricia da. Cecropia glaziovii (Urticaceae). Lista Vermelha da Flora Brasileira. CNCFlora/Jardim Botânico do Rio de Janeiro, 2018",
+    "tail": "."
+  },
+  {
+    "groups": [
       "4"
     ],
     "ref": "MUSÉUM NATIONAL D’HISTOIRE NATURELLE. Niphidium crassifolium. Exemplar P01350101; coleta 304, fevereiro de 1839.",
@@ -1186,6 +1781,24 @@ const bibliographyEntries = [
     "citation": "NAÇÕES UNIDAS BRASIL. Em São Paulo, gêmeos Guarani unem saneamento e tradição ancestral. Disponível em: https://brasil.un.org/pt-br/306454-em-s%C3%A3o-paulo-g%C3%AAmeos-guarani-unem-saneamento-e-tradi%C3%A7%C3%A3o-ancestral. Acesso em: 31 dez. 2026.",
     "lead": "NAÇÕES UNIDAS BRASIL. ",
     "title": "Em São Paulo, gêmeos Guarani unem saneamento e tradição ancestral",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "NUNES, C. da S. et al. Interpretação da natureza em trilhas do Parque Estadual do Jaraguá, São Paulo – SP. IF Série Registros, São Paulo, n. 36, p. 57–62, jul. 2008.",
+    "url": "https://smastr16.blob.core.windows.net/iflorestal/RIF/SerieRegistros/IFSR36/IFSR36_57-62.pdf",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Embaúba-vermelha",
+      "Cecropia glaziovii"
+    ],
+    "citation": "NUNES, C. da S. et al. Interpretação da natureza em trilhas do Parque Estadual do Jaraguá, São Paulo – SP. IF Série Registros, São Paulo, n. 36, p. 57–62, jul. 2008. Disponível em: https://smastr16.blob.core.windows.net/iflorestal/RIF/SerieRegistros/IFSR36/IFSR36_57-62.pdf. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "NUNES, C. da S. et al. Interpretação da natureza em trilhas do Parque Estadual do Jaraguá, São Paulo – SP. IF Série Registros, São Paulo, n. 36, p. 57–62, jul. 2008",
     "tail": "."
   },
   {
@@ -1225,6 +1838,24 @@ const bibliographyEntries = [
     "lead": "O ESTADO DE S. ",
     "title": "PAULO",
     "tail": ". Para breve o início da pavimentação da Estrada do Jaraguá. 15 fev. 1962."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "PATRO, Raquel. *Estefânia: Cobaea scandens*. Jardineiro.net, 16 maio 2020.",
+    "url": "https://www.jardineiro.net/plantas/estefania-cobaea-scandens.html",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Estefânia — Sino-de-catedral",
+      "Cobaea scandens"
+    ],
+    "citation": "PATRO, Raquel. *Estefânia: Cobaea scandens*. Jardineiro.net, 16 maio 2020. Disponível em: https://www.jardineiro.net/plantas/estefania-cobaea-scandens.html. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "PATRO, Raquel. *Estefânia: Cobaea scandens*. Jardineiro.net, 16 maio 2020",
+    "tail": "."
   },
   {
     "groups": [
@@ -1501,6 +2132,24 @@ const bibliographyEntries = [
   },
   {
     "groups": [
+      "6"
+    ],
+    "ref": "PORT ST. LUCIE BOTANICAL GARDENS. Turk’s Cap – Wax Mallow.",
+    "url": "https://www.pslbg.org/turk-cap-wax-mallow/",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Hibisco-colibri",
+      "Malvaviscus penduliflorus"
+    ],
+    "citation": "PORT ST. LUCIE BOTANICAL GARDENS. Turk’s Cap – Wax Mallow. Disponível em: https://www.pslbg.org/turk-cap-wax-mallow/. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "PORT ST. LUCIE BOTANICAL GARDENS. Turk’s Cap – Wax Mallow",
+    "tail": "."
+  },
+  {
+    "groups": [
       "2"
     ],
     "ref": "PREFEITURA DE SÃO PAULO. Ade Sampa inaugura unidade do Teia no bairro do Jaraguá em São Paulo.",
@@ -1542,6 +2191,23 @@ const bibliographyEntries = [
     "citation": "PREFEITURA DE SÃO PAULO. Centros de Convivência e Cooperativa por território. Disponível em: https://prefeitura.sp.gov.br/web/saude/w/servi%C3%A7os-dos-centros-de-conviv%C3%AAncia-e-cooperativa-cecco-por-territ%C3%B3rio.",
     "lead": "PREFEITURA DE SÃO PAULO. ",
     "title": "Centros de Convivência e Cooperativa por território",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "PREFEITURA DE SÃO PAULO. Pequena trilha pelas plantas medicinais da Mata Atlântica. 2026.",
+    "url": "https://prefeitura.sp.gov.br/documents/d/meio_ambiente/pequena-trilha-pelas-plantas-medicinais-da-mata-atlantica_2026-pdf",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Flora"
+    ],
+    "citation": "PREFEITURA DE SÃO PAULO. Pequena trilha pelas plantas medicinais da Mata Atlântica. 2026. Disponível em: https://prefeitura.sp.gov.br/documents/d/meio_ambiente/pequena-trilha-pelas-plantas-medicinais-da-mata-atlantica_2026-pdf. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "PREFEITURA DE SÃO PAULO. Pequena trilha pelas plantas medicinais da Mata Atlântica. 2026",
     "tail": "."
   },
   {
@@ -1612,6 +2278,26 @@ const bibliographyEntries = [
   },
   {
     "groups": [
+      "6"
+    ],
+    "ref": "RANGE-WIDE patterns of nuclear and chloroplast DNA diversity in Vriesea gigantea (Bromeliaceae), a neotropical forest species. Heredity, 2009. DOI: 10.1038/hdy.2009.116.",
+    "url": "https://www.nature.com/articles/hdy2009116",
+    "access": "1 jan. 2027",
+    "notes": [
+      "Dados editoriais incompletos na pesquisa; verificar antes de citar formalmente."
+    ],
+    "pending": true,
+    "subjects": [
+      "Bromélia-graúda",
+      "Vriesea gigantea"
+    ],
+    "citation": "RANGE-WIDE patterns of nuclear and chloroplast DNA diversity in Vriesea gigantea (Bromeliaceae), a neotropical forest species. Heredity, 2009. DOI: 10.1038/hdy.2009.116. Disponível em: https://www.nature.com/articles/hdy2009116. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "RANGE-WIDE patterns of nuclear and chloroplast DNA diversity in Vriesea gigantea (Bromeliaceae), a neotropical forest species. Heredity, 2009. DOI: 10.1038/hdy.2009.116",
+    "tail": "."
+  },
+  {
+    "groups": [
       "3"
     ],
     "ref": "REIS, Aquiles. São Paulo, berço de sambas e de sambistas como Germano Mathias. A Gazeta, 8 jun. 2021.",
@@ -1667,6 +2353,222 @@ const bibliographyEntries = [
   },
   {
     "groups": [
+      "6"
+    ],
+    "ref": "ROYAL BOTANIC GARDEN EDINBURGH. Araucaria angustifolia. Threatened Conifers of the World.",
+    "url": "https://threatenedconifers.rbge.org.uk/conifers/araucaria-angustifolia",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Araucária",
+      "Araucaria angustifolia"
+    ],
+    "citation": "ROYAL BOTANIC GARDEN EDINBURGH. Araucaria angustifolia. Threatened Conifers of the World. Disponível em: https://threatenedconifers.rbge.org.uk/conifers/araucaria-angustifolia. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "ROYAL BOTANIC GARDEN EDINBURGH. Araucaria angustifolia. Threatened Conifers of the World",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "ROYAL BOTANIC GARDENS, KEW. *Cobaea scandens* Cav. Plants of the World Online.",
+    "url": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A61922-2",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Estefânia — Sino-de-catedral",
+      "Cobaea scandens"
+    ],
+    "citation": "ROYAL BOTANIC GARDENS, KEW. *Cobaea scandens* Cav. Plants of the World Online. Disponível em: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A61922-2. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "ROYAL BOTANIC GARDENS, KEW. *Cobaea scandens* Cav. Plants of the World Online",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "ROYAL BOTANIC GARDENS, KEW. Asclepias curassavica L. Plants of the World Online.",
+    "url": "https://powo.science.kew.org/taxon/94213-1",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Oficial-de-sala",
+      "Asclepias curassavica"
+    ],
+    "citation": "ROYAL BOTANIC GARDENS, KEW. Asclepias curassavica L. Plants of the World Online. Disponível em: https://powo.science.kew.org/taxon/94213-1. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "ROYAL BOTANIC GARDENS, KEW. Asclepias curassavica L. Plants of the World Online",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "ROYAL BOTANIC GARDENS, KEW. Cecropia glaziovii Snethl. Plants of the World Online.",
+    "url": "https://powo.science.kew.org/taxon/292376-2",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Embaúba-vermelha",
+      "Cecropia glaziovii"
+    ],
+    "citation": "ROYAL BOTANIC GARDENS, KEW. Cecropia glaziovii Snethl. Plants of the World Online. Disponível em: https://powo.science.kew.org/taxon/292376-2. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "ROYAL BOTANIC GARDENS, KEW. Cecropia glaziovii Snethl. Plants of the World Online",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "ROYAL BOTANIC GARDENS, KEW. Impatiens walleriana Hook.f. Plants of the World Online.",
+    "url": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A374419-1",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Beijo-turco",
+      "Impatiens walleriana"
+    ],
+    "citation": "ROYAL BOTANIC GARDENS, KEW. Impatiens walleriana Hook.f. Plants of the World Online. Disponível em: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A374419-1. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "ROYAL BOTANIC GARDENS, KEW. Impatiens walleriana Hook.f. Plants of the World Online",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "ROYAL BOTANIC GARDENS, KEW. Justicia brandegeeana Wassh. & L.B.Sm. Plants of the World Online.",
+    "url": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A289220-2/general-information",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Flor-camarão",
+      "Justicia brandegeeana"
+    ],
+    "citation": "ROYAL BOTANIC GARDENS, KEW. Justicia brandegeeana Wassh. & L.B.Sm. Plants of the World Online. Disponível em: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A289220-2/general-information. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "ROYAL BOTANIC GARDENS, KEW. Justicia brandegeeana Wassh. & L.B.Sm. Plants of the World Online",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "ROYAL BOTANIC GARDENS, KEW. Justicia carnea Lindl. Plants of the World Online.",
+    "url": "https://powo.science.kew.org/taxon/132826-2",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Jacobínia",
+      "Justicia carnea"
+    ],
+    "citation": "ROYAL BOTANIC GARDENS, KEW. Justicia carnea Lindl. Plants of the World Online. Disponível em: https://powo.science.kew.org/taxon/132826-2. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "ROYAL BOTANIC GARDENS, KEW. Justicia carnea Lindl. Plants of the World Online",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "ROYAL BOTANIC GARDENS, KEW. Malvaviscus penduliflorus Moc. & Sessé ex DC. Plants of the World Online.",
+    "url": "https://powo.science.kew.org/taxon/150478-2",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Hibisco-colibri",
+      "Malvaviscus penduliflorus"
+    ],
+    "citation": "ROYAL BOTANIC GARDENS, KEW. Malvaviscus penduliflorus Moc. & Sessé ex DC. Plants of the World Online. Disponível em: https://powo.science.kew.org/taxon/150478-2. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "ROYAL BOTANIC GARDENS, KEW. Malvaviscus penduliflorus Moc. & Sessé ex DC. Plants of the World Online",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "ROYAL BOTANIC GARDENS, KEW. Piptadenia gonoacantha (Mart.) J.F.Macbr. Plants of the World Online.",
+    "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:199637-2",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Pau-jacaré",
+      "Piptadenia gonoacantha"
+    ],
+    "citation": "ROYAL BOTANIC GARDENS, KEW. Piptadenia gonoacantha (Mart.) J.F.Macbr. Plants of the World Online. Disponível em: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:199637-2. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "ROYAL BOTANIC GARDENS, KEW. Piptadenia gonoacantha (Mart.) J.F.Macbr. Plants of the World Online",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "ROYAL BOTANIC GARDENS, KEW. Tillandsia tricholepis Baker. Plants of the World Online.",
+    "url": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A125736-1",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Cravo-do-mato",
+      "Tillandsia tricholepis"
+    ],
+    "citation": "ROYAL BOTANIC GARDENS, KEW. Tillandsia tricholepis Baker. Plants of the World Online. Disponível em: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A125736-1. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "ROYAL BOTANIC GARDENS, KEW. Tillandsia tricholepis Baker. Plants of the World Online",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "ROYAL BOTANIC GARDENS, KEW. Vitex polygama Cham. Plants of the World Online.",
+    "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:865939-1",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Tarumã-do-cerrado",
+      "Vitex polygama"
+    ],
+    "citation": "ROYAL BOTANIC GARDENS, KEW. Vitex polygama Cham. Plants of the World Online. Disponível em: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:865939-1. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "ROYAL BOTANIC GARDENS, KEW. Vitex polygama Cham. Plants of the World Online",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "ROYAL BOTANIC GARDENS, KEW. Vriesea gigantea Gaudich. Plants of the World Online.",
+    "url": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A126149-1",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Bromélia-graúda",
+      "Vriesea gigantea"
+    ],
+    "citation": "ROYAL BOTANIC GARDENS, KEW. Vriesea gigantea Gaudich. Plants of the World Online. Disponível em: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A126149-1. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "ROYAL BOTANIC GARDENS, KEW. Vriesea gigantea Gaudich. Plants of the World Online",
+    "tail": "."
+  },
+  {
+    "groups": [
       "4"
     ],
     "ref": "SAINT-HILAIRE, Auguste de. Viagem à Província de São Paulo. Relato de 1819 citado em PAULA NETA, Maria Lina de. Lembranças de um pouso de tropeiros.",
@@ -1681,6 +2583,26 @@ const bibliographyEntries = [
     "lead": "SAINT-HILAIRE, Auguste de. ",
     "title": "Viagem à Província de São Paulo",
     "tail": ". Relato de 1819 citado em PAULA NETA, Maria Lina de. Lembranças de um pouso de tropeiros."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "SANCHES, Amanda Cristina Garito; ROCHA, Maria Eduarda Sousa Dayrell; AOYAMA, Elisa Mitsuko. [Estudo anatômico de órgãos de sustentação de Cobaea scandens]. In: ENCONTRO REGIONAL DE BOTÂNICOS MG, BA E ES, 42. Anais, p. 66 do PDF.",
+    "url": "https://www.botanica.org.br/wp-content/uploads/Ebook-Anais42Erbot-1mar23-compressed.pdf",
+    "access": "1 jan. 2027",
+    "notes": [
+      "Dados editoriais incompletos na pesquisa; verificar antes de citar formalmente."
+    ],
+    "pending": true,
+    "subjects": [
+      "Estefânia — Sino-de-catedral",
+      "Cobaea scandens"
+    ],
+    "citation": "SANCHES, Amanda Cristina Garito; ROCHA, Maria Eduarda Sousa Dayrell; AOYAMA, Elisa Mitsuko. [Estudo anatômico de órgãos de sustentação de Cobaea scandens]. In: ENCONTRO REGIONAL DE BOTÂNICOS MG, BA E ES, 42. Anais, p. 66 do PDF. Disponível em: https://www.botanica.org.br/wp-content/uploads/Ebook-Anais42Erbot-1mar23-compressed.pdf. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "SANCHES, Amanda Cristina Garito; ROCHA, Maria Eduarda Sousa Dayrell; AOYAMA, Elisa Mitsuko. [Estudo anatômico de órgãos de sustentação de Cobaea scandens]. In: ENCONTRO REGIONAL DE BOTÂNICOS MG, BA E ES, 42. Anais, p. 66 do PDF",
+    "tail": "."
   },
   {
     "groups": [
@@ -1805,6 +2727,45 @@ const bibliographyEntries = [
   },
   {
     "groups": [
+      "6"
+    ],
+    "ref": "SOUZA, F. M. et al. Caracterização da vegetação do Parque Estadual do Jaraguá: subsídios para o plano de manejo. IF Série Registros, n. 47, p. 1–47, mar. 2012.",
+    "url": "https://smastr16.blob.core.windows.net/iflorestal/RIF/SerieRegistros/IFSR47/IFSR47.pdf",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Vegetação do parque",
+      "Pau-jacaré",
+      "Tarumã-do-cerrado",
+      "Piptadenia gonoacantha",
+      "Vitex polygama"
+    ],
+    "citation": "SOUZA, F. M. et al. Caracterização da vegetação do Parque Estadual do Jaraguá: subsídios para o plano de manejo. IF Série Registros, n. 47, p. 1–47, mar. 2012. Disponível em: https://smastr16.blob.core.windows.net/iflorestal/RIF/SerieRegistros/IFSR47/IFSR47.pdf. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "SOUZA, F. M. et al. Caracterização da vegetação do Parque Estadual do Jaraguá: subsídios para o plano de manejo. IF Série Registros, n. 47, p. 1–47, mar. 2012",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "SOUZA, F. M. et al. Caracterização da vegetação do Parque Estadual do Jaraguá: subsídios para o plano de manejo. IF Série Registros, n. 47, p. 1–47, mar. 2012.",
+    "url": "https://www.infraestruturameioambiente.sp.gov.br/institutoflorestal/RIF/SerieRegistros/IFSR47/IFSR47.pdf",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Embaúba-vermelha",
+      "Cecropia glaziovii"
+    ],
+    "citation": "SOUZA, F. M. et al. Caracterização da vegetação do Parque Estadual do Jaraguá: subsídios para o plano de manejo. IF Série Registros, n. 47, p. 1–47, mar. 2012. Disponível em: https://www.infraestruturameioambiente.sp.gov.br/institutoflorestal/RIF/SerieRegistros/IFSR47/IFSR47.pdf. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "SOUZA, F. M. et al. Caracterização da vegetação do Parque Estadual do Jaraguá: subsídios para o plano de manejo. IF Série Registros, n. 47, p. 1–47, mar. 2012",
+    "tail": "."
+  },
+  {
+    "groups": [
       "4"
     ],
     "ref": "SPIX, Johann Baptist von; MARTIUS, Carl Friedrich Philipp von. Travels in Brazil, in the years 1817–1820. v. 2.",
@@ -1900,7 +2861,8 @@ const bibliographyEntries = [
   {
     "groups": [
       "1",
-      "5"
+      "5",
+      "6"
     ],
     "ref": "SÃO PAULO (Estado). Fundação Florestal. Plano de manejo do Parque Estadual do Jaraguá. Volume principal.",
     "url": "https://smastr16.blob.core.windows.net/fundacaoflorestal/2012/01/PE_%20JARAGUA/Volume_Principal_completo.pdf",
@@ -1921,12 +2883,37 @@ const bibliographyEntries = [
       "Carcará",
       "Jacuguaçu",
       "Caxinguelê",
-      "Tatu-galinha"
+      "Tatu-galinha",
+      "Araucária",
+      "Araucaria angustifolia"
     ],
     "citation": "SÃO PAULO (Estado). Fundação Florestal. Plano de manejo do Parque Estadual do Jaraguá. Volume principal. Disponível em: https://smastr16.blob.core.windows.net/fundacaoflorestal/2012/01/PE_%20JARAGUA/Volume_Principal_completo.pdf. Acesso em: 31 dez. 2026.",
     "lead": "SÃO PAULO (Estado). ",
     "title": "Fundação Florestal",
     "tail": ". Plano de manejo do Parque Estadual do Jaraguá. Volume principal."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "SÃO PAULO (Estado). Fundação Florestal; Instituto Florestal. Parque Estadual do Jaraguá: Plano de Manejo. Volume principal e anexos.",
+    "url": "https://documentacao.socioambiental.org/ato_normativo/UC/4206_20200211_150243.pdf",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Beijo-turco",
+      "Araucária",
+      "Embaúba-vermelha",
+      "Pau-jacaré",
+      "Tarumã-do-cerrado",
+      "Plano de manejo",
+      "Vitex polygama"
+    ],
+    "citation": "SÃO PAULO (Estado). Fundação Florestal; Instituto Florestal. Parque Estadual do Jaraguá: Plano de Manejo. Volume principal e anexos. Disponível em: https://documentacao.socioambiental.org/ato_normativo/UC/4206_20200211_150243.pdf. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "SÃO PAULO (Estado). Fundação Florestal; Instituto Florestal. Parque Estadual do Jaraguá: Plano de Manejo. Volume principal e anexos",
+    "tail": "."
   },
   {
     "groups": [
@@ -2141,6 +3128,24 @@ const bibliographyEntries = [
     "citation": "SÃO PAULO (Município). Histórico da Biblioteca Érico Veríssimo. Disponível em: https://prefeitura.sp.gov.br/web/cultura/w/bibliotecas/bibliotecas_bairro/bibliotecas_a_l/ericoverissimo/4673. Acesso em: 31 dez. 2026.",
     "lead": "SÃO PAULO (Município). ",
     "title": "Histórico da Biblioteca Érico Veríssimo",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "SÃO PAULO (Município). Portaria SVMA nº 19/2010.",
+    "url": "https://legislacao.prefeitura.sp.gov.br/portaria-secretaria-municipal-do-verde-e-do-meio-ambiente-19-de-1-de-abril-de-2010/consolidado",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Beijo-turco",
+      "Espécies exóticas invasoras"
+    ],
+    "citation": "SÃO PAULO (Município). Portaria SVMA nº 19/2010. Disponível em: https://legislacao.prefeitura.sp.gov.br/portaria-secretaria-municipal-do-verde-e-do-meio-ambiente-19-de-1-de-abril-de-2010/consolidado. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "SÃO PAULO (Município). Portaria SVMA nº 19/2010",
     "tail": "."
   },
   {
@@ -2387,6 +3392,24 @@ const bibliographyEntries = [
   },
   {
     "groups": [
+      "6"
+    ],
+    "ref": "UFRJ. Museu Nacional. Horto Botânico: Vitex polygama.",
+    "url": "https://museunacional.ufrj.br/hortobotanico/restinga/vitexpolygama.html",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Tarumã-do-cerrado",
+      "Vitex polygama"
+    ],
+    "citation": "UFRJ. Museu Nacional. Horto Botânico: Vitex polygama. Disponível em: https://museunacional.ufrj.br/hortobotanico/restinga/vitexpolygama.html. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "UFRJ. Museu Nacional. Horto Botânico: Vitex polygama",
+    "tail": "."
+  },
+  {
+    "groups": [
       "4"
     ],
     "ref": "UNESP. Dissertação, p. 62.",
@@ -2419,6 +3442,78 @@ const bibliographyEntries = [
   },
   {
     "groups": [
+      "6"
+    ],
+    "ref": "UNIVERSIDADE DE SÃO PAULO. Escola Superior de Agricultura Luiz de Queiroz. Justícia. Dicionário Terminológico Bilingue – Plantas.",
+    "url": "https://www.esalq.usp.br/d-plant/node/2483",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Jacobínia",
+      "Justicia carnea"
+    ],
+    "citation": "UNIVERSIDADE DE SÃO PAULO. Escola Superior de Agricultura Luiz de Queiroz. Justícia. Dicionário Terminológico Bilingue – Plantas. Disponível em: https://www.esalq.usp.br/d-plant/node/2483. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "UNIVERSIDADE DE SÃO PAULO. Escola Superior de Agricultura Luiz de Queiroz. Justícia. Dicionário Terminológico Bilingue – Plantas",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "UNIVERSIDADE DE SÃO PAULO. Escola Superior de Agricultura Luiz de Queiroz. Metamorfose de uma espécie. Borboletas.",
+    "url": "https://www.esalq.usp.br/borboletas/metamorfose.php",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Oficial-de-sala",
+      "Asclepias curassavica"
+    ],
+    "citation": "UNIVERSIDADE DE SÃO PAULO. Escola Superior de Agricultura Luiz de Queiroz. Metamorfose de uma espécie. Borboletas. Disponível em: https://www.esalq.usp.br/borboletas/metamorfose.php. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "UNIVERSIDADE DE SÃO PAULO. Escola Superior de Agricultura Luiz de Queiroz. Metamorfose de uma espécie. Borboletas",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "UNIVERSIDADE DE SÃO PAULO. Escola Superior de Agricultura Luiz de Queiroz. Oficial-de-sala. Dicionário Terminológico Bilingue – Plantas.",
+    "url": "https://www.esalq.usp.br/d-plant/node/1270",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Oficial-de-sala",
+      "Asclepias curassavica"
+    ],
+    "citation": "UNIVERSIDADE DE SÃO PAULO. Escola Superior de Agricultura Luiz de Queiroz. Oficial-de-sala. Dicionário Terminológico Bilingue – Plantas. Disponível em: https://www.esalq.usp.br/d-plant/node/1270. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "UNIVERSIDADE DE SÃO PAULO. Escola Superior de Agricultura Luiz de Queiroz. Oficial-de-sala. Dicionário Terminológico Bilingue – Plantas",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "UNIVERSIDADE DE SÃO PAULO. Laboratório de Sistemática de Plantas. Camarãozinho-vermelho – Justicia brandegeeana.",
+    "url": "https://sites.usp.br/jardimdabotanicausprp/camaraozinho-vermelho-justicia-brandegeeana/",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Flor-camarão",
+      "Justicia brandegeeana"
+    ],
+    "citation": "UNIVERSIDADE DE SÃO PAULO. Laboratório de Sistemática de Plantas. Camarãozinho-vermelho – Justicia brandegeeana. Disponível em: https://sites.usp.br/jardimdabotanicausprp/camaraozinho-vermelho-justicia-brandegeeana/. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "UNIVERSIDADE DE SÃO PAULO. Laboratório de Sistemática de Plantas. Camarãozinho-vermelho – Justicia brandegeeana",
+    "tail": "."
+  },
+  {
+    "groups": [
       "5"
     ],
     "ref": "UNIVERSIDADE ESTADUAL DO PARANÁ. Pica-pau-de-cabeça-amarela (Celeus flavescens). Coleção de Biodiversidade.",
@@ -2433,6 +3528,24 @@ const bibliographyEntries = [
     "lead": "UNIVERSIDADE ESTADUAL DO PARANÁ. ",
     "title": "Pica-pau-de-cabeça-amarela (Celeus flavescens)",
     "tail": ". Coleção de Biodiversidade."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "UNIVERSIDADE ESTADUAL PAULISTA. Instituto de Biociências de Botucatu. Jardim Botânico. Asclepias curassavica – Oficial-de-sala.",
+    "url": "https://jb.ibb.unesp.br/detalhe_guia.php?id=10",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Oficial-de-sala",
+      "Asclepias curassavica"
+    ],
+    "citation": "UNIVERSIDADE ESTADUAL PAULISTA. Instituto de Biociências de Botucatu. Jardim Botânico. Asclepias curassavica – Oficial-de-sala. Disponível em: https://jb.ibb.unesp.br/detalhe_guia.php?id=10. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "UNIVERSIDADE ESTADUAL PAULISTA. Instituto de Biociências de Botucatu. Jardim Botânico. Asclepias curassavica – Oficial-de-sala",
+    "tail": "."
   },
   {
     "groups": [
@@ -2453,6 +3566,24 @@ const bibliographyEntries = [
   },
   {
     "groups": [
+      "6"
+    ],
+    "ref": "UNIVERSIDADE FEDERAL DE SANTA CATARINA. Maria-sem-vergonha. Horto Didático de Plantas Medicinais do HU/CCS, 29 ago. 2024.",
+    "url": "https://hortodidatico.ufsc.br/maria-sem-vergonha/",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Beijo-turco",
+      "Impatiens walleriana"
+    ],
+    "citation": "UNIVERSIDADE FEDERAL DE SANTA CATARINA. Maria-sem-vergonha. Horto Didático de Plantas Medicinais do HU/CCS, 29 ago. 2024. Disponível em: https://hortodidatico.ufsc.br/maria-sem-vergonha/. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "UNIVERSIDADE FEDERAL DE SANTA CATARINA. Maria-sem-vergonha. Horto Didático de Plantas Medicinais do HU/CCS, 29 ago. 2024",
+    "tail": "."
+  },
+  {
+    "groups": [
       "5"
     ],
     "ref": "UNIVERSIDADE FEDERAL DO CEARÁ. Secretaria de Meio Ambiente. Martim-pescador-grande. 11 nov. 2020.",
@@ -2467,6 +3598,80 @@ const bibliographyEntries = [
     "lead": "UNIVERSIDADE FEDERAL DO CEARÁ. Secretaria de Meio Ambiente. ",
     "title": "Martim-pescador-grande",
     "tail": ". 11 nov. 2020."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "UNIVERSIDADE FEDERAL DO RIO DE JANEIRO. Museu Nacional. Horto Botânico. Justicia brandegeeana.",
+    "url": "https://www.museunacional.ufrj.br/hortobotanico/herbaceas/justicia.html",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Flor-camarão",
+      "Justicia brandegeeana"
+    ],
+    "citation": "UNIVERSIDADE FEDERAL DO RIO DE JANEIRO. Museu Nacional. Horto Botânico. Justicia brandegeeana. Disponível em: https://www.museunacional.ufrj.br/hortobotanico/herbaceas/justicia.html. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "UNIVERSIDADE FEDERAL DO RIO DE JANEIRO. Museu Nacional. Horto Botânico. Justicia brandegeeana",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "UNIVERSIDADE FEDERAL RURAL DO RIO DE JANEIRO. Jardim Botânico. Guia de campo: epífitas do Jardim Botânico. p. 13.",
+    "url": "https://institucional.ufrrj.br/jardimbotanico/files/2023/11/Guia-de-Campo-Epifitas-do-JB-2.pdf",
+    "access": "1 jan. 2027",
+    "notes": [
+      "Dados editoriais incompletos na pesquisa; verificar antes de citar formalmente."
+    ],
+    "pending": true,
+    "subjects": [
+      "Cravo-do-mato",
+      "Tillandsia tricholepis"
+    ],
+    "citation": "UNIVERSIDADE FEDERAL RURAL DO RIO DE JANEIRO. Jardim Botânico. Guia de campo: epífitas do Jardim Botânico. p. 13. Disponível em: https://institucional.ufrrj.br/jardimbotanico/files/2023/11/Guia-de-Campo-Epifitas-do-JB-2.pdf. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "UNIVERSIDADE FEDERAL RURAL DO RIO DE JANEIRO. Jardim Botânico. Guia de campo: epífitas do Jardim Botânico. p. 13",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "UNIVERSITY OF FLORIDA. IFAS Extension. Turk’s Cap. Gardening Solutions.",
+    "url": "https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/turks-cap/",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Hibisco-colibri",
+      "Malvaviscus penduliflorus"
+    ],
+    "citation": "UNIVERSITY OF FLORIDA. IFAS Extension. Turk’s Cap. Gardening Solutions. Disponível em: https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/turks-cap/. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "UNIVERSITY OF FLORIDA. IFAS Extension. Turk’s Cap. Gardening Solutions",
+    "tail": "."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "USP. Escola Superior de Agricultura Luiz de Queiroz. Trilhas da ESALQ: Pau-jacaré.",
+    "url": "https://www.esalq.usp.br/trilhas/uteis/ut03.php",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Pau-jacaré",
+      "Piptadenia gonoacantha"
+    ],
+    "citation": "USP. Escola Superior de Agricultura Luiz de Queiroz. Trilhas da ESALQ: Pau-jacaré. Disponível em: https://www.esalq.usp.br/trilhas/uteis/ut03.php. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "USP. Escola Superior de Agricultura Luiz de Queiroz. Trilhas da ESALQ: Pau-jacaré",
+    "tail": "."
   },
   {
     "groups": [
@@ -2561,5 +3766,23 @@ const bibliographyEntries = [
     "lead": "",
     "title": "Wind breath exclamation surprise",
     "tail": ". [S. l.]: SoundDino, [2024]. 1 arquivo sonoro (MP3)."
+  },
+  {
+    "groups": [
+      "6"
+    ],
+    "ref": "WORLD FLORA ONLINE. Tillandsia tricholepis Baker.",
+    "url": "https://www.worldfloraonline.org/taxon/wfo-0000585931",
+    "access": "1 jan. 2027",
+    "notes": [],
+    "pending": false,
+    "subjects": [
+      "Cravo-do-mato",
+      "Tillandsia tricholepis"
+    ],
+    "citation": "WORLD FLORA ONLINE. Tillandsia tricholepis Baker. Disponível em: https://www.worldfloraonline.org/taxon/wfo-0000585931. Acesso em: 1 jan. 2027.",
+    "lead": "",
+    "title": "WORLD FLORA ONLINE. Tillandsia tricholepis Baker",
+    "tail": "."
   }
 ];

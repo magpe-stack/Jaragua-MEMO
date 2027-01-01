@@ -1,6 +1,6 @@
-# Jaraguá MEMO — v0.1.26
+# Jaraguá MEMO — v0.1.27
 
-Jogo educativo da memória sobre a história, o patrimônio e a fauna do distrito do Jaraguá, um dos 96 distritos da cidade de São Paulo. Esta versão contém as cinco fases completas: **Lugares históricos**, **Lugares contemporâneos**, **Personagens históricos**, **Viajantes** e **Fauna**. São 60 fichas e ilustrações, 120 cartas ao todo e 24 cartas embaralhadas por fase.
+Jogo educativo da memória sobre a história, o patrimônio, a fauna e a flora do distrito do Jaraguá, um dos 96 distritos da cidade de São Paulo. Esta versão contém as seis fases completas: **Lugares históricos**, **Lugares contemporâneos**, **Personagens históricos**, **Viajantes**, **Fauna** e **Flora**. São 72 fichas e ilustrações, 144 cartas ao todo e 24 cartas embaralhadas por fase.
 
 ## Publicação pelo GitHub Desktop
 
@@ -13,7 +13,7 @@ Nenhuma dependência, servidor local, banco de dados ou etapa de compilação é
 
 ## Instalação PWA e modo offline
 
-O jogo possui um manifesto web, ícones para instalação e um service worker que prepara todos os recursos das cinco fases, incluindo os MP3 das trilhas sonoras, para uso offline. Na primeira visita ao endereço HTTPS, deixe a página carregar por completo com internet. O menu **Sistema > Instalar** utiliza o recurso de instalação do navegador, quando disponível; caso contrário, exibe instruções. A instalação e o cache offline dependem do navegador e de HTTPS. Abrir o arquivo localmente permite jogar, mas não instalar o PWA nem registrar seu service worker.
+O jogo possui um manifesto web, ícones para instalação e um service worker que prepara todos os recursos das seis fases, incluindo os MP3 das trilhas sonoras, para uso offline. Na primeira visita ao endereço HTTPS, deixe a página carregar por completo com internet. O menu **Sistema > Instalar** utiliza o recurso de instalação do navegador, quando disponível; caso contrário, exibe instruções. A instalação e o cache offline dependem do navegador e de HTTPS. Abrir o arquivo localmente permite jogar, mas não instalar o PWA nem registrar seu service worker.
 
 **Sistema > Verificar** informa a versão atual e consulta a versão publicada, sem recorrer ao cache offline. Quando houver uma nova versão, o aplicativo prepara os recursos e oferece o botão Atualizar. A partida em andamento é salva antes da atualização. As pontuações e as fases concluídas permanecem no armazenamento local. Sem conexão, a janela informa que não pôde verificar.
 
@@ -28,13 +28,20 @@ A versão do aplicativo e do cache é definida em `version.js`; incremente `JARA
 - Na última descoberta automática da fase, o resultado só aparece depois de fechar a ficha; a conclusão e o recorde são gravados antes disso. As fases já concluídas não podem ser iniciadas novamente.
 - Durante a partida, cada par correto vale 100 pontos e cada tentativa incorreta desconta 10 pontos, até o mínimo de zero. O total no painel de dados da partida (também exibido junto ao progresso no catálogo e às estatísticas do resultado) soma as pontuações definitivas das fases concluídas, incluindo recordes de versões anteriores. Cada fase pode ser jogada uma única vez.
 - Cronômetro, tentativas, pares e resultado. Os controles História (livro) e Pausar são representados por ícones, cada um acompanhado de um ícone de interrogação discreto e separado que abre uma explicação curta. História fica indisponível até encontrar o primeiro par. Na tela de partida, o rodapé geral foi removido; o aviso sobre IA permanece em Sobre, nas fichas históricas e no acervo. No celular e no desktop, a navegação fica dentro do menu hambúrguer no topo direito; o tabuleiro começa sempre 12 px abaixo do painel de dados, com a sobra de altura distribuída abaixo das cartas e uma margem inferior mínima de 12 px, além da área segura do dispositivo.
-- O menu **Jogar** inicia ou retoma a fase atual; **Acervo** apresenta as cinco fases completas.
+- O menu **Jogar** inicia ou retoma a fase atual; **Acervo** apresenta as seis fases completas.
 - A primeira fase está disponível desde o início, mas o acervo completo de cada fase só é liberado depois de encontrar seus 12 pares. Ao concluir a fase, a próxima partida é desbloqueada, e o acervo da fase concluída pode ser aberto diretamente no resultado ou pelo menu **Acervo**. Conteúdo ainda não produzido aparece como **Em preparação**, sem acesso a fichas ou partidas inexistentes.
 - A partida atual (tabuleiro, cartas descobertas, tentativas e tempo), as pontuações e os desbloqueios são guardados no navegador. Não há sincronização entre dispositivos nem garantia de integridade contra exclusão ou alteração do armazenamento local. O recorde da versão 0.1.0 continua válido.
-- Fases completas: Lugares históricos, Lugares contemporâneos, Personagens históricos, Viajantes e Fauna. Cada fase é desbloqueada depois da conclusão da anterior.
-- As 60 imagens fornecidas foram convertidas para WebP de 900 × 900 pixels para reduzir o tamanho do jogo.
+- Fases completas: Lugares históricos, Lugares contemporâneos, Personagens históricos, Viajantes, Fauna e Flora. Cada fase é desbloqueada depois da conclusão da anterior.
+- As 72 imagens fornecidas foram convertidas para WebP de 900 × 900 pixels para reduzir o tamanho do jogo.
 
-## Atualização v0.1.26
+## Atualização v0.1.27
+
+- Fase 6 — Flora: 12 espécies registradas no Parque Estadual do Jaraguá, 24 cartas, fichas de até 50 palavras e ilustrações quadradas em fundo claro e desfocado. Tarumã-do-cerrado substitui a jurubeba.
+- Verificação de ocorrências no projeto colaborativo do iNaturalist e no plano de manejo; diferenciação entre plantas nativas, exóticas, invasoras e ameaçadas. Consulte [fichas e fontes da fase 6](referencias-fase-6.md).
+- Acervo em seis módulos, progresso e pontuação acumulada preservados, áudio e combos compartilhados, cache offline expandido.
+- Sobre, manual e bibliografia sincronizados (206 referências únicas).
+
+## Atualização v0.1.26 (histórico)
 
 - Identificada a procedência dos quatro efeitos de combo: SoundDino, conforme informação do editor e catálogo consultado.
 - Bibliografia atualizada em ABNT, com 141 registros únicos, endereços das páginas do catálogo, data de consulta e referência às condições de uso. O site declara permissão de uso em jogos, edição e uso comercial sem atribuição obrigatória. Autores individuais e permissão de redistribuição isolada não confirmados.
@@ -137,13 +144,13 @@ A versão do aplicativo e do cache é definida em `version.js`; incremente `JARA
 
 ## Trilha sonora e efeitos
 
-As cinco fases utilizam o mesmo conjunto de gravações fornecidas pelo editor, adaptadas para o Jaraguá MEMO:
+As seis fases utilizam o mesmo conjunto de gravações fornecidas pelo editor, adaptadas para o Jaraguá MEMO:
 
 - **Suspense Cinematic Violin Underscore** — Farran_ez (Pixabay). Trilha de violino em loop, com equalização suave, redução de volume e fades nas extremidades.
 - **Bloop 2** — Floraphonic (Pixabay). Efeito em cada virada válida, inclusive a segunda carta de um par correto; silêncio final removido e nível ajustado.
 - **youpi** — breizhizou29 (Freesound, publicado no Pixabay por freesound_community). Efeito do primeiro acerto da sequência, com equalização e pequeno atraso no início para distinguir o bloop da celebração.
 
-A trilha é mais baixa que os efeitos. O volume e o botão silenciar no topo controlam os três áudios e preservam as preferências. A trilha começa ao jogar, pausa durante as fichas, na pausa da partida ou quando a página fica em segundo plano. A navegação e o cronômetro funcionam mesmo se o navegador bloquear o áudio. Os três arquivos são armazenados no cache offline.
+A trilha é mais baixa que os efeitos. O volume e o botão silenciar no topo controlam todos os áudios e preservam as preferências. A trilha começa ao jogar, pausa durante as fichas, na pausa da partida ou quando a página fica em segundo plano. A navegação e o cronômetro funcionam mesmo se o navegador bloquear o áudio. Os sete arquivos são armazenados no cache offline, incluindo os quatro efeitos de combo.
 
 As gravações adaptadas não são composições originais da Magpe Stack; seus créditos e fontes constam na [Bibliografia](bibliografia.md). A licença dos áudios é independente da licença proprietária do aplicativo: [Pixabay Content License](https://pixabay.com/service/license-summary/). Os arquivos foram incorporados ao jogo, não oferecidos como biblioteca sonora independente. As antigas trilhas e efeitos não acompanham esta versão, mas permanecem registrados como créditos históricos.
 
@@ -163,6 +170,8 @@ Os retratos das fases 3 e 4 foram elaborados com IA a partir de fotografias e re
 - [Bibliografia completa do projeto](bibliografia.md) — fontes acumuladas, organizadas por fase, pesquisa complementar e créditos.
 
 - [Fichas, fontes bibliográficas e notas editoriais das fases 3 e 4](referencias.html).
+- [Fichas e notas editoriais da fase 5 — Fauna](referencias-fase-5.md).
+- [Fichas, fontes e verificação da fase 6 — Flora](referencias-fase-6.md).
 
 - [Website Jaraguá Post](https://jaraguapost.substack.com/)
 - [Memória local, incluindo comentário sobre o alambique](https://jaraguasp.blogspot.com/2016/10/bairro-jaragua-completa-125-anos.html)
@@ -204,10 +213,12 @@ Idealização e desenvolvimento: Magpe Stack. Desenvolvimento assistido por Chat
 
 Os testes automatizados em `tests/game.test.cjs` e `tests/system.test.cjs` verificam o início direto, o bloqueio do acervo, consultas e preferências de abertura, preservação do tempo e da pontuação, a última descoberta, os desbloqueios, a persistência e o menu Sistema/PWA. Execute `node --test tests/*.test.cjs` em ambiente Node.js, se desejar. Node.js não é necessário para publicar ou jogar.
 
-As ilustrações das fases anteriores foram preservadas. A suíte testa os retratos, as fichas de fauna, a sequência das cinco fases, a persistência, os recordes acumulados e o cache offline.
+As ilustrações das fases anteriores foram preservadas. A suíte testa os retratos, as fichas de fauna e flora, a sequência das seis fases, a persistência, os recordes acumulados e o cache offline.
 
 Validação v0.1.19: 46 testes automatizados aprovados; 48 imagens WebP decodificadas e conferidas como 900 × 900. A execução visual em Chromium não foi possível neste ambiente porque o binário do navegador não está instalado; o teste foi tentado.
 
 Validação v0.1.24: 49 testes automatizados aprovados; 60 ilustrações WebP de 900 × 900 e 12 fichas de fauna de até 50 palavras. A validação visual em Chromium não foi possível: o executável do navegador está indisponível neste ambiente.
 
 Validação v0.1.25: 52 testes automatizados aprovados, incluindo sequência de combos, reinício por erro, retomada de partida, controle de volume e cache dos sete MP3. Os quatro novos efeitos foram decodificados sem erros; a reprodução auditiva no navegador não foi verificada neste ambiente.
+
+Validação v0.1.27: 54 testes automatizados aprovados. As 12 novas ilustrações foram decodificadas, com 900 × 900 pixels cada. Fichas, bibliografia, progressão, compatibilidade com partidas anteriores, combos e recursos offline foram conferidos. A validação visual em navegador real não foi possível: o executável do Chromium não está instalado neste ambiente.
